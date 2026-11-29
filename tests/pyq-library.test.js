@@ -13,18 +13,20 @@ assert.ok(script.includes("safeExternalLink"));
 assert.ok(!script.includes("cbse-papers/files/"),"student PYQ page must not depend on locally mirrored PDFs");
 assert.ok(!script.includes("cbse-class10-pyq-files.json"),"staging PYQ page must load the compact catalogue only");
 assert.ok(productionScript.includes("safeLocalPdf"),"production retains its existing local PDF library behavior");
-assert.ok(workflow.includes("cp staging-overrides/pyq-library.html _site/pyq-library.html"));
-assert.ok(workflow.includes("cp staging-overrides/js/pyq-library.js _site/js/pyq-library.js"));
-assert.ok(workflow.includes("cp staging-overrides/js/cbse-mcq-review.js _site/js/cbse-mcq-review.js"));
-assert.ok(workflow.indexOf("cp staging-overrides/js/cbse-mcq-review.js _site/js/cbse-mcq-review.js")>workflow.indexOf("cp js/cbse-mcq-review.js _site/js/cbse-mcq-review.js"),"staging override must be applied after the standard production asset copy");
+assert.ok(workflow.includes("cp js/pyq-library.js _site/js/pyq-library.js"),"production must publish the local-PDF-capable PYQ library");
+assert.ok(!workflow.includes("cp staging-overrides/pyq-library.html _site/pyq-library.html"),"staging overrides must never replace production assets");
+assert.ok(workflow.includes("cp staging-overrides/pyq-library.html _staging/pyq-library.html"),"staging-only PYQ page is applied to the staging copy");
+assert.ok(workflow.includes("cp staging-overrides/js/pyq-library.js _staging/js/pyq-library.js"));
+assert.ok(workflow.includes("cp staging-overrides/js/cbse-mcq-review.js _staging/js/cbse-mcq-review.js"));
+assert.ok(workflow.includes("cp -a _site _staging"),"staging must be derived from the validated production build before its overrides are applied");
 assert.ok(stagingReview.includes("safeOfficialPackageUrl")&&!stagingReview.includes("cbse-papers/files/"),"staging educator review must link to official CBSE ZIP packages, not local PDFs");
 for(const row of catalogue.records){
  assert.ok(/^https:\/\/www\.cbse\.gov\.in\/cbsenew\/.+\.zip$/i.test(row.paperUrl),"question package must be an official CBSE ZIP: "+row.id);
  if(row.markingSchemeUrl)assert.ok(/^https:\/\/www\.cbse\.gov\.in\/cbsenew\/.+\.zip$/i.test(row.markingSchemeUrl),"marking scheme must be an official CBSE ZIP: "+row.id);
 }
 assert.ok(workflow.includes("cp .cache/cbse-pyq-output/data/cbse-class10-pyq-files.json"));
-assert.ok(!workflow.includes("cp -R .cache/cbse-pyq-output/cbse-papers/. _site/cbse-papers/"),"staging must not publish extracted PDF payloads");
-assert.ok(workflow.includes("fs.existsSync('_site/cbse-papers')"),"build must fail if extracted PDFs accidentally enter the published site");
+assert.ok(!workflow.includes("cp -R .cache/cbse-pyq-output/cbse-papers/. _site/cbse-papers/"),"deployment must not publish extracted PDF payloads");
+assert.ok(workflow.includes("fs.existsSync('_site/cbse-papers')"),"build must fail if extracted PDFs accidentally enter the production site");
 const stagingPage=fs.readFileSync("staging-overrides/pyq-library.html","utf8");
 assert.ok(stagingPage.includes("does not host or redistribute"));
 const generator=fs.readFileSync("js/exam-paper-generator.js","utf8");
