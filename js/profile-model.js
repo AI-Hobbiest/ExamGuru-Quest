@@ -184,7 +184,7 @@
   function isValidBackup(bundle) {
     if(!bundle||bundle.schemaVersion!==1||bundle.kind!=="c10-playground-backup"||
        !validateProfile(bundle.profile)||!bundle.subjectData||typeof bundle.subjectData!=="object")return false;
-    const legacySubjects=["science","mathematics","english","social-science","hindi"],banksByClass={"3":["class-3-mathematics","class-3-mathematics-sof","class-3-english"],"6":["class-6-science","class-6-mathematics","class-6-english","class-6-social-science","class-6-science-sof","class-6-mathematics-sof","class-6-english-sof"],"10":legacySubjects};
+    const legacySubjects=["science","mathematics","english","social-science","hindi"],banksByClass={"3":["class-3-mathematics","class-3-mathematics-sof","class-3-english"],"6":["class-6-science","class-6-mathematics","class-6-english","class-6-social-science","class-6-science-sof","class-6-mathematics-sof","class-6-english-sof"],"10":legacySubjects,"12":["class-12-physics","class-12-chemistry","class-12-mathematics","class-12-biology","class-12-computer-science"]};
     const expected=banksByClass[String(bundle.profile.classLevel)]||legacySubjects,provided=Object.keys(bundle.subjectData);
     const hasCurrent=expected.every(subject=>Object.prototype.hasOwnProperty.call(bundle.subjectData,subject));
     const legacyOnly=legacySubjects.every(subject=>Object.prototype.hasOwnProperty.call(bundle.subjectData,subject))&&provided.every(subject=>legacySubjects.includes(subject));
@@ -209,7 +209,7 @@
            typeof response.subjectId!=="string"||!["answered","skipped"].includes(response.status))return false;
       }
     }
-    const allowed=new Set([...legacySubjects,...banksByClass["3"],...banksByClass["6"]]);
+    const allowed=new Set([...legacySubjects,...banksByClass["3"],...banksByClass["6"],...banksByClass["12"]]);
     for(const [subject,data] of Object.entries(bundle.subjectData)){
       if(!allowed.has(subject)||!data||typeof data!=="object")return false;
       if(data.progress && (!Array.isArray(data.progress.missed)||!Array.isArray(data.progress.attempts)||
