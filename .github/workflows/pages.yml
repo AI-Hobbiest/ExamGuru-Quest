@@ -126,6 +126,7 @@ jobs:
           node tests/chapter-reference-hub.test.js
           node tests/canonical-url.test.js
           node tests/stage-a-integration.test.js
+          node tests/class-12-curriculum.test.js
           node tests/app-shell.test.js
           node tests/knowledge-assistant.test.js
           node tests/institution-addons.test.js
