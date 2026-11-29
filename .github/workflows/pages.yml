@@ -16,6 +16,8 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -207,9 +209,6 @@ jobs:
           cp js/parent-assessments.js _site/js/parent-assessments.js
           cp js/exam-paper-self-study.js _site/js/exam-paper-self-study.js
           cp js/pyq-library.js _site/js/pyq-library.js
-          # Apply staging-only PYQ overrides; production keeps its existing in-portal PDF library.
-          cp staging-overrides/pyq-library.html _site/pyq-library.html
-          cp staging-overrides/js/pyq-library.js _site/js/pyq-library.js
           cp js/clat-engine.js _site/js/clat-engine.js
           cp js/clat-dashboard-model.js _site/js/clat-dashboard-model.js
           cp js/clat-dashboard.js _site/js/clat-dashboard.js
@@ -248,7 +247,6 @@ jobs:
           cp js/profile-manager.js _site/js/profile-manager.js
           cp js/admin-manager.js _site/js/admin-manager.js
           cp js/cbse-mcq-review.js _site/js/cbse-mcq-review.js
-          cp staging-overrides/js/cbse-mcq-review.js _site/js/cbse-mcq-review.js
           cp js/static-account-admin.js _site/js/static-account-admin.js
           cp js/family-access-admin.js _site/js/family-access-admin.js
           cp js/parent-dashboard.js _site/js/parent-dashboard.js
@@ -739,7 +737,31 @@ jobs:
         run: node tests/gamification.test.js && node tests/app-shell.test.js && node tests/report-print.test.js
       - name: Test Admin Workspace data handling and safety boundaries
         run: node tests/admin-workspace.test.js && node tests/account-contract.test.js && node tests/static-accounts.test.js
-      - name: Publish static site to public staging repository
+      - name: Configure production GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+      - name: Upload production Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy production site
+        if: github.event_name != 'pull_request'
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Prepare staging-only overrides
+        if: github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          rm -rf _staging
+          cp -a _site _staging
+          cp staging-overrides/pyq-library.html _staging/pyq-library.html
+          cp staging-overrides/js/pyq-library.js _staging/js/pyq-library.js
+          cp staging-overrides/js/cbse-mcq-review.js _staging/js/cbse-mcq-review.js
+          test -s _staging/pyq-library.html
+          test -s _staging/js/pyq-library.js
+          test -s _staging/js/cbse-mcq-review.js
+      - name: Publish staging site to separate repository
         if: github.event_name != 'pull_request'
         shell: bash
         env:
@@ -750,11 +772,11 @@ jobs:
             echo "::error::DEPLOY_TOKEN secret is missing."
             exit 1
           fi
-          git -C _site init
-          git -C _site config user.name "ExamGuru Deployment"
-          git -C _site config user.email "examguru-deploy[bot]@users.noreply.github.com"
-          git -C _site add --all
-          git -C _site commit -m "Deploy ExamGuru Quest staging build ${GITHUB_SHA}"
-          git -C _site branch -M main
-          git -C _site remote add origin "https://x-access-token:${DEPLOY_TOKEN}@github.com/AI-Hobbiest/ExamGuru-Quest-Site.git"
-          git -C _site push --force origin main
+          git -C _staging init
+          git -C _staging config user.name "ExamGuru Deployment"
+          git -C _staging config user.email "examguru-deploy[bot]@users.noreply.github.com"
+          git -C _staging add --all
+          git -C _staging commit -m "Deploy ExamGuru Quest staging build ${GITHUB_SHA}"
+          git -C _staging branch -M main
+          git -C _staging remote add origin "https://x-access-token:${DEPLOY_TOKEN}@github.com/AI-Hobbiest/ExamGuru-Quest-Site.git"
+          git -C _staging push --force origin main
