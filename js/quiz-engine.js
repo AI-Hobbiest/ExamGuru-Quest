@@ -8,7 +8,11 @@ const SUBJECTS = {
   english: { title:"English", icon:"📚", subtitle:"Practise reading, grammar and original questions about the prescribed literature." },
   "english-sof": { title:"English - SOF", icon:"🏆", subtitle:"Class 6 SOF International English Olympiad (IEO) practice across vocabulary, grammar, reading and verbal ability." },
   "social-science": { title:"Social Science", icon:"🌍", subtitle:"Connect historical evidence, geography, democratic ideas and economic choices." },
-  hindi: { title:"Hindi · Course A / Course B", icon:"📝", subtitle:"Core grammar, comprehension, and starter literature practice. Choose the course that matches your school." }
+  hindi: { title:"Hindi · Course A / Course B", icon:"📝", subtitle:"Core grammar, comprehension, and starter literature practice. Choose the course that matches your school." },
+  physics: { title:"Physics", icon:"⚛️", subtitle:"Build conceptual understanding through numericals, diagrams, derivations and application-based practice." },
+  chemistry: { title:"Chemistry", icon:"🧪", subtitle:"Practise physical, organic and inorganic chemistry with concept-led explanations and board-style questions." },
+  biology: { title:"Biology", icon:"🧬", subtitle:"Explore genetics, reproduction, biotechnology, ecology and human welfare through concept checks." },
+  "computer-science": { title:"Computer Science", icon:"💻", subtitle:"Practise Python programming, data structures, networks, databases and SQL." }
 };
 const $ = id => document.getElementById(id);
 const subject = new URLSearchParams(location.search).get("subject") || "mathematics";
@@ -25,7 +29,7 @@ function readActiveStudent(){
 const activeStudent = readActiveStudent();
 const classId = String(activeStudent && activeStudent.classId || "10");
 const bankId = classId === "10" ? subject : "class-" + classId + "-" + subject;
-const CLASS_SUBJECTS = { "3":["mathematics","mathematics-sof","english"], "6":["science","science-sof","mathematics","mathematics-sof","english","english-sof","social-science"], "10":["science","mathematics","english","social-science","hindi"] };
+const CLASS_SUBJECTS = { "3":["mathematics","mathematics-sof","english"], "6":["science","science-sof","mathematics","mathematics-sof","english","english-sof","social-science"], "10":["science","mathematics","english","social-science","hindi"], "12":["physics","chemistry","mathematics","biology","computer-science"] };
 const config = SUBJECTS[subject];
 const requestParams=new URLSearchParams(location.search);
 const initialCollection=requestParams.get("collection")||"";
