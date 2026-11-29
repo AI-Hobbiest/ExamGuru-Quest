@@ -90,7 +90,7 @@ const delay=()=>new Promise(resolve=>setImmediate(resolve));
  assert.equal(elements.statQuestions.textContent,"8","published question summary counts actual bank records from available class-specific banks");
  assert.equal(elements.statClasses.textContent,"8","class catalogue loaded, including Class 3");
  assert.ok(elements.questionBankInventoryStatus.textContent.includes("8 questions counted across 4 available primary banks"),"question-bank inventory dynamically totals available JSON banks");
- assert.equal(elements.questionBankInventory.children[0].children[1].children.length,16,"inventory lists all fifteen supported bank files and a total row");
+ assert.equal(elements.questionBankInventory.children[0].children[1].children.length,21,"inventory lists all twenty supported bank files and a total row");
  assert.equal(elements.questionBankInventory.children[0].children[1].children[6].children[0].textContent,"Class 3 · English","Class 3 English appears in the Admin inventory");
  assert.equal(elements.questionBankInventory.children[0].children[1].children[7].children[0].textContent,"Class 3 · Mathematics SOF","Class 3 SOF IMO appears in the Admin inventory");
  assert.ok(manager.includes('id:"class-3-mathematics-sof",subjectId:"mathematics-sof",title:"Mathematics · SOF"'),"Class 3 SOF IMO is included in class-level report aggregation");
