@@ -32,7 +32,8 @@
   }
   function ledgerEntries(){
     const classId=currentClassId();
-    const subjectIds=classId==="6"
+    const subjectIds=classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]
+      : classId==="6"
       ? ["science","science-sof","mathematics","mathematics-sof","english","english-sof","social-science"]
       : classId==="3"
         ? ["mathematics","mathematics-sof","english"]
