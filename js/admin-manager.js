@@ -5,11 +5,12 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const SUBJECTS={science:"Science",mathematics:"Mathematics",english:"English","social-science":"Social Science",hindi:"Hindi","science-sof":"Science · SOF","mathematics-sof":"Mathematics · SOF","english-sof":"English · SOF"};
+  const SUBJECTS={science:"Science",mathematics:"Mathematics",english:"English","social-science":"Social Science",hindi:"Hindi",physics:"Physics",chemistry:"Chemistry",biology:"Biology","computer-science":"Computer Science","science-sof":"Science · SOF","mathematics-sof":"Mathematics · SOF","english-sof":"English · SOF"};
   const REPORT_BANKS_BY_CLASS={
     "3":[{id:"class-3-mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"class-3-mathematics-sof",subjectId:"mathematics-sof",title:"Mathematics · SOF"},{id:"class-3-english",subjectId:"english",title:"English"}],
     "6":[{id:"class-6-science",subjectId:"science",title:"Science"},{id:"class-6-mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"class-6-english",subjectId:"english",title:"English"},{id:"class-6-social-science",subjectId:"social-science",title:"Social Science"},{id:"class-6-science-sof",subjectId:"science-sof",title:"Science · SOF"},{id:"class-6-mathematics-sof",subjectId:"mathematics-sof",title:"Mathematics · SOF"},{id:"class-6-english-sof",subjectId:"english-sof",title:"English · SOF"}],
-    "10":[{id:"science",subjectId:"science",title:"Science"},{id:"mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"english",subjectId:"english",title:"English"},{id:"social-science",subjectId:"social-science",title:"Social Science"},{id:"hindi",subjectId:"hindi",title:"Hindi"}]
+    "10":[{id:"science",subjectId:"science",title:"Science"},{id:"mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"english",subjectId:"english",title:"English"},{id:"social-science",subjectId:"social-science",title:"Social Science"},{id:"hindi",subjectId:"hindi",title:"Hindi"}],
+    "12":[{id:"class-12-physics",subjectId:"physics",title:"Physics"},{id:"class-12-chemistry",subjectId:"chemistry",title:"Chemistry"},{id:"class-12-mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"class-12-biology",subjectId:"biology",title:"Biology"},{id:"class-12-computer-science",subjectId:"computer-science",title:"Computer Science"}]
   };
   const reportBanksForClass=id=>REPORT_BANKS_BY_CLASS[String(id)]||REPORT_BANKS_BY_CLASS["10"];
   const EMPTY_CLASSES={schemaVersion:1,kind:"class-catalog",classes:[]};
@@ -43,7 +44,12 @@
     {classId:"6",classLabel:"Class 6",subject:"social-science",path:"class-6-social-science.json",label:"Class 6 · Social Science"},
     {classId:"6",classLabel:"Class 6",subject:"science-sof",path:"class-6-science-sof.json",label:"Class 6 · Science SOF"},
     {classId:"6",classLabel:"Class 6",subject:"mathematics-sof",path:"class-6-mathematics-sof.json",label:"Class 6 · Mathematics SOF"},
-    {classId:"6",classLabel:"Class 6",subject:"english-sof",path:"class-6-english-sof.json",label:"Class 6 · English SOF"}
+    {classId:"6",classLabel:"Class 6",subject:"english-sof",path:"class-6-english-sof.json",label:"Class 6 · English SOF"},
+    {classId:"12",classLabel:"Class 12",subject:"physics",path:"class-12-physics.json",label:"Class 12 · Physics"},
+    {classId:"12",classLabel:"Class 12",subject:"chemistry",path:"class-12-chemistry.json",label:"Class 12 · Chemistry"},
+    {classId:"12",classLabel:"Class 12",subject:"mathematics",path:"class-12-mathematics.json",label:"Class 12 · Mathematics"},
+    {classId:"12",classLabel:"Class 12",subject:"biology",path:"class-12-biology.json",label:"Class 12 · Biology"},
+    {classId:"12",classLabel:"Class 12",subject:"computer-science",path:"class-12-computer-science.json",label:"Class 12 · Computer Science"}
   ];
 
   function structuredCloneSafe(value){return JSON.parse(JSON.stringify(value));}
