@@ -8,7 +8,8 @@
       {id:"class-6-english",subjectId:"english",title:"English"},{id:"class-6-social-science",subjectId:"social-science",title:"Social Science"},
       {id:"class-6-science-sof",subjectId:"science-sof",title:"Science · SOF"},{id:"class-6-mathematics-sof",subjectId:"mathematics-sof",title:"Mathematics · SOF"},{id:"class-6-english-sof",subjectId:"english-sof",title:"English · SOF"}
     ],
-    "10":[{id:"science",subjectId:"science",title:"Science"},{id:"mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"english",subjectId:"english",title:"English"},{id:"social-science",subjectId:"social-science",title:"Social Science"},{id:"hindi",subjectId:"hindi",title:"Hindi"}]
+    "10":[{id:"science",subjectId:"science",title:"Science"},{id:"mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"english",subjectId:"english",title:"English"},{id:"social-science",subjectId:"social-science",title:"Social Science"},{id:"hindi",subjectId:"hindi",title:"Hindi"}],
+    "12":[{id:"class-12-physics",subjectId:"physics",title:"Physics"},{id:"class-12-chemistry",subjectId:"chemistry",title:"Chemistry"},{id:"class-12-mathematics",subjectId:"mathematics",title:"Mathematics"},{id:"class-12-biology",subjectId:"biology",title:"Biology"},{id:"class-12-computer-science",subjectId:"computer-science",title:"Computer Science"}]
   };
   const LEGACY_SUBJECTS=["science","mathematics","english","social-science","hindi"];
   const SUBJECT_TITLES=Object.fromEntries(Object.values(BANKS_BY_CLASS).flat().map(entry=>[entry.id,entry.title]));
