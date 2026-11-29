@@ -39,4 +39,16 @@ assert.ok(read("admin.html").includes("Preview student Study Library"), "Admin a
 assert.ok(read("study.html").includes('id="studyBackLink"'), "Study Library must provide contextual back navigation");
 assert.ok(read("js/study-library.js").includes('back.href="./admin.html#tab-knowledge"'), "Admin preview must return to Knowledge Base, not Student Dashboard");
 assert.ok(read("js/study-library.js").includes('title.textContent="Study Library Preview"'), "Admin must see a clearly labelled preview");
+
+const classCatalog=JSON.parse(read("data/classes.json"));
+const class12=classCatalog.classes.find(item=>item.classId==="12");
+assert.deepEqual(JSON.parse(JSON.stringify(class12.subjects)),["physics","chemistry","mathematics","biology","computer-science"]);
+for(const [file,subject] of [["class-12-physics.json","physics"],["class-12-chemistry.json","chemistry"],["class-12-mathematics.json","mathematics"],["class-12-biology.json","biology"],["class-12-computer-science.json","computer-science"]]){
+  assert.ok(read("js/admin-manager.js").includes('path:"'+file+'"'),"Admin editor must register "+subject);
+  assert.ok(read("js/profile-manager.js").includes('id:"'+file.replace(".json","")+'"'),"Profile history must register "+subject);
+}
+assert.ok(read("js/quiz-engine.js").includes('"12":["physics","chemistry","mathematics","biology","computer-science"]'));
+assert.ok(read("js/dashboard-manager.js").includes('classId==="12" ? ["physics","chemistry","mathematics","biology","computer-science"]'));
+assert.ok(read("js/profile-model.js").includes('banksByClass["12"]'));
+
 console.log("Stage A integration passed: SOF analytics/reporting, class-specific backups, chapter attribution, Class 3 English, Admin SOF banks and Parent sign-in.");
