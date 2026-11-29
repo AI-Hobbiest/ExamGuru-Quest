@@ -3,7 +3,7 @@
   "use strict";
   const SUBJECTS={
     science:"Science",mathematics:"Mathematics",english:"English","social-science":"Social Science",hindi:"Hindi",
-    "science-sof":"Science · SOF","mathematics-sof":"Mathematics · SOF","english-sof":"English · SOF"
+    "science-sof":"Science · SOF","mathematics-sof":"Mathematics · SOF","english-sof":"English · SOF",physics:"Physics",chemistry:"Chemistry",biology:"Biology","computer-science":"Computer Science"
   };
   const $=id=>document.getElementById(id);
   const profileStore=window.C10Storage.createLocalStore({
