@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "kind": "cbse-class-12-curriculum-inventory",
+  "classId": "12",
+  "academicSession": "2026-27",
+  "boardExamYear": 2027,
+  "status": "verified-initial-inventory",
+  "sourcePolicy": "Official CBSE 2026-27 subject curriculum PDFs are authoritative. Chapter/topic scope must follow the PDF exactly; NCERT material explicitly excluded by CBSE is not testable. Sample question papers and marking schemes guide assessment style, not syllabus expansion.",
+  "questionBankPolicy": {
+    "minimumQuestionsPerChapter": 100,
+    "difficulty": [
+      "Easy",
+      "Medium",
+      "Hard",
+      "Challenge"
+    ],
+    "competencyTags": [
+      "Knowledge & Understanding",
+      "Application",
+      "Analysis/Evaluation/Creation"
+    ],
+    "requireExplanation": true,
+    "requireUniqueStems": true,
+    "avoidNearDuplicateRewordings": true,
+    "computerScience": "CBSE defines three syllabus units rather than numbered chapters in the Class XII curriculum. Maintain unit/topic tags and a minimum 100-question pool per official unit; keep practical programming, SQL lab and project preparation separate from MCQs."
+  },
+  "subjects": [
+    {
+      "id": "physics",
+      "name": "Physics",
+      "code": "042",
+      "theoryMarks": 70,
+      "practicalMarks": 30,
+      "theoryDurationMinutes": 180,
+      "unitWeightage": [
+        {
+          "unit": "Electrostatics + Current Electricity",
+          "marks": 16,
+          "chapters": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "unit": "Magnetic Effects of Current and Magnetism + Electromagnetic Induction and Alternating Currents",
+          "marks": 17,
+          "chapters": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "unit": "Electromagnetic Waves + Optics",
+          "marks": 18,
+          "chapters": [
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "unit": "Dual Nature of Radiation and Matter + Atoms and Nuclei",
+          "marks": 12,
+          "chapters": [
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "unit": "Electronic Devices",
+          "marks": 7,
+          "chapters": [
+            14
+          ]
+        }
+      ],
+      "chapters": [
+        "Electric Charges and Fields",
+        "Electrostatic Potential and Capacitance",
+        "Current Electricity",
+        "Moving Charges and Magnetism",
+        "Magnetism and Matter",
+        "Electromagnetic Induction",
+        "Alternating Current",
+        "Electromagnetic Waves",
+        "Ray Optics and Optical Instruments",
+        "Wave Optics",
+        "Dual Nature of Radiation and Matter",
+        "Atoms",
+        "Nuclei",
+        "Semiconductor Electronics: Materials, Devices and Simple Circuits"
+      ],
+      "scopeNote": "Use the exact topic inclusions in the official PDF. CBSE states that NCERT textbook content marked excluded for 2026-27 is not to be tested. Practical assessment is a separate 30-mark track."
+    },
+    {
+      "id": "chemistry",
+      "name": "Chemistry",
+      "code": "043",
+      "theoryMarks": 70,
+      "practicalMarks": 30,
+      "theoryDurationMinutes": 180,
+      "chapters": [
+        {
+          "name": "Solutions",
+          "marks": 7
+        },
+        {
+          "name": "Electrochemistry",
+          "marks": 9
+        },
+        {
+          "name": "Chemical Kinetics",
+          "marks": 7
+        },
+        {
+          "name": "d- and f-Block Elements",
+          "marks": 7
+        },
+        {
+          "name": "Coordination Compounds",
+          "marks": 7
+        },
+        {
+          "name": "Haloalkanes and Haloarenes",
+          "marks": 6
+        },
+        {
+          "name": "Alcohols, Phenols and Ethers",
+          "marks": 6
+        },
+        {
+          "name": "Aldehydes, Ketones and Carboxylic Acids",
+          "marks": 8
+        },
+        {
+          "name": "Amines",
+          "marks": 6
+        },
+        {
+          "name": "Biomolecules",
+          "marks": 7
+        }
+      ],
+      "formativeOnly": [
+        "Surface Chemistry",
+        "General Principles and Processes of Isolation of Elements",
+        "Polymers",
+        "Chemistry in Everyday Life"
+      ],
+      "scopeNote": "The four listed topics are included for formative reinforcement only and are not part of summative assessment. Do not generate board-exam MCQs from them. Chemistry practicals are maintained separately."
+    },
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "code": "041",
+      "theoryMarks": 80,
+      "internalAssessmentMarks": 20,
+      "theoryDurationMinutes": 180,
+      "unitWeightage": [
+        {
+          "unit": "Relations and Functions",
+          "marks": 8,
+          "chapters": [
+            1,
+            2
+          ]
+        },
+        {
+          "unit": "Algebra",
+          "marks": 10,
+          "chapters": [
+            3,
+            4
+          ]
+        },
+        {
+          "unit": "Calculus",
+          "marks": 35,
+          "chapters": [
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "unit": "Vectors and Three-Dimensional Geometry",
+          "marks": 14,
+          "chapters": [
+            10,
+            11
+          ]
+        },
+        {
+          "unit": "Linear Programming",
+          "marks": 5,
+          "chapters": [
+            12
+          ]
+        },
+        {
+          "unit": "Probability",
+          "marks": 8,
+          "chapters": [
+            13
+          ]
+        }
+      ],
+      "chapters": [
+        "Relations and Functions",
+        "Inverse Trigonometric Functions",
+        "Matrices",
+        "Determinants",
+        "Continuity and Differentiability",
+        "Applications of Derivatives",
+        "Integrals",
+        "Application of Integrals",
+        "Differential Equations",
+        "Vector Algebra",
+        "Three-Dimensional Geometry",
+        "Linear Programming",
+        "Probability"
+      ],
+      "scopeNote": "CBSE provides unit-wise marks, not chapter-wise weightage. Ensure full chapter coverage; do not infer individual chapter marks from unit totals."
+    },
+    {
+      "id": "biology",
+      "name": "Biology",
+      "code": "044",
+      "theoryMarks": 70,
+      "practicalMarks": 30,
+      "theoryDurationMinutes": 180,
+      "unitWeightage": [
+        {
+          "unit": "Reproduction",
+          "marks": 16,
+          "chapters": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "unit": "Genetics and Evolution",
+          "marks": 20,
+          "chapters": [
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "unit": "Biology and Human Welfare",
+          "marks": 12,
+          "chapters": [
+            7,
+            8
+          ]
+        },
+        {
+          "unit": "Biotechnology and its Applications",
+          "marks": 12,
+          "chapters": [
+            9,
+            10
+          ]
+        },
+        {
+          "unit": "Ecology and Environment",
+          "marks": 10,
+          "chapters": [
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "chapters": [
+        "Sexual Reproduction in Flowering Plants",
+        "Human Reproduction",
+        "Reproductive Health",
+        "Principles of Inheritance and Variation",
+        "Molecular Basis of Inheritance",
+        "Evolution",
+        "Human Health and Diseases",
+        "Microbes in Human Welfare",
+        "Biotechnology - Principles and Processes",
+        "Biotechnology and its Applications",
+        "Organisms and Populations",
+        "Ecosystem",
+        "Biodiversity and its Conservation"
+      ],
+      "formativeOnly": [
+        "Environmental Issues"
+      ],
+      "scopeNote": "Environmental Issues is included for formative assessment only, not summative assessment. Biology practicals are a separate 30-mark track."
+    },
+    {
+      "id": "computer-science",
+      "name": "Computer Science",
+      "code": "083",
+      "theoryMarks": 70,
+      "practicalMarks": 30,
+      "theoryDurationMinutes": 180,
+      "units": [
+        {
+          "name": "Computational Thinking and Programming - 2",
+          "marks": 40,
+          "topics": [
+            "Revision of Class XI Python",
+            "Functions: built-in, module and user-defined; parameters and arguments; default and positional parameters; return values; flow of execution; local and global scope",
+            "Exception handling: try, except, finally",
+            "Text files: modes, read/write/append, with clause, seek and tell",
+            "Binary files: pickle, dump/load, create/read/search/append/update",
+            "CSV files: csv module, reader, writer, writerow, writerows",
+            "Stack: push, pop and list implementation"
+          ]
+        },
+        {
+          "name": "Computer Networks",
+          "marks": 10,
+          "topics": [
+            "Evolution of networks: ARPANET, NSFNET, Internet",
+            "Data communication components, bandwidth, data transfer rate, IP address, circuit and packet switching",
+            "Wired and wireless transmission media",
+            "Network devices",
+            "Network types: PAN, LAN, MAN, WAN; topologies: Bus, Star, Tree",
+            "Protocols: HTTP, FTP, PPP, SMTP, TCP/IP, POP3, HTTPS, TELNET, VoIP",
+            "Web services: WWW, HTML, XML, domain names, URL, websites, browsers, servers, hosting"
+          ]
+        },
+        {
+          "name": "Database Management",
+          "marks": 20,
+          "topics": [
+            "Database concepts and need",
+            "Relational model: relation, attribute, tuple, domain, degree, cardinality and keys",
+            "SQL: DDL, DML, data types, constraints, database/table commands, insert, delete, select, update, filters, sorting, aggregates, grouping, joins",
+            "Python-SQL connectivity: connect, cursor, execute, commit, fetchone, fetchall, rowcount and parameterized query formats"
+          ]
+        }
+      ],
+      "scopeNote": "CBSE defines three official units, not numbered Class XII chapters. Practical evaluation, Python lab programs, SQL query sets, Python-SQL connectivity programs, project and viva must be developed as a separate practical track."
+    }
+  ],
+  "officialSources": [
+    "https://cbseacademic.nic.in/curriculum_2027.html",
+    "https://cbseacademic.nic.in/SQP_CLASSXII_2026-27.html",
+    "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Physics_SecP2_2026-27.pdf",
+    "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Chemistry_SecP2_2026-27.pdf",
+    "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Maths_SecP2_2026-27.pdf",
+    "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Biology_SecP2_2026-27.pdf",
+    "https://cbseacademic.nic.in/web_material/CurriculumMain27/SecPart2/Computer_Science_SecP2_2026-27.pdf"
+  ]
+}
