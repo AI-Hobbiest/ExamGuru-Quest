@@ -1,6 +1,6 @@
-# C10 Playground account-service setup — deferred
+# ExamGuru Cloudflare account and secure-content service setup
 
-> **Not part of the current release.** The current GitHub Pages MVP uses `data/student-accounts.json` and does not require Cloudflare. Follow this document only if you later decide that secure server-side authentication, private account storage, cross-device sync or central reports are necessary.
+The Cloudflare Worker is the server-side account and content-authorization service for ExamGuru. Student username/password authentication, session validation, class/subscription entitlements and encrypted private-content delivery run in the Worker. GitHub Pages remains the frontend. The secure-content routes are implemented in `content.js`; see `CONTENT_SECURITY.md` for the content-encryption and private-staging rollout.
 
 This is a one-time setup for the **optional central account service** behind the GitHub Pages site.
 
@@ -9,7 +9,7 @@ This is a one-time setup for the **optional central account service** behind the
 - Student accounts, password hashes, sessions and progress are stored in Cloudflare D1 behind the Worker API. GitHub Pages remains the frontend.
 - Keep all secrets in Cloudflare Worker secrets or the Cloudflare dashboard. Never commit secrets, student passwords or student backup JSON to this public repository.
 
-The account features do not become active until these setup steps are completed. If `js/api-config.js` is empty, the site continues in local-only mode.
+The central account and secure-content features do not become active until the D1 database, Worker secrets and frontend API URL are configured. If `js/api-config.js` is empty, the site continues in its existing local-only mode. Do not treat local-only authentication as secure subscription enforcement.
 
 ## 1. Create a D1 database
 
@@ -140,3 +140,8 @@ npx wrangler d1 execute examguru-quest --remote --file=./migrations/0006_m4_bran
 ```
 
 Then deploy the Worker from `cloudflare/` using the configured D1 binding. Migration 0006 is additive and creates delegated branch-admin appointments plus operational integrity triggers. School Admin memberships can manage institution-wide or explicitly scoped branches; delegated branch admins are limited to their appointed branch. Parent/guardian links are restricted to School Admin. Never run this migration or deploy the Worker without an approved backup and explicit production rollout approval.
+
+
+## Secure encrypted content
+
+Follow [CONTENT_SECURITY.md](./CONTENT_SECURITY.md) to apply migration 0007, configure the read-only private-staging token and encryption master key, encrypt the Q-bank/PYQ assets, create the private manifest, and validate class/subscription authorization. Do not remove the legacy public data assets or switch production content loaders until the encrypted inventory is complete and the rollout has passed regression testing.
