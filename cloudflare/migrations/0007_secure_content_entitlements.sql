@@ -4,7 +4,7 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS content_subscriptions (
   subscription_id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  class_id TEXT NOT NULL REFERENCES classes(class_id) ON DELETE RESTRICT,
+  class_id TEXT NOT NULL, -- supports CBSE grades and competitive-exam cohorts (e.g. CLAT)
   subject_id TEXT,
   status TEXT NOT NULL DEFAULT 'active' CHECK(status IN ('active','revoked','expired')),
   starts_at TEXT NOT NULL,
