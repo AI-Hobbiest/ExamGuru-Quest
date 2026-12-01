@@ -20,3 +20,8 @@ ADMIN_GITHUB_USERS = "AI-Hobbiest"
 # Explicit bootstrap list for the global platform_admin RBAC grant (GitHub login, not email).
 PLATFORM_ADMIN_GITHUB_USERS = "AI-Hobbiest"
 GITHUB_CLIENT_ID = "REPLACE_WITH_GITHUB_OAUTH_CLIENT_ID"
+
+# Private content source. The token and encryption key are Worker secrets, not vars.
+CONTENT_SOURCE_REPO = "AI-Hobbiest/ExamGuru-Quest-Site"
+CONTENT_SOURCE_REF = "main"
+CONTENT_MANIFEST_PATH = "content/manifest.json"
