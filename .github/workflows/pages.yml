@@ -24,6 +24,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  validate-staging-access:
+    # This runs on same-repository PRs only and validates the exact secret
+    # used by production, without publishing or deploying the Pages site.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout private canonical staging repository
+        uses: actions/checkout@v4
+        with:
+          repository: AI-Hobbiest/ExamGuru-Quest-Site
+          ref: main
+          token: ${{ secrets.DEPLOY_TOKEN }}
+          path: _staging-source
+      - name: Verify required staging content is readable
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _staging-source/data/class-12-curriculum.json
+          test -d _staging-source/data/exam-papers
+          test -d _staging-source/data/clat
+          test -d _staging-source/science-payload
+          echo "DEPLOY_TOKEN can read the private staging repository and required content."
+
   deploy:
     runs-on: ubuntu-latest
     steps:
