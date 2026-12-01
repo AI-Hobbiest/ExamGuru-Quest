@@ -67,11 +67,30 @@
   async function logout(){
     try{if(sessionToken&&isConfigured())await request("/api/auth/logout",{method:"POST",body:{}});}finally{clearSession();}
   }
+  async function binaryRequest(path) {
+    if(!isConfigured())throw new Error("Central content service is not configured.");
+    const headers=new Headers();
+    if(sessionToken)headers.set("Authorization","Bearer "+sessionToken);
+    let response;
+    try{response=await fetch(BASE+path,{method:"GET",headers,cache:"no-store",redirect:"follow"});}
+    catch(_){throw new Error("Cannot reach the secure content service.");}
+    if(response.status===401)clearSession();
+    if(!response.ok){
+      const payload=await response.json().catch(()=>({}));
+      throw new Error(payload.error||("Content service returned HTTP "+response.status+"."));
+    }
+    return response.blob();
+  }
   function api(path,options){return request(path,options);}
   function currentRole(){return cachedUser&&cachedUser.role||null;}
   window.C10Api=Object.freeze({
     isConfigured,isAuthenticated,currentRole,request,api,githubLogin,completeGithubCallback,
     loginStudent,currentUser,logout,getToken:()=>sessionToken,studentLoginPage,openStudentAccount,
+    contentManifest:()=>request("/api/content/manifest"),
+    getContent:id=>binaryRequest("/api/content/"+encodeURIComponent(id)),
+    contentSubscriptions:classId=>request("/api/admin/content-subscriptions"+(classId?"?"+new URLSearchParams({classId}):"")),
+    grantContentSubscription:entry=>request("/api/admin/content-subscriptions",{method:"POST",body:entry}),
+    revokeContentSubscription:id=>request("/api/admin/content-subscriptions/"+encodeURIComponent(id),{method:"DELETE"}),
     studentMe:()=>request("/api/student/me"),
     updateStudentProfile:profile=>request("/api/student/profile",{method:"PATCH",body:profile}),
     changeStudentPassword:(currentPassword,newPassword)=>request("/api/student/change-password",{method:"POST",body:{currentPassword,newPassword}}),
