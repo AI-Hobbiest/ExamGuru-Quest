@@ -96,6 +96,12 @@ jobs:
           fi
           test -s "$manifest"
           test -s "$queue"
+      - name: Validate secure content service
+        run: |
+          node --check --input-type=module < cloudflare/worker.js
+          node --check --input-type=module < cloudflare/content.js
+          node --check scripts/encrypt_examguru_content.mjs
+          node tests/cloudflare-content.test.mjs
       - name: Run quiz regression tests
         run: |
           node tests/demo-environment.test.js
