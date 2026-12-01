@@ -24,7 +24,7 @@ async function fetchPrivateFile(env,path){
   if(!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)||!/^[A-Za-z0-9._/-]{1,100}$/.test(ref))throw new Error("Private content source configuration is invalid.");
   if(!env.CONTENT_SOURCE_TOKEN)throw new Error("Private content source is not configured.");
   const url="https://api.github.com/repos/"+repo+"/contents/"+githubPath(path)+"?ref="+encodeURIComponent(ref);
-  const result=await fetch(url,{headers:{"Authorization":"Bearer "+env.CONTENT_SOURCE_TOKEN,"Accept":"application/vnd.github.raw","X-GitHub-Api-Version":"2022-11-28","User-Agent":"ExamGuru-Quest-Content-Service"}});
+  const result=await fetch(url,{headers:{"Authorization":"Bearer "+env.CONTENT_SOURCE_TOKEN,"Accept":"application/vnd.github.raw+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"ExamGuru-Quest-Content-Service"}});
   if(!result.ok){if(result.status===404)throw new Error("Requested private content file was not found.");if(result.status===401||result.status===403)throw new Error("Private content source authorization failed.");throw new Error("Private content source returned HTTP "+result.status+".");}
   return new Uint8Array(await result.arrayBuffer());
 }
@@ -94,13 +94,19 @@ export async function handleContentAdminRequest(request,env,who){
     return response(request,env,{ok:true,subscriptions:result.results||[]});
   }
   if(url.pathname===base&&request.method==="POST"){
+    const length=Number(request.headers.get("Content-Length")||0);
+    if(length>16384)return fail(request,env,413,"Subscription request is too large.");
     const body=await request.json().catch(()=>null);if(!body||typeof body!=="object")return fail(request,env,400,"A JSON subscription payload is required.");
     const studentId=String(body.studentId||"").trim(),classId=String(body.classId||"").trim(),subjectId=body.subjectId==null||body.subjectId===""?null:String(body.subjectId).trim();
     if(!studentId||!CLASS_ID.test(classId)||(subjectId&&!SUBJECT_ID.test(subjectId)))return fail(request,env,400,"Student ID, valid class and optional subject are required.");
     const student=await env.DB.prepare("SELECT p.user_id,p.class_id,p.status FROM student_profiles p JOIN users u ON u.id=p.user_id WHERE upper(p.student_id)=upper(?) AND u.role='student'").bind(studentId).first();
     if(!student||student.status!=="active")return fail(request,env,404,"Active student account not found.");
     if(String(student.class_id)!==classId)return fail(request,env,400,"Subscription class must match the student's current class.");
-    const now=new Date().toISOString(),startsAt=body.startsAt?new Date(body.startsAt).toISOString():now,endsAt=body.endsAt?new Date(body.endsAt).toISOString():null;
+    const now=new Date().toISOString();
+    const startMs=body.startsAt?Date.parse(body.startsAt):Date.now();
+    const endMs=body.endsAt?Date.parse(body.endsAt):null;
+    if(!Number.isFinite(startMs)||(endMs!==null&&!Number.isFinite(endMs)))return fail(request,env,400,"Subscription dates must be valid ISO date/time values.");
+    const startsAt=new Date(startMs).toISOString(),endsAt=endMs===null?null:new Date(endMs).toISOString();
     if(endsAt&&endsAt<=startsAt)return fail(request,env,400,"Subscription end must be after its start.");
     const duplicate=await env.DB.prepare("SELECT subscription_id FROM content_subscriptions WHERE user_id=? AND class_id=? AND COALESCE(subject_id,'')=COALESCE(?,'') AND status='active' AND (ends_at IS NULL OR ends_at>?) LIMIT 1").bind(student.user_id,classId,subjectId,now).first();
     if(duplicate)return fail(request,env,409,"An active subscription already exists for this student and scope.");
