@@ -1,4 +1,5 @@
 import { handleM4 } from "./m4.js";
+import { handleContentRequest, handleContentAdminRequest } from "./content.js";
 const SUBJECTS = new Set(["science","mathematics","english","social-science","hindi","science-sof","mathematics-sof","english-sof"]);
 const PASSWORD_ITERATIONS = 210000;
 const SESSION_HOURS = 8;
@@ -612,6 +613,11 @@ export default {
          !((path==="/api/auth/me"&&method==="GET")||(path==="/api/auth/logout"&&method==="POST")||(path==="/api/student/change-password"&&method==="POST"))) {
         return fail(request,env,403,"Change your temporary password before accessing student data.");
       }
+      if(path.startsWith("/api/content/")) {
+        const isContentAdmin=who.role==="admin"&&await hasPlatformAdminGrant(env,who);
+        const contentResponse=await handleContentRequest(request,env,who,isContentAdmin);
+        if(contentResponse)return contentResponse;
+      }
       if(path==="/api/auth/me"&&method==="GET"){
         await env.DB.prepare("UPDATE auth_sessions SET last_seen_at=? WHERE token_hash=?").bind(isoNow(),await sha256((request.headers.get("Authorization")||"").slice(7))).run();
         return json(request,env,{ok:true,user:publicUser(who),profile:who.role==="student"?profileFor(who):null,mustChangePassword:Number(who.must_change_password)===1});
@@ -626,6 +632,8 @@ export default {
       if(path==="/api/student/account-return"&&method==="POST")return await studentAccountReturn(request,env,who);
 
       if(!(await hasPlatformAdminGrant(env,who)))return fail(request,env,403,"Active Platform Admin grant required.");
+      const contentAdminResponse=await handleContentAdminRequest(request,env,who);
+      if(contentAdminResponse)return contentAdminResponse;
       if(path==="/api/admin/classes"&&method==="GET")return await adminListClasses(request,env);
       if(path==="/api/admin/classes"&&method==="POST")return await adminWriteClass(request,env,who);
       const classMatch=path.match(/^\/api\/admin\/classes\/([A-Za-z0-9_-]+)$/);
