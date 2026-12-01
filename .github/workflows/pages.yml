@@ -27,10 +27,35 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout application and build scripts
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      # Production remains the public application. Staging is the canonical
+      # source for Q-bank/PYQ content. Existing in-app account records are kept
+      # in the production workspace and are not overwritten by this sync.
+      - name: Checkout canonical staging content
+        if: github.event_name != 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          repository: AI-Hobbiest/ExamGuru-Quest-Site
+          ref: main
+          token: ${{ secrets.DEPLOY_TOKEN }}
+          path: _staging-source
+      - name: Sync canonical staging content
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s _staging-source/data/class-12-curriculum.json
+          test -d _staging-source/data/exam-papers
+          test -d _staging-source/data/clat
+          test -d _staging-source/science-payload
+          # Account and family access files remain owned by the production app.
+          rsync -a --delete --exclude='student-accounts.json' --exclude='family-access.json' _staging-source/data/ data/
+          rsync -a --delete _staging-source/science-payload/ science-payload/
+          test -s data/class-12-curriculum.json
+          echo "Production build content synced from canonical staging source."
       - name: Detect CBSE content refresh
         id: cbse-refresh
         shell: bash
@@ -49,6 +74,8 @@ jobs:
               refresh=true
             fi
           fi
+          # Also detect content changes pulled from the staging source during this run.
+          if ! git diff --quiet -- data/cbse-class10-pyq.json; then refresh=true; fi
           echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
           echo "CBSE refresh required: $refresh"
       - name: Cache CBSE published assets and source ZIPs
@@ -750,42 +777,5 @@ jobs:
         if: github.event_name != 'pull_request'
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Prepare staging-only overrides
-        if: github.event_name != 'pull_request'
-        run: |
-          set -euo pipefail
-          rm -rf _staging
-          cp -a _site _staging
-          cp staging-overrides/pyq-library.html _staging/pyq-library.html
-          cp staging-overrides/js/pyq-library.js _staging/js/pyq-library.js
-          cp staging-overrides/js/cbse-mcq-review.js _staging/js/cbse-mcq-review.js
-          test -s _staging/pyq-library.html
-          test -s _staging/js/pyq-library.js
-          test -s _staging/js/cbse-mcq-review.js
-          # Class 12 question banks are a single shared source. Staging-only page overrides
-          # must never fork, rewrite or replace curriculum/question-bank data.
-          for file in data/class-12-curriculum.json data/class-12-physics.json data/class-12-chemistry.json data/class-12-mathematics.json data/class-12-biology.json data/class-12-computer-science.json; do
-            if [ -f "_site/$file" ]; then
-              test -f "_staging/$file"
-              cmp --silent "_site/$file" "_staging/$file" || { echo "::error::Shared Class 12 data differs between production and staging: $file"; exit 1; }
-            fi
-          done
-      - name: Publish staging site to separate repository
-        if: github.event_name != 'pull_request'
-        shell: bash
-        env:
-          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-        run: |
-          set -euo pipefail
-          if [ -z "${DEPLOY_TOKEN:-}" ]; then
-            echo "::error::DEPLOY_TOKEN secret is missing."
-            exit 1
-          fi
-          git -C _staging init
-          git -C _staging config user.name "ExamGuru Deployment"
-          git -C _staging config user.email "examguru-deploy[bot]@users.noreply.github.com"
-          git -C _staging add --all
-          git -C _staging commit -m "Deploy ExamGuru Quest staging build ${GITHUB_SHA}"
-          git -C _staging branch -M main
-          git -C _staging remote add origin "https://x-access-token:${DEPLOY_TOKEN}@github.com/AI-Hobbiest/ExamGuru-Quest-Site.git"
-          git -C _staging push --force origin main
+      # No production build is pushed back into staging. Staging remains the
+      # canonical source repository; publication to this Pages site is one-way.
