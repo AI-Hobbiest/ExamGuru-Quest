@@ -15,10 +15,10 @@ assert.ok(!script.includes("cbse-class10-pyq-files.json"),"staging PYQ page must
 assert.ok(productionScript.includes("safeLocalPdf"),"production retains its existing local PDF library behavior");
 assert.ok(workflow.includes("cp js/pyq-library.js _site/js/pyq-library.js"),"production must publish the local-PDF-capable PYQ library");
 assert.ok(!workflow.includes("cp staging-overrides/pyq-library.html _site/pyq-library.html"),"staging overrides must never replace production assets");
-assert.ok(workflow.includes("cp staging-overrides/pyq-library.html _staging/pyq-library.html"),"staging-only PYQ page is applied to the staging copy");
-assert.ok(workflow.includes("cp staging-overrides/js/pyq-library.js _staging/js/pyq-library.js"));
-assert.ok(workflow.includes("cp staging-overrides/js/cbse-mcq-review.js _staging/js/cbse-mcq-review.js"));
-assert.ok(workflow.includes("cp -a _site _staging"),"staging must be derived from the validated production build before its overrides are applied");
+assert.ok(workflow.includes("Checkout canonical staging content"),"production build must read from the canonical staging repository");
+assert.ok(workflow.includes("rsync -a --delete --exclude='student-accounts.json' --exclude='family-access.json' _staging-source/data/ data/"),"canonical content must flow from staging into the production build workspace");
+assert.ok(!workflow.includes("cp -a _site _staging"),"production output must never be copied back into the staging source");
+assert.ok(!workflow.includes("push --force origin main"),"production deployment must not overwrite the staging source repository");
 assert.ok(stagingReview.includes("safeOfficialPackageUrl")&&!stagingReview.includes("cbse-papers/files/"),"staging educator review must link to official CBSE ZIP packages, not local PDFs");
 for(const row of catalogue.records){
  assert.ok(/^https:\/\/www\.cbse\.gov\.in\/cbsenew\/.+\.zip$/i.test(row.paperUrl),"question package must be an official CBSE ZIP: "+row.id);
