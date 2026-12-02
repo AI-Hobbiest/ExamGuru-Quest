@@ -284,8 +284,31 @@ jobs:
           cp js/dashboard-manager.js _site/js/dashboard-manager.js
           cp js/quiz-engine.js _site/js/quiz-engine.js
           cp data/*.json _site/data/
-          # Replace all real account/relationship records with synthetic F&F demo identities.
-          python3 scripts/prepare_public_demo.py --site-root _site
+          # Production retains the canonical student and family accounts.
+          # Public GitHub Pages exposes these static JSON files; this is the explicitly
+          # accepted convenience-authentication limitation of the GitHub-only MVP.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("_site")
+          students = json.loads((root / "data/student-accounts.json").read_text())
+          family = json.loads((root / "data/family-access.json").read_text())
+          login = (root / "js/login-page.js").read_text()
+          homepage = (root / "index.html").read_text()
+          required = {"hamsini", "jp10", "c6pilot", "srivatsav", "sonaakshi", "akshaya"}
+          usernames = {str(row.get("username", "")).lower() for row in students.get("accounts", [])}
+          if not required.issubset(usernames):
+              raise SystemExit("Production student account set is incomplete; refusing deployment.")
+          if any(name.startswith("demo.") for name in usernames):
+              raise SystemExit("Synthetic staging accounts found in production artifact.")
+          if not family.get("parents") or any(str(row.get("username", "")).startswith("demo.") for row in family["parents"]):
+              raise SystemExit("Production family accounts are missing or replaced with demo accounts.")
+          if 'const ADMIN_PASSWORD_SHA256="";' in login or 'const ADMIN_PASSWORD_SHA256="' not in login:
+              raise SystemExit("Production administrator verifier is missing; refusing deployment.")
+          if "Jayaprakashganathe@gmail.com" not in login or "Jayaprakashganathe@gmail.com" not in homepage:
+              raise SystemExit("Production administrator route is missing; refusing deployment.")
+          print("Production account artifact validated: canonical student/family accounts and separate admin verifier retained.")
+          PY
           cp data/cbse-class10-pyq.json _site/data/cbse-class10-pyq.json
           # Reuse the separately prepared CBSE assets. Ordinary website changes never
           # download CBSE ZIPs, extract PDFs, or rebuild the review-only MCQ queue.
@@ -756,6 +779,23 @@ jobs:
           set -euo pipefail
           rm -rf _staging
           cp -a _site _staging
+          # Staging is intentionally synthetic-only. Sanitize its private copy, never _site.
+          python3 scripts/prepare_public_demo.py --site-root _staging
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("_staging")
+          students = json.loads((root / "data/student-accounts.json").read_text())
+          family = json.loads((root / "data/family-access.json").read_text())
+          login = (root / "js/login-page.js").read_text()
+          if not students.get("accounts") or any(not str(row.get("username", "")).startswith("demo.") for row in students["accounts"]):
+              raise SystemExit("Staging contains a non-demo student account.")
+          if not family.get("parents") or any(not str(row.get("username", "")).startswith("demo.") for row in family["parents"]):
+              raise SystemExit("Staging contains a non-demo parent account.")
+          if 'const ADMIN_PASSWORD_SHA256="";' not in login or "__PUBLIC_DEMO_ADMIN_DISABLED__" not in login:
+              raise SystemExit("Staging administrator sanitization did not complete.")
+          print("Staging account artifact validated: synthetic-only student/parent accounts and disabled legacy admin.")
+          PY
           cp staging-overrides/pyq-library.html _staging/pyq-library.html
           cp staging-overrides/js/pyq-library.js _staging/js/pyq-library.js
           cp staging-overrides/js/cbse-mcq-review.js _staging/js/cbse-mcq-review.js
