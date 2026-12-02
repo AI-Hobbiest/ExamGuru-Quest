@@ -60,4 +60,12 @@ assert.ok(workflow.includes("cp js/static-account-admin.js _site/js/static-accou
 assert.ok(workflow.includes("cp js/family-access-admin.js _site/js/family-access-admin.js"));
 assert.ok(workflow.includes("cp js/parent-dashboard.js _site/js/parent-dashboard.js"));
 assert.ok(workflow.includes("parent.html _site/parent.html"));
+assert.ok(!workflow.includes("prepare_public_demo.py --site-root _site"),
+  "production artifact must never be replaced with synthetic demo accounts");
+assert.ok(workflow.includes("prepare_public_demo.py --site-root _staging"),
+  "only the staging copy may be sanitised to synthetic demo accounts");
+assert.ok(workflow.includes("Production account artifact validated"),
+  "production deployment must validate canonical student/family accounts and admin verifier");
+assert.ok(workflow.includes("Staging account artifact validated"),
+  "staging deployment must validate synthetic-only accounts and disabled legacy admin");
 console.log("Static account and Family Mode contract tests passed: six student accounts including the CLAT pilot, stable student IDs, salted PBKDF2 hashes, parent relationship file, Admin mapping controls, local-only login and Pages assets.");
