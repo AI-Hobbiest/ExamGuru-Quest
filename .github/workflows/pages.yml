@@ -452,8 +452,8 @@ jobs:
             exit 1
           fi
           for target in "${copied_parts[@]}"; do test -s "$target" || { echo "::error::Copied Science payload is empty: $target"; exit 1; }; done
-      - name: Verify public demo security boundary
-        run: python3 tests/public-demo-security.test.py --site-root _site
+      - name: Verify production account and admin authentication
+        run: python3 tests/production-auth.test.py --site-root _site
       - name: Validate Science module payload
         run: |
           node <<'NODE'
@@ -781,6 +781,7 @@ jobs:
           cp -a _site _staging
           # Staging is intentionally synthetic-only. Sanitize its private copy, never _site.
           python3 scripts/prepare_public_demo.py --site-root _staging
+          python3 tests/public-demo-security.test.py --site-root _staging
           python3 - <<'PY'
           import json
           from pathlib import Path
