@@ -44,7 +44,7 @@ assert "Jayaprakashganathe@gmail.com" in homepage
 assert 'enteredId !== ADMIN_ID.toLowerCase()' in homepage
 assert 'const isLegacyAdmin=enteredUsername===ADMIN_USERNAME.toLowerCase()&&enteredHash===ADMIN_PASSWORD_SHA256;' in login
 assert 'examguru_mvp_admin_session_v1' in login
-assert 'admin.html' in homepage and 'login-page.js' in homepage
+assert 'login-page.js' in homepage and 'location.assign("./admin.html")' in login
 assert 'examguru_mvp_admin_session_v1' in admin or 'examguru_mvp_admin_session_v1' in (root / "js/app-shell.js").read_text(encoding="utf-8")
 
 print("PASS: production artifact retains all canonical student/family accounts and the separate admin verifier.")
