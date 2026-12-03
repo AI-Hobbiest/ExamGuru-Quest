@@ -42,7 +42,7 @@
     const dark=mode==="dark";
     document.documentElement.classList.toggle("eg-theme-dark",dark);
     if(document.body)document.body.classList.toggle("eg-theme-dark",dark);
-    if(themeColor)themeColor.setAttribute("content",dark?"#2B3948":"#FFFFFF");
+    if(themeColor)themeColor.setAttribute("content",dark?"#1C2030":"#F8F6EF");
     if(persist){try{localStorage.setItem(themeStorageKey,dark?"dark":"light");}catch(_){}}
     const button=document.getElementById("c10ThemeToggle");
     if(button)updateThemeButton(button,dark);
