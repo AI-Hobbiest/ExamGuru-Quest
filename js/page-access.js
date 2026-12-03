@@ -25,11 +25,12 @@
   const previewRole=previewAdmin?(sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin"):"";
   const previewLanding={"platform_admin":"./admin.html#tab-overview","school_admin":"./institution-operations.html","hod":"./institution-operations.html","institution_viewer":"./institution-operations.html","teacher":"./teacher-workspace.html","parent":"./parent.html","student":"./dashboard.html"};
   if(previewAdmin){
-    const studentPages=new Set(["dashboard.html","practice.html","learning.html","exam-practice.html","profile.html","pyq-library.html","clat.html","clat-dashboard.html","assigned-test.html","assigned-paper.html"]);
+    const studentPages=new Set(["dashboard.html","practice.html","learning.html","exam-practice.html","profile.html","pyq-library.html","clat.html","clat-dashboard.html","assigned-test.html","assigned-paper.html","institution-learning.html"]);
     const institutionAdminPages=new Set(["institution-branches.html","institution-academics.html","institution-departments.html","institution-assignments.html","institution-enrolments.html","institution-content.html","institution-competitive-exams.html","user-management.html"]);
     if(page==="parent.html"){
       if(previewRole!=="parent"){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
       window.C10ParentPreviewMode=true;
+      try{window.C10StudentAuth?.logout?.();}catch(_){}
       return;
     }
     if(studentPages.has(page)&&previewRole!=="student"){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
@@ -63,6 +64,7 @@
     window.C10StudyViewerClassId=String(classId);
     window.C10StudyAccessReady=Promise.resolve();
     window.C10ProfilePreviewMode=true;
+    try{window.C10StudentAuth?.logout?.();}catch(_){}
     if(class10Route&&String(classId)!=="10"){location.replace("./dashboard.html");return;}
     // The authenticated Platform Admin session authorises this read-only role preview.
     // Do not require a second student login on any student-facing route.
