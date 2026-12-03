@@ -22,7 +22,7 @@ const previewGuard=require("node:fs").readFileSync("js/page-access.js","utf8");
 assert.ok(shell.includes("UdbhavaRouteAccess")&&shell.includes("routeAccess.evaluate"),"shared shell applies the central route policy");
 assert.ok(shell.includes('document.body.style.visibility="hidden"'),"route content stays hidden while identity and access are resolved");
 assert.ok(parentPage.includes("js/page-access.js")&&parentPage.indexOf("js/page-access.js")<parentPage.indexOf("js/parent-dashboard.js"),"Parent preview guard runs before Parent dashboard scripts");
-assert.ok(previewGuard.includes("Local Parent Preview")&&previewGuard.includes("teacher-workspace.html"),"local preview role is authoritative before Parent/Student page scripts render");
+assert.ok(previewGuard.includes("C10ParentPreviewMode")&&previewGuard.includes("teacher-workspace.html"),"local preview role is authoritative before Parent/Student page scripts render");
 const roleMatrix=require("node:fs").readFileSync("js/rbac-role-experience.js","utf8");
 assert.ok(roleMatrix.includes("hod:{label:\"Head of Department\"")&&roleMatrix.includes("./teacher-workspace.html"),"role matrix includes HOD and the actual Teacher workspace route");
 const nav= shell;
