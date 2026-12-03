@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ece8fa">
-<meta name="description" content="Sign in to ExamGuru, your CBSE learning and practice portal.">
-<title>Sign in | ExamGuru</title>
+<meta name="description" content="Sign in to Udbhava, your learning and education platform.">
+<title>Sign in | Udbhava</title>
 <link rel="stylesheet" href="./css/branding.css?v=controls1">
 <link rel="stylesheet" href="./css/theme-roles-v2.css?v=quest3">
 <link rel="stylesheet" href="./css/app-shell.css?v=20261106-persistent-topbar-v1">
@@ -46,14 +46,14 @@
 </head>
 <body class="c10-theme-quest">
 <header style="padding:18px max(18px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:15px">
-  <div style="font-weight:950;letter-spacing:-.02em">ExamGuru <span style="color:#bff3df">●</span></div>
+  <div style="font-weight:950;letter-spacing:-.02em">Udbhava <span style="color:#bff3df">●</span></div>
   <div class="brand-signature" style="margin:0">Conceptualised by <strong>JP Ganathe</strong></div>
 </header>
 <main class="login-page">
   <section class="login-story">
     <div class="login-eyebrow">✦ Your learning space</div>
-    <h1>Learn a little.<br><span>Level up a lot.</span></h1>
-    <p>Welcome to ExamGuru — your space for CBSE practice, chapter-wise revision and progress tracking. Sign in to continue to your learning dashboard.</p>
+    <h1>Learn with purpose.<br><span>Grow with confidence.</span></h1>
+    <p>Welcome to Udbhava — your space for learning, practice, assessments and personal progress. Sign in to continue to your learning workspace.</p>
     <div class="login-highlights" aria-label="Learning features">
       <div class="login-highlight"><b>📚 5</b><span>Subject practice areas</span></div>
       <div class="login-highlight"><b>🎯 Learn</b><span>Practise, retry and test</span></div>
@@ -62,12 +62,12 @@
   </section>
   <section class="login-card eg-surface" aria-labelledby="loginTitle">
     <div class="login-card-mark eg-surface" aria-hidden="true"><img src="./assets/examguru-saraswati.svg" alt="" width="49" height="49"></div>
-    <h2 id="loginTitle">Sign in to ExamGuru</h2>
+    <h2 id="loginTitle">Sign in to Udbhava</h2>
     <p class="login-subtitle">Enter the username and password issued for your account. ExamGuru will identify your account and open the right workspace automatically.</p>
     <form id="studentLoginForm" novalidate>
       <div class="login-field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32" required placeholder="Enter your username"></div>
       <div class="login-field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required placeholder="Enter your password"></div>
-      <button class="btn login-submit" id="loginSubmit" type="submit">Sign in to ExamGuru <span aria-hidden="true">→</span></button>
+      <button class="btn login-submit" id="loginSubmit" type="submit">Sign in to Udbhava <span aria-hidden="true">→</span></button>
     </form>
     <div class="login-divider">ADMIN ACCESS</div>
     <form id="adminLoginForm" novalidate>
@@ -76,10 +76,10 @@
       <button class="github-admin" id="adminLoginSubmit" type="submit"><span aria-hidden="true">🔐</span><span>Sign in as administrator</span></button>
     </form>
     <p id="loginStatus" class="login-status" role="status" aria-live="polite">One sign-in for every account. Your dashboard opens automatically after verification.</p>
-    <p class="login-footnote">Students, parents and administrators all use this same sign-in page. Your account determines where you are redirected.</p>
+    <p class="login-footnote">Students, parents and administrators use this shared sign-in page. Your existing account determines the workspace you can access.</p>
   </section>
 </main>
-<footer class="login-footer">ExamGuru · Independent learning project · Conceptualised by JP Ganathe</footer>
+<footer class="login-footer">Udbhava · Learning ecosystem · Conceptualised by JP Ganathe</footer>
 <script>
 /* Route the shared login fields to the existing admin verifier when the entered ID is the admin account. */
 (() => {
@@ -106,7 +106,7 @@
 <script src="./js/student-auth.js"></script>
 <script src="./js/api-config.js"></script>
 <script src="./js/api-client.js"></script>
-<script src="./js/login-page.js?v=20261202-production-auth-v2"></script>
+<script src="./js/login-page.js?v=20261203-udbhava-v1"></script>
 <script src="./js/app-shell.js?v=20261127-demo-env-v2"></script>
 </body>
 </html>
