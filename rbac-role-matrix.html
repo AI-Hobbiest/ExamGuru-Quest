@@ -13,17 +13,17 @@
 <a href="./admin.html">← Admin Workspace</a> · <a href="./institution-operations.html">Institution Operations</a>
 <h1>Role Experience Matrix</h1>
 <p class="muted">A single place to preview the intended navigation, workspace and action boundaries for each ExamGuru role.</p>
-<div class="notice"><strong>Local preview only.</strong> Switching personas changes this page's preview, not the signed-in identity or permissions on other pages. GitHub Pages has no server-enforced RBAC yet. Never treat hidden links or this matrix as security controls.</div>
+<div class="notice"><strong>Local preview only.</strong> This is a read-only product policy matrix. It does not change the signed-in identity. Local role previews are available only from the Platform Admin workspace; GitHub Pages still cannot enforce confidential data access server-side.</div>
 </section>
 <section class="panel">
 <div class="toolbar"><div class="field"><label for="rolePicker">Preview role</label><select id="rolePicker"></select></div><div><div id="roleScope" class="tag">Platform scope</div><p id="roleDescription" class="muted small"></p></div></div>
 <h2 id="roleTitle">Platform Admin</h2><p id="roleSummary" class="muted"></p>
 <h3>Workspace navigation preview</h3><div id="roleNavigation" class="nav-list"></div>
 </section>
-<section class="panel"><h2>Permission and action matrix</h2><p class="muted small">“Allowed” below is the intended product policy. Actual enforcement for institutional data must be implemented and tested in the authenticated Worker/API before production use.</p>
-<div class="matrix-wrap"><table class="matrix"><thead><tr><th>Capability</th><th>Platform Admin</th><th>Institution Admin</th><th>Teacher</th><th>Parent</th><th>Student</th><th>Institution Viewer</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
+<section class="panel"><h2>Permission and action matrix</h2><p class="muted small">“Allowed” below is the intended product policy. Client-side navigation and page-entry checks are now applied; server/API enforcement is still required for confidential institutional data and all writes.</p>
+<div class="matrix-wrap"><table class="matrix"><thead><tr><th>Capability</th><th>Platform Admin</th><th>Institution Admin</th><th>HOD</th><th>Teacher</th><th>Parent</th><th>Student</th><th>Institution Viewer</th></tr></thead><tbody id="matrixBody"></tbody></table></div>
 </section>
-<section class="panel"><h2>Next implementation boundary</h2><p class="muted">This experience map is the product contract for the next integration step: apply role-aware navigation, page entry checks and action-level controls, then move every data read/write behind server-side scope checks. The current local preview is deliberately not a substitute for that work.</p></section>
+<section class="panel"><h2>Next implementation boundary</h2><p class="muted">This experience map is the product contract for role-aware navigation and page-entry checks. The static-site route layer is client-side only; every sensitive data read/write must still be enforced behind server-side scope checks when a trusted backend is introduced. The current local preview is deliberately not a substitute for that work.</p></section>
 </main>
 <script src="./js/rbac-role-experience.js"></script>
 </body></html>

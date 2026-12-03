@@ -1,6 +1,8 @@
 /* Responsive, session-aware navigation for ExamGuru Quest. */
 (() => {
   "use strict";
+  /* Keep role-specific content hidden until identity and direct-route access are resolved. */
+  if(document.body)document.body.style.visibility="hidden";
   /* Resolve assistant assets beside this shell script, not against document.baseURI.
      A page-level <base> element or nested route must not redirect these requests. */
   const appShellScript=document.currentScript;
@@ -121,12 +123,23 @@
     {label:"Institution content",group:"Institution",icon:"📥",href:"./institution-content.html",page:"institution-content.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Competitive Exams",group:"Institution",icon:"⚖️",href:"./institution-competitive-exams.html",page:"institution-competitive-exams.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"My teaching workspace",group:"Teaching",icon:"🧑‍🏫",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher"]},
-    {label:"Assigned exam papers",group:"Teaching",icon:"📝",href:"./assigned-paper.html",page:"assigned-paper.html",auth:"institution",institutionRoles:["teacher"]},
     {label:"Institution overview (read only)",group:"Institution",icon:"👁️",href:"./institution-operations.html",page:"institution-operations.html",auth:"institution",institutionRoles:["institution_viewer"]},
     {label:"Release & maintenance",group:"Platform operations",icon:"⚙️",href:"./admin.html#tab-operations",page:"admin.html",hash:"#tab-operations",auth:"admin"}
   ];
   function node(tag,className,text){const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;}
   function getLocation(){const last=location.pathname.split("/").filter(Boolean).pop()||"index.html";const file=last.includes(".")?last:"index.html";const params=new URLSearchParams(location.search);return {file,subject:params.get("subject")||"",hash:location.hash||""};}
+  function loadRouteAccess(){
+    if(window.UdbhavaRouteAccess)return Promise.resolve(window.UdbhavaRouteAccess);
+    return new Promise((resolve,reject)=>{
+      const existing=document.querySelector('script[data-udbhava-route-access]');
+      if(existing){existing.addEventListener("load",()=>resolve(window.UdbhavaRouteAccess),{once:true});existing.addEventListener("error",()=>reject(new Error("Route policy failed to load.")),{once:true});return;}
+      const script=document.createElement("script");script.async=true;script.dataset.udbhavaRouteAccess="true";
+      script.src=new URL("./js/route-access.js?v=20261204-role-access-v1",assistantAssetBase).href;
+      script.onload=()=>window.UdbhavaRouteAccess?resolve(window.UdbhavaRouteAccess):reject(new Error("Route policy API is unavailable."));
+      script.onerror=()=>reject(new Error("Route policy failed to load."));
+      document.head.appendChild(script);
+    });
+  }
   function isActive(item,current){if(item.page!==current.file)return false;if(item.subject)return item.subject===current.subject;if(item.hash)return current.hash===item.hash||(current.file==="profile.html"&&!current.hash&&item.hash==="#profile");if(item.page==="dashboard.html")return current.hash!=="#rewards"&&current.hash!=="#subjects";if(item.page==="profile.html")return !["#profile","#history","#rewards","#backup"].includes(current.hash);return item.page!=="practice.html"&&!item.hash;}
   function readStaticStudent(){
     try{
@@ -140,7 +153,13 @@
       const admin=JSON.parse(sessionStorage.getItem("examguru_mvp_admin_session_v1")||"null");
       if(admin&&admin.role==="admin"&&(admin.username==="Jayaprakashganathe@gmail.com"||(admin.username==="demo.admin"&&admin.demoAccount===true))){
         if(admin.rbacTestMode==="local-platform-admin"){
-          const preview=sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin";
+          const workspaceKey=sessionStorage.getItem("examguru_active_demo_workspace_v1")||"";
+          const workspacePrefix=workspaceKey.split("@")[0];
+          const workspaceRoleMap={"platform_admin":"platform_admin","demo-admin":"school_admin","demo-hod":"hod","demo-teacher":"teacher","demo-viewer":"institution_viewer","demo-parent":"parent","demo-student6":"student","demo-student10":"student"};
+          const workspaceRole=workspaceRoleMap[workspacePrefix]||(workspacePrefix&&["school_admin","teacher","hod","institution_viewer","parent","student"].includes(workspacePrefix)?workspacePrefix:"");
+          const preview=workspaceRole||sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin";
+          if(workspaceRole){try{sessionStorage.setItem("examguru_rbac_test_role_v1",preview);}catch(_){}}
+
           if(preview==="platform_admin")return {role:"admin",username:admin.username,localTestMode:true};
           if(["school_admin","teacher","institution_viewer","hod"].includes(preview)){let membership=null;try{const directory=JSON.parse(localStorage.getItem("examguru_iam_local_v1")||"null"),previewUserId=sessionStorage.getItem("examguru_demo_preview_user_id"),user=(directory?.users||[]).find(x=>previewUserId&&x.userId===previewUserId)||(directory?.users||[]).find(x=>String(x.username||"").toLowerCase()===String(admin.username||"").toLowerCase());membership=(user?.roles||[]).find(r=>r.role===(preview==="hod"?"teacher":preview)&&r.institutionId&&r.institutionId===(sessionStorage.getItem("examguru_active_institution_v1")||"TEST-INSTITUTION-001"));}catch(_){}const institutionId=sessionStorage.getItem("examguru_active_institution_v1")||membership?.institutionId||"TEST-INSTITUTION-001";let hodDepartments=[];if((preview==="teacher"||preview==="hod")&&membership?.membershipId){try{window.ExamGuruInstitutionData?.getStateFor(institutionId);}catch(_){}try{const directory=JSON.parse(localStorage.getItem("examguru_institution_data_v1")||"null"),tenant=directory?.institutions?.[institutionId]||{};hodDepartments=(tenant.departments||[]).filter(d=>d.status!=="inactive"&&d.hodMembershipId===membership.membershipId);}catch(_){}}const isHodPreview=preview==="hod";try{sessionStorage.setItem("examguru_active_institution_v1",institutionId);}catch(_){}return {role:"institution",institutionRole:isHodPreview?"hod":preview,institutionId,membershipId:membership?.membershipId||("LOCAL-PREVIEW-"+institutionId),departmentIds:isHodPreview?hodDepartments.map(d=>d.departmentId):[],teacherMembershipId:isHodPreview?(membership?.membershipId||null):null,username:admin.username,localTestMode:true};}
           if(preview==="parent"){let membership=null;try{const directory=JSON.parse(localStorage.getItem("examguru_iam_local_v1")||"null"),previewUserId=sessionStorage.getItem("examguru_demo_preview_user_id"),user=(directory?.users||[]).find(x=>previewUserId&&x.userId===previewUserId)||(directory?.users||[]).find(x=>String(x.username||"").toLowerCase()===String(admin.username||"").toLowerCase());membership=(user?.roles||[]).find(r=>r.role==="parent"&&r.institutionId===(sessionStorage.getItem("examguru_active_institution_v1")||"TEST-INSTITUTION-001"));}catch(_){}return {role:"parent",username:admin.username,displayName:"Local Parent Preview",membershipId:membership?.membershipId||"LOCAL-PARENT-PREVIEW",institutionId:membership?.institutionId||"TEST-INSTITUTION-001",localTestMode:true};}
@@ -301,7 +320,13 @@
     /* Reserve the shell columns before auth/config reads to avoid first-paint overlap. */
     document.body.classList.add("c10-shell-ready");
     applyTheme(readThemePreference(),false);
-    const current=getLocation(),auth=await authState();document.title=document.title.replace(/ExamGuru(?: Quest)?/gi,"Udbhava");
+    const current=getLocation(),auth=await authState();
+    let routeAccess;
+    try{routeAccess=await loadRouteAccess();}catch(error){location.replace("./index.html?access=policy-unavailable");return;}
+    const decision=routeAccess.evaluate(current.file,auth,location.search);
+    if(!decision.allowed){location.replace(decision.redirect||routeAccess.landingFor(auth));return;}
+    document.body.style.visibility="";
+    document.title=document.title.replace(/ExamGuru(?: Quest)?/gi,"Udbhava");
     window.ExamGuruAuthState=auth;
     window.dispatchEvent(new CustomEvent("examguru-auth-state-ready",{detail:auth}));
     if(!["guest","student_pending"].includes(auth.role))loadKnowledgeAssistant(auth);
@@ -309,7 +334,7 @@
     if(!auth.localTestMode&&auth.role==="admin"){try{sessionStorage.setItem("examguru_active_role_v1","platform_admin");}catch(_){}}
     if(auth.localTestMode&&current.file==="admin.html"&&auth.role!=="admin"){location.replace(auth.role==="institution"?"./institution-operations.html":auth.role==="parent"?"./parent.html":"./dashboard.html");return;}
     if(auth.role==="student_pending"){try{sessionStorage.setItem("examguru_student_access_notice_v1","Student access is not ready: this account has no class or learning cohort assigned. Ask the Institution Admin to assign an existing class/cohort, then sign in again.");sessionStorage.setItem("examguru_rbac_test_role_v1","platform_admin");}catch(_){}location.replace("./admin.html#tab-overview");return;}
-    if(current.file.startsWith("institution-")&&current.file!=="institution-operations.html"&&!(auth.role==="institution"&&auth.institutionRole==="school_admin")){location.replace(auth.role==="institution"?"./assigned-test.html":auth.role==="parent"?"./parent.html":"./dashboard.html");return;}
+    if(current.file.startsWith("institution-")&&current.file!=="institution-operations.html"&&!(auth.role==="admin"||(auth.role==="institution"&&auth.institutionRole==="school_admin")||(current.file==="institution-learning.html"&&auth.role==="student"))){location.replace(routeAccess.landingFor(auth));return;}
     if(current.file==="user-management.html"&&!(auth.role==="admin"||(auth.role==="institution"&&auth.institutionRole==="school_admin"))){location.replace(auth.role==="institution"?"./assigned-test.html":auth.role==="parent"?"./parent.html":"./dashboard.html");return;}
     const isClatStudent=auth.role==="student"&&String(auth.classId||"").toUpperCase()==="CLAT";
     const clatExperience=current.file==="clat.html"||current.file==="clat-login.html"||isClatStudent;
