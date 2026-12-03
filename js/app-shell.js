@@ -9,7 +9,7 @@
     :new URL("./",location.href);
   /* Cache-bust shared shell CSS so workspace-switcher styles reach every portal page. */
   const shellCss=document.querySelector('link[href*="css/app-shell.css"]');
-  if(shellCss)shellCss.href="./css/app-shell.css?v=20261122-m8-role-chat";
+  if(shellCss)shellCss.href="./css/app-shell.css?v=20261203-udbhava-signature-v1";
   else{const shellLink=document.createElement("link");shellLink.rel="stylesheet";shellLink.href="./css/app-shell.css?v=20261119-iam-v1";document.head.appendChild(shellLink);}
   /* Load the shared Quest 2.0 light theme after legacy/page-local styles. */
   const softThemeId="c10SoftSpectrumTheme";
@@ -18,6 +18,14 @@
     themeLink.id=softThemeId;themeLink.rel="stylesheet";
     themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1";
     document.head.appendChild(themeLink);
+  }
+  /* Udbhava Signature is layered after legacy page styles and the shared base theme. */
+  const signatureThemeId="udbhavaSignatureTheme";
+  if(!document.getElementById(signatureThemeId)){
+    const signatureLink=document.createElement("link");
+    signatureLink.id=signatureThemeId;signatureLink.rel="stylesheet";
+    signatureLink.href="./css/udbhava-signature.css?v=20261203-phase1-2-v1";
+    document.head.appendChild(signatureLink);
   }
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
@@ -34,7 +42,7 @@
     const dark=mode==="dark";
     document.documentElement.classList.toggle("eg-theme-dark",dark);
     if(document.body)document.body.classList.toggle("eg-theme-dark",dark);
-    if(themeColor)themeColor.setAttribute("content",dark?"#2B3948":"#FFFFFF");
+    if(themeColor)themeColor.setAttribute("content",dark?"#1C2030":"#F8F6EF");
     if(persist){try{localStorage.setItem(themeStorageKey,dark?"dark":"light");}catch(_){}}
     const button=document.getElementById("c10ThemeToggle");
     if(button)updateThemeButton(button,dark);
