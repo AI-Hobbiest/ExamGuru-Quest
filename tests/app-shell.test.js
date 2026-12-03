@@ -287,3 +287,13 @@ assert.ok(nav.includes("contentClassId||result.user.classId")&&nav.includes("Ins
 for(const file of ["institution-branches.html","institution-academics.html","institution-departments.html","institution-assignments.html","institution-enrolments.html"]){
   assert.ok(fs.existsSync(file),"Dedicated institution module exists: "+file);
 }
+
+
+assert.ok(nav.includes('name:"Udbhava Learn"')&&nav.includes('name:"Udbhava Campus"')&&nav.includes('name:"Udbhava AI"')&&nav.includes('name:"Udbhava Studio"')&&nav.includes('name:"Udbhava Admin"'),"shared navigation exposes the five Udbhava product modules");
+assert.ok(nav.includes('const availableModules=auth.role==="admin"?["admin","campus","studio","ai"]')&&nav.includes('auth.role==="institution"?["campus","ai"]')&&nav.includes('auth.role==="student"||auth.role==="parent"?["learn","ai"]'),"module availability follows the existing authenticated role without granting permissions");
+assert.ok(nav.includes('if(auth.role==="institution")return "campus"')&&nav.includes('if(auth.role==="student"||auth.role==="parent")return "learn"')&&nav.includes('href.includes("competitive-exams-admin")'),"existing routes are classified into Learn, Campus and Studio while preserving role boundaries");
+assert.ok(nav.includes('action:"open-ai"')&&nav.includes('loadKnowledgeAssistant(auth)')&&nav.includes('launcher.click()'),"Udbhava AI opens the existing contextual assistant rather than creating a separate AI backend");
+assert.ok(softSpectrum.includes("--udbhava-indigo:#39346f")&&softSpectrum.includes(".c10-module-switcher")&&softSpectrum.includes(".c10-module-tab.active"),"Udbhava heritage-modern design tokens and module selector styles are present");
+assert.ok(homepage.includes("Sign in | Udbhava")&&homepage.includes("Welcome to Udbhava"),"shared sign-in experience is branded Udbhava");
+assert.ok(admin.includes("Welcome to Udbhava Admin"),"platform administration home uses the Udbhava Admin name");
+assert.ok(fs.readFileSync("docs/udbhava-product-architecture.md","utf8").includes("Udbhava Studio"),"Udbhava product architecture is documented alongside the application source");
