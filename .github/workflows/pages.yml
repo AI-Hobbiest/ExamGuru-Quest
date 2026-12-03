@@ -180,7 +180,7 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\\.js\\?v=[^"]+|app-shell.js?v=20261203-udbhava-signature-phase3-4-v1|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261203-udbhava-signature-phase3-4-v1|g' _site/*.html
           grep -q 'js/app-shell.js' _site/admin.html
           mkdir -p _site/js _site/data _site/css _site/data/contracts/v1 _site/data/clat _site/data/competitive-exams
           mkdir -p _site/js/domain
