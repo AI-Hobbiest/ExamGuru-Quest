@@ -4,7 +4,7 @@ const access=require("../js/route-access.js");
 const auth=role=>role==="platform_admin"?{role:"admin"}:role==="school_admin"||role==="teacher"||role==="hod"||role==="institution_viewer"?{role:"institution",institutionRole:role}:{role};
 const can=(page,role,search="")=>access.evaluate(page,auth(role),search).allowed;
 const pages=Object.keys(access.routeRules);
-assert.equal(pages.length,34,"every integrated Udbhava route is explicitly classified");
+assert.equal(pages.length,35,"every integrated Udbhava route is explicitly classified");
 for(const [page,roles] of Object.entries(access.routeRules)){
   for(const role of ["guest","platform_admin","school_admin","hod","teacher","parent","student","institution_viewer"])
     assert.equal(can(page,role,page==="study.html"?"?childId=CHILD-1":""),roles.includes(role),page+" access for "+role);
