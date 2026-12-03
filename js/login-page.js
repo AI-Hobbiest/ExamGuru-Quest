@@ -31,7 +31,7 @@
       say("Signed in. Opening your workspace…","success");
       location.assign(destination);
     }catch(error){say(error&&error.message?error.message:"Unable to sign in. Check your username and password.","error");}
-    finally{submit.disabled=false;submit.innerHTML='Sign in to ExamGuru <span aria-hidden="true">→</span>';}
+    finally{submit.disabled=false;submit.innerHTML='Sign in to Udbhava <span aria-hidden="true">→</span>';}
   });
   const ADMIN_USERNAME="Jayaprakashganathe@gmail.com";
   // Legacy local MVP digest; the public-build sanitizer removes this identity and digest.
