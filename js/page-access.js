@@ -22,7 +22,13 @@
   try{session=JSON.parse(sessionStorage.getItem(key)||"null");}catch(_){}
   /* Admin role preview is authoritative over any previous real student/parent browser session. */
   const previewAdmin=(()=>{try{const value=JSON.parse(sessionStorage.getItem("examguru_mvp_admin_session_v1")||"null");return !!(value&&value.role==="admin"&&value.username==="Jayaprakashganathe@gmail.com"&&value.rbacTestMode==="local-platform-admin");}catch(_){return false;}})();
-  const previewRole=previewAdmin?(sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin"):"";
+  const previewWorkspaceKey=previewAdmin?(sessionStorage.getItem("examguru_active_demo_workspace_v1")||""):"";
+  const previewWorkspacePrefix=previewWorkspaceKey.split("@")[0];
+  const previewWorkspaceRoleMap={"platform_admin":"platform_admin","demo-admin":"school_admin","demo-hod":"hod","demo-teacher":"teacher","demo-viewer":"institution_viewer","demo-parent":"parent","demo-student6":"student","demo-student10":"student"};
+  const previewWorkspaceRole=previewWorkspaceRoleMap[previewWorkspacePrefix]||(previewWorkspacePrefix&&["school_admin","teacher","hod","institution_viewer","parent","student"].includes(previewWorkspacePrefix)?previewWorkspacePrefix:"");
+  const previewRole=previewAdmin?(previewWorkspaceRole||sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin"):"";
+  if(previewAdmin&&previewWorkspaceRole&&previewWorkspaceRole!==sessionStorage.getItem("examguru_rbac_test_role_v1")){try{sessionStorage.setItem("examguru_rbac_test_role_v1",previewWorkspaceRole);}catch(_){}}
+
   const previewLanding={"platform_admin":"./admin.html#tab-overview","school_admin":"./institution-operations.html","hod":"./institution-operations.html","institution_viewer":"./institution-operations.html","teacher":"./teacher-workspace.html","parent":"./parent.html","student":"./dashboard.html"};
   if(previewAdmin){
     const studentPages=new Set(["dashboard.html","practice.html","learning.html","exam-practice.html","profile.html","pyq-library.html","clat.html","clat-dashboard.html","assigned-test.html","assigned-paper.html","institution-learning.html"]);
