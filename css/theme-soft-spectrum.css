@@ -1441,3 +1441,80 @@ body.eg-theme-dark .c10-nav-action{color:#e5edf4}
   .c10-module-tab{gap:5px;padding:6px;font-size:.66rem}
   .c10-module-tab-icon{width:15px;font-size:.82rem}
 }
+
+
+/* Udbhava visual language for the main learning and administration surfaces. */
+body.c10-shell-ready:not(.eg-theme-dark) .login-eyebrow{
+  color:var(--udbhava-indigo)!important;background:#f1eee4!important;border-color:#e4d9bd!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story h1{color:var(--udbhava-ink)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story h1 span{color:var(--udbhava-sage)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story>p,
+body.c10-shell-ready:not(.eg-theme-dark) .login-subtitle{color:var(--udbhava-muted)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .login-card{
+  background:rgba(255,255,255,.96)!important;border-color:var(--udbhava-line)!important;
+  box-shadow:0 20px 55px rgba(48,45,72,.09)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-card-mark{
+  background:#f6f1e5!important;border-color:#e5dcc6!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-field input{
+  border-color:#ddd8ca!important;color:var(--udbhava-ink)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-submit,
+body.c10-shell-ready:not(.eg-theme-dark) .btn,
+body.c10-shell-ready:not(.eg-theme-dark) button.btn{
+  color:#fff!important;background:linear-gradient(115deg,var(--udbhava-indigo),#56518a)!important;
+  border-color:var(--udbhava-indigo)!important;box-shadow:0 6px 16px rgba(57,52,111,.16)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .btn.secondary,
+body.c10-shell-ready:not(.eg-theme-dark) button.secondary{
+  color:var(--udbhava-indigo)!important;background:#f0eee6!important;border-color:#e4ddcb!important;box-shadow:none!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) :is(.card,.panel,.quiz,.stat,.subject-launch,.dash-panel,.subject-launch-card){
+  border-color:var(--udbhava-line)!important;box-shadow:0 8px 23px rgba(48,45,72,.045)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-hero{
+  color:var(--udbhava-ink)!important;
+  background:linear-gradient(120deg,#f0ede4 0%,#e9f0e6 55%,#f4efe1 100%)!important;
+  border:1px solid #e2ddce!important;box-shadow:0 12px 30px rgba(48,45,72,.065)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-kicker{color:var(--udbhava-sage)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-hero h1{color:var(--udbhava-indigo-strong)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-hero p{color:#686477!important}
+body.c10-shell-ready:not(.eg-theme-dark) .level-orb{
+  color:var(--udbhava-indigo)!important;background:linear-gradient(145deg,#f3ead3,#f7f3e9)!important;
+  border:1px solid #e4d4ad!important;box-shadow:0 7px 16px rgba(57,52,111,.075)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .level-orb strong{color:var(--udbhava-indigo-strong)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .level-orb span{color:#82724c!important}
+body.c10-shell-ready:not(.eg-theme-dark) .xp-track{background:#e6e1d5!important}
+body.c10-shell-ready:not(.eg-theme-dark) .xp-track i{background:linear-gradient(90deg,#66866c,#a0ad79,#c4a15a)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-tag{
+  color:var(--udbhava-indigo)!important;background:#f1eee4!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .subject-launch-card{
+  background:linear-gradient(150deg,#fff,#f8f6ee)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .subject-launch-card:hover{
+  border-color:#cbb985!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .subject-fill{
+  background:linear-gradient(90deg,#66866c,#a7ae80,#c4a15a)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .trend-bar{
+  background:linear-gradient(180deg,#c4a15a,#66866c)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .week-fill{
+  background:linear-gradient(180deg,#a5b58e,#66866c)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .eg-ka-launcher{
+  color:#fff!important;background:linear-gradient(115deg,#39346f,#56518a)!important;
+  box-shadow:0 10px 24px rgba(57,52,111,.22)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .eg-ka-panel{
+  border-color:#e5decf!important;box-shadow:0 18px 55px rgba(48,45,72,.16)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .eg-ka-header{
+  background:linear-gradient(110deg,#f0ede4,#e9f0e6)!important;color:var(--udbhava-indigo-strong)!important;
+}
