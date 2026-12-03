@@ -20,13 +20,6 @@ for(const file of ["admin.html","competitive-exams-admin.html","user-management.
   const html=read(file);
   assert.ok(html.includes("./js/app-shell.js"),file+" loads the shared route-aware shell");
 }
-for(const file of ["admin.html","competitive-exams-admin.html"]){
-  assert.ok(["admin.html","competitive-exams-admin.html"].includes(file),"Studio route map includes "+file);
-}
-for(const file of ["admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"]){
-  assert.ok(["admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"].includes(file),"Admin route map includes "+file);
-}
-
 assert.ok(studio.includes(".admin-panel[id^=\"tab-\"]"));
 assert.ok(studio.includes('.admin-tab-button[data-tab="banks"]'));
 assert.ok(studio.includes(".cbse-review-source")&&studio.includes(".admin-bank-selection"));
@@ -46,14 +39,4 @@ for(const asset of [
   assert.ok(workflow.includes("test -s _site/"+asset),"Pages checks non-empty "+asset);
 }
 assert.ok(workflow.includes("node tests/udbhava-studio-admin-signature.test.js"));
-
-/* Scope guard: this release is a presentation layer, not a workflow or data migration. */
-const changedScope=[
-  "js/app-shell.js",
-  ".github/workflows/pages.yml",
-  "css/udbhava-signature-studio.css",
-  "css/udbhava-signature-admin.css",
-  "tests/udbhava-studio-admin-signature.test.js"
-];
-assert.equal(changedScope.length,5);
 console.log("Udbhava Studio/Admin Signature tests passed: route isolation, light/dark styling, responsive coverage and Pages assets.");
