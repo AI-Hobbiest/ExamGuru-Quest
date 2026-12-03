@@ -1,0 +1,74 @@
+/* Udbhava Signature — Phase 4: Udbhava AI assistant.
+   Skin only; retrieval, role resolution, source filtering and assistant actions are unchanged. */
+body.c10-shell-ready .eg-ka-launcher{
+  right:24px!important;bottom:24px!important;min-height:52px!important;padding:14px 20px!important;
+  border:1px solid rgba(197,162,95,.48)!important;border-radius:999px!important;
+  background:linear-gradient(115deg,#302a59 0%,#40386f 72%,#5d6480 100%)!important;
+  color:#fffefa!important;font-size:.88rem!important;font-weight:820!important;letter-spacing:.005em!important;
+  box-shadow:0 12px 30px rgba(48,42,89,.27)!important;
+}
+body.c10-shell-ready .eg-ka-launcher:hover{transform:translateY(-2px)!important;box-shadow:0 16px 34px rgba(48,42,89,.3)!important}
+body.c10-shell-ready .eg-ka-launcher:focus-visible,
+body.c10-shell-ready .eg-ka-close:focus-visible,
+body.c10-shell-ready .eg-ka-send:focus-visible{outline:3px solid rgba(197,162,95,.55)!important;outline-offset:3px!important}
+body.c10-shell-ready .eg-ka-panel{
+  right:24px!important;bottom:90px!important;width:min(456px,calc(100vw - 36px))!important;
+  height:min(650px,calc(100dvh - 126px))!important;border:1px solid #e5dfd1!important;
+  border-radius:24px!important;background:#fffefa!important;color:#292744!important;
+  box-shadow:0 24px 70px rgba(35,31,78,.24)!important;
+}
+body.c10-shell-ready .eg-ka-header{
+  padding:18px 19px!important;border-bottom:1px solid #e5dfd1!important;
+  background:linear-gradient(115deg,#f2f0e7 0%,#edf2e9 58%,#f5efe2 100%)!important;
+}
+body.c10-shell-ready .eg-ka-heading{gap:5px!important}
+body.c10-shell-ready .eg-ka-heading strong{color:#302a59!important;font-size:1.02rem!important;letter-spacing:-.02em!important}
+body.c10-shell-ready .eg-ka-heading span{color:#777387!important;font-size:.72rem!important}
+body.c10-shell-ready .eg-ka-close{width:37px!important;height:37px!important;border-radius:12px!important;background:#fffefa!important;border-color:#e1dacb!important;color:#40386f!important}
+body.c10-shell-ready .eg-ka-messages{padding:17px!important;gap:12px!important;background:#fbfaf5!important}
+body.c10-shell-ready .eg-ka-message{max-width:92%!important;padding:13px 15px!important;border-radius:16px!important;font-size:.84rem!important;line-height:1.62!important}
+body.c10-shell-ready .eg-ka-bot{background:#f1f0e8!important;border:1px solid #e6e1d5!important;color:#37344e!important;border-top-left-radius:7px!important}
+body.c10-shell-ready .eg-ka-user{background:#eaf0e7!important;border:1px solid #d8e4d5!important;color:#35503d!important;border-top-right-radius:7px!important}
+body.c10-shell-ready .eg-ka-sources{gap:8px!important;margin-top:12px!important;padding-top:10px!important;border-color:#e0dccf!important}
+body.c10-shell-ready .eg-ka-source{color:#40386f!important;font-size:.76rem!important;text-decoration-thickness:1px!important}
+body.c10-shell-ready .eg-ka-form{gap:9px!important;padding:13px 14px!important;border-top:1px solid #e5dfd1!important;background:#fffefa!important}
+body.c10-shell-ready .eg-ka-input{
+  min-height:47px!important;padding:12px 14px!important;border:1px solid #ded9ca!important;border-radius:13px!important;
+  background:#fffefa!important;color:#292744!important;font-size:.85rem!important;
+}
+body.c10-shell-ready .eg-ka-input:focus{outline:none!important;border-color:#8b9f88!important;box-shadow:0 0 0 3px rgba(109,139,114,.16)!important}
+body.c10-shell-ready .eg-ka-send{min-width:66px!important;min-height:46px!important;padding:0 16px!important;border-radius:13px!important;background:#40386f!important;color:#fffefa!important;font-weight:800!important}
+body.c10-shell-ready .eg-ka-status{padding:0 16px 13px!important;background:#fffefa!important;color:#777387!important;font-size:.68rem!important;line-height:1.5!important}
+body.c10-shell-ready .eg-ka-fallback{
+  right:24px!important;bottom:24px!important;min-height:52px!important;padding:13px 19px!important;
+  border:1px solid #e5dfd1!important;border-radius:999px!important;background:#fffefa!important;color:#40386f!important;
+  font-size:.85rem!important;font-weight:800!important;box-shadow:0 10px 26px rgba(48,42,89,.16)!important;
+}
+body.eg-theme-dark.c10-shell-ready .eg-ka-launcher{background:linear-gradient(115deg,#4b466f,#5c6780)!important;border-color:#8b805d!important;color:#fff!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-panel{background:#282e40!important;border-color:#50566a!important;color:#f0edf7!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-header{background:linear-gradient(115deg,#303649,#2d3d3b)!important;border-color:#50566a!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-heading strong{color:#f0edf7!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-heading span{color:#c2c3d1!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-close{background:#343b50!important;border-color:#555d74!important;color:#f0edf7!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-messages{background:#242b3d!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-bot{background:#30384b!important;border-color:#4b536b!important;color:#edeaf5!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-user{background:#2d403a!important;border-color:#52695d!important;color:#e3efe5!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-sources{border-color:#50566a!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-source{color:#d0c8f4!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-form,
+body.eg-theme-dark.c10-shell-ready .eg-ka-status{background:#282e40!important;border-color:#50566a!important;color:#c2c3d1!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-input{background:#343b50!important;border-color:#555d74!important;color:#f0edf7!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-send{background:#625a91!important;color:#fff!important}
+body.eg-theme-dark.c10-shell-ready .eg-ka-fallback{background:#343b50!important;border-color:#555d74!important;color:#eee9ff!important}
+@media(max-width:520px){
+  body.c10-shell-ready .eg-ka-launcher{right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+  body.c10-shell-ready .eg-ka-panel{
+    right:8px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important;
+    width:calc(100vw - 16px)!important;height:min(620px,calc(100dvh - 92px - env(safe-area-inset-bottom)))!important;
+    border-radius:21px!important;
+  }
+  body.c10-shell-ready .eg-ka-fallback{right:14px!important;bottom:calc(14px + env(safe-area-inset-bottom))!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.c10-shell-ready .eg-ka-launcher{transition:none!important}
+}

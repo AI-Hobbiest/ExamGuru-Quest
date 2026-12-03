@@ -24,8 +24,16 @@
   if(!document.getElementById(signatureThemeId)){
     const signatureLink=document.createElement("link");
     signatureLink.id=signatureThemeId;signatureLink.rel="stylesheet";
-    signatureLink.href="./css/udbhava-signature.css?v=20261203-phase1-2-v1";
+    signatureLink.href="./css/udbhava-signature.css?v=20261203-phase3-4-v1";
     document.head.appendChild(signatureLink);
+  }
+  /* Phase 3 Campus presentation layer, after the shared Signature foundation. */
+  const campusThemeId="udbhavaSignatureCampusTheme";
+  if(!document.getElementById(campusThemeId)){
+    const campusThemeLink=document.createElement("link");
+    campusThemeLink.id=campusThemeId;campusThemeLink.rel="stylesheet";
+    campusThemeLink.href="./css/udbhava-signature-campus.css?v=20261203-phase3-v1";
+    document.head.appendChild(campusThemeLink);
   }
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
@@ -250,9 +258,17 @@
         if(error&&window.console&&typeof console.error==="function")console.error("[Udbhava] AI assistant failed at "+stage,error);
       };
       const addCss=()=>{
-        if(document.querySelector('link[data-eg-knowledge-assistant-css]'))return;
-        const css=document.createElement("link");css.rel="stylesheet";css.dataset.egKnowledgeAssistantCss="true";
-        css.href=new URL("./css/knowledge-assistant.css?v=20261122-m8-loader-v13",assistantAssetBase).href;document.head.appendChild(css);
+        if(!document.querySelector('link[data-eg-knowledge-assistant-css]')){
+          const css=document.createElement("link");css.rel="stylesheet";css.dataset.egKnowledgeAssistantCss="true";
+          css.href=new URL("./css/knowledge-assistant.css?v=20261122-m8-loader-v13",assistantAssetBase).href;document.head.appendChild(css);
+        }
+        /* Phase 4 assistant skin loads after its base component CSS. */
+        if(!document.querySelector("[data-eg-knowledge-assistant-signature-css]")){
+          const aiTheme=document.createElement("link");aiTheme.rel="stylesheet";
+          aiTheme.dataset.egKnowledgeAssistantSignatureCss="true";
+          aiTheme.href=new URL("./css/udbhava-signature-ai.css?v=20261203-phase4-v1",assistantAssetBase).href;
+          document.head.appendChild(aiTheme);
+        }
       };
       const loadScript=(id,path)=>{
         const existing=document.getElementById(id);
