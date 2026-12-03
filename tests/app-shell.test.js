@@ -5,6 +5,7 @@ const branding=fs.readFileSync("css/branding.css","utf8");
 const roleTheme=fs.readFileSync("css/theme-roles-v2.css","utf8");
 const softSpectrum=fs.readFileSync("css/theme-soft-spectrum.css","utf8");
 const nav=fs.readFileSync("js/app-shell.js","utf8");
+const teacherWorkspace=fs.readFileSync("js/teacher-workspace.js","utf8");
 const adminManager=fs.readFileSync("js/admin-manager.js","utf8");
 const institutionPage=fs.readFileSync("institution-operations.html","utf8");
 const institutionCss=fs.readFileSync("css/institution-operations.css","utf8");
@@ -60,6 +61,7 @@ assert.ok(nav.includes('auth:"guest"'),"guest navigation is separated from stude
 assert.ok(nav.includes('auth:"admin"'),"admin-only navigation is role gated");
 assert.ok(nav.includes('auth:"institution"')&&nav.includes('identityV2()')&&nav.includes('role:"institution"'),"institution memberships resolve into a separate navigation role without conflating them with platform Admin");
 assert.ok(nav.includes('institutionRole:isHod?"hod":membership.role')&&nav.includes('label:"Institution Operations"'),"institution memberships derive HOD status from active appointments while preserving institution navigation");
+assert.ok(teacherWorkspace.includes("auth.teacherMembershipId||auth.membershipId")&&teacherWorkspace.includes("teacherMembershipId===teacherMembershipId")&&!teacherWorkspace.includes("Jayaprakashganathe@gmail.com"),"Teacher workspace uses the signed-in teacher membership rather than a hard-coded demo administrator");
 assert.ok(nav.includes('auth.institutionRole==="hod"&&item.institutionRoles.includes("teacher")')&&nav.includes('label:"HOD workspace"')&&nav.includes('label:"My teaching workspace"'),"HOD members receive both their HOD workspace and their own Teacher workspace; non-HOD Teachers receive only Teacher links");
 assert.ok(nav.includes('label:"Exam Paper Studio"')&&nav.includes('href:"./admin.html#tab-exam-papers"')&&nav.includes('group:"Assessments & authoring"'),"admin navigation exposes Exam Paper Studio in a grouped submenu");
 assert.ok(nav.includes('label:"CBSE question review"')&&nav.includes('href:"./admin.html#tab-cbse-review"')&&nav.includes('hash:"#tab-cbse-review"'),"Admin sidebar exposes the CBSE review section as a real tab route");
