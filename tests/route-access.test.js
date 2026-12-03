@@ -22,6 +22,7 @@ const shell=require("node:fs").readFileSync("js/app-shell.js","utf8");
 const parentPage=require("node:fs").readFileSync("parent.html","utf8");
 const previewGuard=require("node:fs").readFileSync("js/page-access.js","utf8");
 assert.ok(shell.includes("UdbhavaRouteAccess")&&shell.includes("routeAccess.evaluate"),"shared shell applies the central route policy");
+assert.ok(shell.includes('auth.role==="admin"||(auth.role==="institution"&&auth.institutionRole==="school_admin")||(current.file==="institution-learning.html"&&auth.role==="student")'),"legacy route checks do not override Platform Admin or Student route policy");
 assert.ok(shell.includes('document.body.style.visibility="hidden"'),"route content stays hidden while identity and access are resolved");
 assert.ok(parentPage.includes("js/page-access.js")&&parentPage.indexOf("js/page-access.js")<parentPage.indexOf("js/parent-dashboard.js"),"Parent preview guard runs before Parent dashboard scripts");
 assert.ok(previewGuard.includes("C10ParentPreviewMode")&&previewGuard.includes("teacher-workspace.html")&&previewGuard.includes("examguru_active_demo_workspace_v1"),"local preview role is authoritative before Parent/Student page scripts render");
