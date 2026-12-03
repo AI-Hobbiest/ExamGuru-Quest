@@ -4,6 +4,7 @@ const fs=require("node:fs");
 const branding=fs.readFileSync("css/branding.css","utf8");
 const roleTheme=fs.readFileSync("css/theme-roles-v2.css","utf8");
 const softSpectrum=fs.readFileSync("css/theme-soft-spectrum.css","utf8");
+const udbhavaSignature=fs.readFileSync("css/udbhava-signature.css","utf8");
 const nav=fs.readFileSync("js/app-shell.js","utf8");
 const teacherWorkspace=fs.readFileSync("js/teacher-workspace.js","utf8");
 const adminManager=fs.readFileSync("js/admin-manager.js","utf8");
@@ -144,7 +145,7 @@ assert.ok(roleTheme.includes("body.c10-theme-quest"),"student-facing pages have 
 assert.ok(roleTheme.includes("body.c10-theme-admin"),"Admin Workspace has a dedicated Lavender theme");
 assert.ok(roleTheme.includes("#f0a82e"),"Quest quiz primary action uses the yellow-orange accent");
 assert.ok(roleTheme.includes("#e4f4e7")&&roleTheme.includes("#eee9ff")&&roleTheme.includes("#fff0c8"),"Quest palette includes green, lavender and yellow");
-assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1"')&&nav.includes('themeColor.setAttribute("content",dark?"#2B3948":"#FFFFFF")'),"shared app shell loads Soft Spectrum after legacy styles and updates browser theme colour");
+assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1"')&&nav.includes('signatureLink.href="./css/udbhava-signature.css?v=20261203-phase1-2-v1"')&&nav.includes('themeColor.setAttribute("content",dark?"#1C2030":"#F8F6EF")'),"shared app shell loads Soft Spectrum, then Udbhava Signature, and updates the browser theme colour");
 assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1"')&&nav.indexOf('document.body.classList.add("c10-shell-ready")')<nav.indexOf("const current=getLocation(),auth=await authState();"),"shell reserves layout space before asynchronous authentication/config reads");
 assert.ok(softSpectrum.includes(".c10-sidebar{\n  box-sizing:border-box!important;\n  width:var(--c10-sidebar-width)!important;")&&softSpectrum.includes(".c10-mobilebar{\n  box-sizing:border-box!important;\n  left:var(--c10-sidebar-width)!important;"),"desktop sidebar and top bar share a border-box column boundary without overlap");
 assert.ok(softSpectrum.includes("width:min(290px,86vw)!important")&&softSpectrum.includes("width:100%!important"),"compact viewport drawer and top bar remain within the viewport");
@@ -171,6 +172,7 @@ assert.ok(softSpectrum.includes("--ss-blue:#2F78B7")&&softSpectrum.includes("--s
 assert.ok(softSpectrum.includes("body.c10-shell-ready .c10-sidebar")&&softSpectrum.includes("body.c10-theme-admin .admin-hero")&&softSpectrum.includes("body.c10-theme-quest :is(.clat-hero,.clat-dash-hero)"),"Soft Spectrum covers shared navigation and role-specific parent/admin/CLAT surfaces");
 assert.ok(softSpectrum.includes(".opt.selected:not(.correct):not(.wrong)")&&softSpectrum.includes(".opt.correct")&&softSpectrum.includes(".opt.wrong"),"Soft Spectrum retains distinct selected, correct and incorrect quiz answer states");
 assert.ok(deployWorkflow.includes("cp css/theme-soft-spectrum.css _site/css/theme-soft-spectrum.css")&&deployWorkflow.includes("'css/theme-soft-spectrum.css'"),"Pages deployment copies and verifies the Soft Spectrum stylesheet");
+assert.ok(deployWorkflow.includes("cp css/udbhava-signature.css _site/css/udbhava-signature.css")&&deployWorkflow.includes("'css/udbhava-signature.css'"),"Pages deployment copies and verifies the Udbhava Signature stylesheet");
 for(const [name,html,theme] of [["homepage",homepage,"c10-theme-quest"],["practice",practice,"c10-theme-quest"],["profile",profile,"c10-theme-quest"],["dashboard",dashboard,"c10-theme-quest"],["learning",learning,"c10-theme-quest"],["study",study,"c10-theme-quest"],["admin",admin,"c10-theme-admin"]]){
  assert.ok(/\.\/css\/theme-roles-v2\.css\?v=quest\d+/.test(html),name+" loads a versioned role-specific theme");
  assert.ok(html.includes('class="'+theme)||html.includes('class="eg-quiz-page '+theme),name+" is assigned the correct theme");
@@ -182,6 +184,13 @@ assert.ok(css.includes("Persistent ExamGuru top bar")&&css.includes("position:fi
 assert.ok(nav.includes("c10-topbar-brand")&&nav.includes("c10HeaderSignout")&&nav.includes("mobileBar.appendChild(logout)"),"persistent top bar includes branding and role-aware sign-out");
 assert.ok(css.includes(".c10-nav-scrim.visible"));
 assert.ok(css.includes("prefers-reduced-motion"));
+assert.ok(udbhavaSignature.includes("--ud-indigo:#40386f")&&udbhavaSignature.includes("--ud-sage:#6d8b72")&&udbhavaSignature.includes("body.eg-theme-dark")&&udbhavaSignature.includes("@media(max-width:760px)"),"Udbhava Signature defines the light/dark palettes and responsive layouts");
+assert.ok(udbhavaSignature.includes(".dash-wrap")&&udbhavaSignature.includes(".eg-quiz-page .quiz")&&udbhavaSignature.includes(".study-wrap")&&udbhavaSignature.includes(".parent-page")&&udbhavaSignature.includes(".profile-wrap"),"Udbhava Signature covers Learn dashboard, practice, Study Library, Parent and Profile screens");
+for(const [name,html] of [["homepage",homepage],["dashboard",dashboard],["practice",practice],["study",study],["learning",learning],["parent",parentPage],["profile",profile],["exam practice",examPractice]]){
+ assert.ok(html.includes("app-shell.js?v=20261203-udbhava-signature-phase1-2-v1"),name+" loads the refreshed shared shell");
+ assert.ok(html.includes('content="#F8F6EF"'),name+" uses the Udbhava light browser theme colour");
+}
+assert.ok(homepage.includes("<title>Sign in | Udbhava</title>")&&dashboard.includes("Udbhava")&&practice.includes("Udbhava"),"Phase 1 and 2 entry screens retain Udbhava product naming");
 for(const [name,html] of [["homepage",homepage],["practice",practice],["profile",profile],["learning",learning],["study",study]]) {
  assert.ok(html.includes("./css/app-shell.css"),name+" links shared navigation styles");
  assert.ok(html.includes("./js/app-shell.js"),name+" loads shared navigation behavior");
