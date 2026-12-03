@@ -1,0 +1,154 @@
+/* Udbhava Signature — Phase 5: Studio and assessment authoring.
+   Presentation-only layer; all editors, data, publishing and assessment logic stay unchanged. */
+body.udbhava-studio-page .admin-panel[id^="tab-"]{
+  border:1px solid var(--ud-line,#e5dfd1)!important;border-radius:22px!important;
+  background:var(--ud-paper,#fffefa)!important;
+  box-shadow:0 8px 24px rgba(45,40,76,.05)!important;
+  padding:clamp(20px,2.7vw,30px)!important;gap:19px!important;
+}
+body.udbhava-studio-page .admin-panel[id^="tab-"]>h2,
+body.udbhava-studio-page .admin-panel[id^="tab-"] h2{
+  color:var(--ud-indigo-strong,#302a59)!important;font-size:1.18rem!important;font-weight:810!important;letter-spacing:-.025em!important;
+}
+body.udbhava-studio-page .admin-panel[id^="tab-"] h3{
+  color:var(--ud-indigo,#40386f)!important;font-weight:780!important;
+}
+body.udbhava-studio-page .admin-panel[id^="tab-"] .admin-muted,
+body.udbhava-studio-page .admin-panel[id^="tab-"] .admin-inline-help,
+body.udbhava-studio-page .admin-panel[id^="tab-"] .admin-footnote{color:var(--ud-muted,#716d87)!important;line-height:1.58!important}
+body.udbhava-studio-page .admin-tab-button[data-tab="banks"],
+body.udbhava-studio-page .admin-tab-button[data-tab="cbse-review"],
+body.udbhava-studio-page .admin-tab-button[data-tab="classes"],
+body.udbhava-studio-page .admin-tab-button[data-tab="exam-papers"],
+body.udbhava-studio-page .admin-tab-button[data-tab="knowledge"]{
+  border-radius:12px!important;border-color:#e5dfd1!important;background:#fffefa!important;color:#4d4961!important;
+}
+body.udbhava-studio-page .admin-tab-button[data-tab="banks"]:hover,
+body.udbhava-studio-page .admin-tab-button[data-tab="cbse-review"]:hover,
+body.udbhava-studio-page .admin-tab-button[data-tab="classes"]:hover,
+body.udbhava-studio-page .admin-tab-button[data-tab="exam-papers"]:hover,
+body.udbhava-studio-page .admin-tab-button[data-tab="knowledge"]:hover{
+  background:#f4f2e9!important;border-color:#d6decf!important;
+}
+body.udbhava-studio-page .admin-tab-button[data-tab="banks"].active,
+body.udbhava-studio-page .admin-tab-button[data-tab="cbse-review"].active,
+body.udbhava-studio-page .admin-tab-button[data-tab="classes"].active,
+body.udbhava-studio-page .admin-tab-button[data-tab="exam-papers"].active,
+body.udbhava-studio-page .admin-tab-button[data-tab="knowledge"].active{
+  color:#fffefa!important;background:linear-gradient(115deg,#302a59,#40386f)!important;border-color:#40386f!important;
+}
+body.udbhava-studio-page .admin-bank-selection,
+body.udbhava-studio-page .admin-feature,
+body.udbhava-studio-page .department-tools{
+  border-color:var(--ud-line,#e5dfd1)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,#fffefa,#f7f5ed)!important;padding:17px!important;
+}
+body.udbhava-studio-page .admin-bank-context strong,
+body.udbhava-studio-page .admin-bank-metric strong{color:var(--ud-indigo-strong,#302a59)!important}
+body.udbhava-studio-page .admin-bank-context span,
+body.udbhava-studio-page .admin-bank-metric span{color:var(--ud-muted,#716d87)!important}
+body.udbhava-studio-page .admin-bank-metric,
+body.udbhava-studio-page .admin-list-item,
+body.udbhava-studio-page .admin-image-row{
+  border-color:var(--ud-line,#e5dfd1)!important;border-radius:13px!important;background:#fffefa!important;
+}
+body.udbhava-studio-page .admin-list-item.active{background:var(--ud-sage-soft,#edf2e9)!important;border-color:#cbdac8!important;color:var(--ud-indigo-strong,#302a59)!important}
+body.udbhava-studio-page .cbse-review-source,
+body.udbhava-studio-page .cbse-review-editor{
+  border-color:var(--ud-line,#e5dfd1)!important;border-radius:17px!important;background:#fffefa!important;padding:17px!important;
+}
+body.udbhava-studio-page .cbse-review-prompt{border-color:#e5dfd1!important;border-radius:13px!important;background:#f8f6ef!important;color:var(--ud-ink,#292744)!important}
+body.udbhava-studio-page .cbse-review-options li{border-color:var(--ud-line,#e5dfd1)!important;border-radius:11px!important;background:#fffefa!important}
+body.udbhava-studio-page .cbse-review-proposal{border-color:#e7d9b7!important;background:#fbf6e9!important;color:#6e5830!important;border-radius:11px!important}
+body.udbhava-studio-page .cbse-review-confirm{border-color:#d7e3d4!important;background:#eff4eb!important;color:#3e5b45!important;border-radius:12px!important}
+body.udbhava-studio-page .admin-form-grid{gap:15px 17px!important}
+body.udbhava-studio-page .admin-field{gap:8px!important}
+body.udbhava-studio-page .admin-field label{color:var(--ud-ink,#292744)!important;font-size:.82rem!important;font-weight:770!important}
+body.udbhava-studio-page .admin-field :is(input,select,textarea),
+body.udbhava-studio-page .admin-control{
+  min-height:46px!important;padding:11px 13px!important;border:1px solid #ded9ca!important;
+  border-radius:12px!important;background:#fffefa!important;color:var(--ud-ink,#292744)!important;
+}
+body.udbhava-studio-page .admin-field textarea{min-height:104px!important;line-height:1.55!important}
+body.udbhava-studio-page .admin-field :is(input,select,textarea):focus,
+body.udbhava-studio-page .admin-control:focus{outline:none!important;border-color:#8b9f88!important;box-shadow:0 0 0 3px rgba(109,139,114,.16)!important}
+body.udbhava-studio-page .admin-table-wrap{border-color:var(--ud-line,#e5dfd1)!important;border-radius:14px!important;background:#fffefa!important}
+body.udbhava-studio-page .admin-table th{background:#f1efe6!important;color:#514b65!important;border-color:#e5dfd1!important}
+body.udbhava-studio-page .admin-table td{border-color:#eee9dd!important;color:#454157!important}
+body.udbhava-studio-page .admin-chip{background:#edf2e9!important;color:#405c46!important}
+body.udbhava-studio-page .admin-chip.warning{background:#f7f0df!important;color:#795c2b!important}
+body.udbhava-studio-page .admin-chip.good{background:#e8f1e5!important;color:#3e6648!important}
+body.udbhava-studio-page .admin-btn{
+  min-height:43px!important;padding:10px 15px!important;border-radius:12px!important;
+  background:linear-gradient(112deg,#302a59,#40386f)!important;color:#fffefa!important;
+  box-shadow:0 6px 16px rgba(64,56,111,.13)!important;font-weight:790!important;
+}
+body.udbhava-studio-page .admin-btn.secondary{background:#edf2e9!important;color:#40386f!important;border:1px solid #dce5d8!important;box-shadow:none!important}
+body.udbhava-studio-page .admin-btn.danger{background:#fbefed!important;color:#93464b!important;border:1px solid #ebd0cd!important;box-shadow:none!important}
+body.udbhava-studio-page .admin-btn:focus-visible{outline:3px solid rgba(197,162,95,.45)!important;outline-offset:3px!important}
+body.eg-theme-dark.udbhava-studio-page .admin-panel[id^="tab-"],
+body.eg-theme-dark.udbhava-studio-page .admin-feature,
+body.eg-theme-dark.udbhava-studio-page .admin-bank-selection,
+body.eg-theme-dark.udbhava-studio-page .admin-bank-metric,
+body.eg-theme-dark.udbhava-studio-page .admin-list-item,
+body.eg-theme-dark.udbhava-studio-page .admin-image-row,
+body.eg-theme-dark.udbhava-studio-page .cbse-review-source,
+body.eg-theme-dark.udbhava-studio-page .cbse-review-editor{background:#282e40!important;border-color:#4b5268!important;color:#eeeaf5!important}
+body.eg-theme-dark.udbhava-studio-page .admin-panel[id^="tab-"] :is(h2,h3),
+body.eg-theme-dark.udbhava-studio-page .admin-bank-context strong,
+body.eg-theme-dark.udbhava-studio-page .admin-bank-metric strong{color:#f0edf7!important}
+body.eg-theme-dark.udbhava-studio-page .admin-panel[id^="tab-"] :is(.admin-muted,.admin-inline-help,.admin-footnote),
+body.eg-theme-dark.udbhava-studio-page .admin-bank-context span,
+body.eg-theme-dark.udbhava-studio-page .admin-bank-metric span{color:#c2c3d1!important}
+body.eg-theme-dark.udbhava-studio-page .admin-field label{color:#e7e3f2!important}
+body.eg-theme-dark.udbhava-studio-page .admin-field :is(input,select,textarea),
+body.eg-theme-dark.udbhava-studio-page .admin-control{background:#343b50!important;border-color:#555d74!important;color:#f0edf7!important}
+body.eg-theme-dark.udbhava-studio-page .admin-table th{background:#343b50!important;color:#e6e1f3!important;border-color:#50566a!important}
+body.eg-theme-dark.udbhava-studio-page .admin-table td{color:#ece9f4!important;border-color:#454c62!important}
+body.eg-theme-dark.udbhava-studio-page .cbse-review-prompt,
+body.eg-theme-dark.udbhava-studio-page .cbse-review-options li{background:#30374a!important;border-color:#4b5268!important;color:#ece9f4!important}
+body.eg-theme-dark.udbhava-studio-page .cbse-review-proposal{background:#403c34!important;border-color:#716346!important;color:#eee1c1!important}
+body.eg-theme-dark.udbhava-studio-page .cbse-review-confirm{background:#2d403a!important;border-color:#52695d!important;color:#e3efe5!important}
+body.eg-theme-dark.udbhava-studio-page .admin-chip{background:#33463c!important;color:#e1efe3!important}
+body.eg-theme-dark.udbhava-studio-page .admin-chip.warning{background:#4a4030!important;color:#f0ddb0!important}
+body.eg-theme-dark.udbhava-studio-page .admin-chip.good{background:#2d4438!important;color:#dcefe1!important}
+body.udbhava-studio-page .io-wrap{
+  max-width:1210px!important;margin:28px auto!important;padding:0 clamp(16px,2.5vw,34px) 60px!important;gap:21px!important;
+}
+body.udbhava-studio-page .io-hero{
+  padding:clamp(25px,3.5vw,40px)!important;border:1px solid var(--ud-line,#e5dfd1)!important;
+  border-radius:25px!important;background:linear-gradient(120deg,#f1efe6,#edf2e9 58%,#f5efe3)!important;
+  box-shadow:0 12px 30px rgba(45,40,76,.06)!important;
+}
+body.udbhava-studio-page .io-hero h1{color:var(--ud-indigo-strong,#302a59)!important;font-size:clamp(1.9rem,3.5vw,2.55rem)!important;letter-spacing:-.04em!important}
+body.udbhava-studio-page .io-hero-copy{color:var(--ud-muted,#716d87)!important;line-height:1.65!important}
+body.udbhava-studio-page .io-eyebrow{color:var(--ud-sage,#6d8b72)!important}
+body.udbhava-studio-page .io-wrap .panel{
+  padding:clamp(20px,2.5vw,27px)!important;border:1px solid var(--ud-line,#e5dfd1)!important;
+  border-radius:20px!important;background:#fffefa!important;box-shadow:0 8px 22px rgba(45,40,76,.05)!important;
+}
+body.udbhava-studio-page .io-wrap .panel>h2{color:var(--ud-indigo-strong,#302a59)!important;font-size:1.13rem!important}
+body.udbhava-studio-page .io-wrap .field label{color:var(--ud-ink,#292744)!important;font-weight:760!important}
+body.udbhava-studio-page .io-wrap .field :is(input,select,textarea){
+  min-height:46px!important;padding:11px 13px!important;border:1px solid #ded9ca!important;border-radius:12px!important;
+  background:#fffefa!important;color:var(--ud-ink,#292744)!important;
+}
+body.udbhava-studio-page .io-wrap .field :is(input,select,textarea):focus{outline:none!important;border-color:#8b9f88!important;box-shadow:0 0 0 3px rgba(109,139,114,.16)!important}
+body.udbhava-studio-page .io-wrap .btn{
+  min-height:44px!important;padding:10px 15px!important;border-radius:12px!important;background:#40386f!important;
+  color:#fffefa!important;font-weight:780!important;box-shadow:0 6px 15px rgba(64,56,111,.13)!important;
+}
+body.eg-theme-dark.udbhava-studio-page .io-hero{background:linear-gradient(120deg,#303649,#2d3d3b 58%,#403d36)!important;border-color:#50566a!important}
+body.eg-theme-dark.udbhava-studio-page .io-hero h1,
+body.eg-theme-dark.udbhava-studio-page .io-wrap .panel>h2{color:#f0edf7!important}
+body.eg-theme-dark.udbhava-studio-page .io-hero-copy{color:#c2c3d1!important}
+body.eg-theme-dark.udbhava-studio-page .io-wrap .panel{background:#282e40!important;border-color:#4b5268!important;color:#eceaf4!important}
+body.eg-theme-dark.udbhava-studio-page .io-wrap .field label{color:#e7e3f2!important}
+body.eg-theme-dark.udbhava-studio-page .io-wrap .field :is(input,select,textarea){background:#343b50!important;border-color:#555d74!important;color:#f0edf7!important}
+@media(max-width:760px){
+  body.udbhava-studio-page .admin-panel[id^="tab-"]{padding:18px 15px!important;border-radius:17px!important}
+  body.udbhava-studio-page .admin-bank-metrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body.udbhava-studio-page .admin-form-grid{grid-template-columns:1fr!important}
+  body.udbhava-studio-page .io-wrap{margin:17px auto!important;padding-inline:15px!important}
+}
+@media(prefers-reduced-motion:reduce){body.udbhava-studio-page *{transition:none!important;animation:none!important}}

@@ -7,6 +7,8 @@ const softSpectrum=fs.readFileSync("css/theme-soft-spectrum.css","utf8");
 const udbhavaSignature=fs.readFileSync("css/udbhava-signature.css","utf8");
 const campusSignature=fs.readFileSync("css/udbhava-signature-campus.css","utf8");
 const aiSignature=fs.readFileSync("css/udbhava-signature-ai.css","utf8");
+const studioSignature=fs.readFileSync("css/udbhava-signature-studio.css","utf8");
+const adminSignature=fs.readFileSync("css/udbhava-signature-admin.css","utf8");
 const nav=fs.readFileSync("js/app-shell.js","utf8");
 const teacherWorkspace=fs.readFileSync("js/teacher-workspace.js","utf8");
 const adminManager=fs.readFileSync("js/admin-manager.js","utf8");
@@ -176,7 +178,8 @@ assert.ok(softSpectrum.includes(".opt.selected:not(.correct):not(.wrong)")&&soft
 assert.ok(deployWorkflow.includes("cp css/theme-soft-spectrum.css _site/css/theme-soft-spectrum.css")&&deployWorkflow.includes("'css/theme-soft-spectrum.css'"),"Pages deployment copies and verifies the Soft Spectrum stylesheet");
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature.css _site/css/udbhava-signature.css")&&deployWorkflow.includes("'css/udbhava-signature.css'"),"Pages deployment copies and verifies the Udbhava Signature stylesheet");
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature-campus.css _site/css/udbhava-signature-campus.css")&&deployWorkflow.includes("'css/udbhava-signature-campus.css'")&&deployWorkflow.includes("cp css/udbhava-signature-ai.css _site/css/udbhava-signature-ai.css")&&deployWorkflow.includes("'css/udbhava-signature-ai.css'"),"Pages deployment packages and verifies both Phase 3 Campus and Phase 4 AI presentation layers");
-assert.ok(deployWorkflow.includes("app-shell.js?v=20261203-udbhava-signature-phase3-4-v1"),"Pages build refreshes the shared-shell cache on every published route");
+assert.ok(deployWorkflow.includes("app-shell.js?v=20261204-udbhava-signature-phase5-6-v1"),"Pages build refreshes the shared-shell cache on every published route");
+assert.ok(deployWorkflow.includes("cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css")&&deployWorkflow.includes("'css/udbhava-signature-studio.css'")&&deployWorkflow.includes("cp css/udbhava-signature-admin.css _site/css/udbhava-signature-admin.css")&&deployWorkflow.includes("'css/udbhava-signature-admin.css'"),"Pages deployment packages and verifies Phase 5 Studio and Phase 6 Admin stylesheets");
 for(const [name,html,theme] of [["homepage",homepage,"c10-theme-quest"],["practice",practice,"c10-theme-quest"],["profile",profile,"c10-theme-quest"],["dashboard",dashboard,"c10-theme-quest"],["learning",learning,"c10-theme-quest"],["study",study,"c10-theme-quest"],["admin",admin,"c10-theme-admin"]]){
  assert.ok(/\.\/css\/theme-roles-v2\.css\?v=quest\d+/.test(html),name+" loads a versioned role-specific theme");
  assert.ok(html.includes('class="'+theme)||html.includes('class="eg-quiz-page '+theme),name+" is assigned the correct theme");
@@ -192,6 +195,9 @@ assert.ok(udbhavaSignature.includes("--ud-indigo:#40386f")&&udbhavaSignature.inc
 assert.ok(udbhavaSignature.includes(".dash-wrap")&&udbhavaSignature.includes(".eg-quiz-page .quiz")&&udbhavaSignature.includes(".study-wrap")&&udbhavaSignature.includes(".parent-page")&&udbhavaSignature.includes(".profile-wrap"),"Udbhava Signature covers Learn dashboard, practice, Study Library, Parent and Profile screens");
 assert.ok(campusSignature.includes(".io-wrap")&&campusSignature.includes(".io-dash-metric")&&campusSignature.includes("body.eg-theme-dark.c10-shell-ready")&&campusSignature.includes("@media(max-width:700px)"),"Phase 3 styles Campus operations, academic administration, teacher views and responsive dark/light dashboards");
 assert.ok(aiSignature.includes(".eg-ka-launcher")&&aiSignature.includes(".eg-ka-panel")&&aiSignature.includes("body.eg-theme-dark.c10-shell-ready .eg-ka-panel")&&aiSignature.includes("env(safe-area-inset-bottom)"),"Phase 4 styles the contextual Udbhava AI assistant for light/dark and mobile safe areas");
+assert.ok(studioSignature.includes('.admin-panel[id^="tab-"]')&&studioSignature.includes(".cbse-review-source")&&studioSignature.includes("body.eg-theme-dark.udbhava-studio-page")&&studioSignature.includes("@media(max-width:760px)"),"Phase 5 styles Studio tabs, authoring controls, dark mode and responsive layouts");
+assert.ok(adminSignature.includes(".admin-hero")&&adminSignature.includes(".lms-admin-launch-card")&&adminSignature.includes("body.eg-theme-dark.udbhava-admin-page")&&adminSignature.includes("@media(max-width:700px)"),"Phase 6 styles platform governance and Admin pages for dark mode and mobile layouts");
+assert.ok(nav.includes('const studioSignatureRoutes=["admin.html","competitive-exams-admin.html"]')&&nav.includes('const adminSignatureRoutes=["admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"]'),"Studio and Admin themes are restricted to their intended routes");
 for(const [name,html] of [["homepage",homepage],["dashboard",dashboard],["practice",practice],["study",study],["learning",learning],["parent",parentPage],["profile",profile],["exam practice",examPractice]]){
  assert.ok(html.includes("app-shell.js?v=20261203-udbhava-signature-phase1-2-v1"),name+" loads the refreshed shared shell");
  assert.ok(html.includes('content="#F8F6EF"'),name+" uses the Udbhava light browser theme colour");

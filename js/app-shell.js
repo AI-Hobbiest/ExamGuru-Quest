@@ -37,6 +37,23 @@
     campusThemeLink.href="./css/udbhava-signature-campus.css?v=20261203-phase3-v1";
     document.head.appendChild(campusThemeLink);
   }
+  /* Route-scoped Udbhava Signature layers for Studio and Platform Admin only. */
+  const signatureRouteFile=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  const studioSignatureRoutes=["admin.html","competitive-exams-admin.html"];
+  const adminSignatureRoutes=["admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"];
+  if(document.body&&studioSignatureRoutes.includes(signatureRouteFile))document.body.classList.add("udbhava-studio-page");
+  if(document.body&&adminSignatureRoutes.includes(signatureRouteFile))document.body.classList.add("udbhava-admin-page");
+  const loadSignatureRouteStyle=(id,path)=>{
+    if(document.getElementById(id))return;
+    const link=document.createElement("link");link.id=id;link.rel="stylesheet";link.href=path;
+    document.head.appendChild(link);
+  };
+  if(studioSignatureRoutes.includes(signatureRouteFile)){
+    loadSignatureRouteStyle("udbhavaSignatureStudioTheme","./css/udbhava-signature-studio.css?v=20261203-phase5-v1");
+  }
+  if(adminSignatureRoutes.includes(signatureRouteFile)){
+    loadSignatureRouteStyle("udbhavaSignatureAdminTheme","./css/udbhava-signature-admin.css?v=20261203-phase6-v1");
+  }
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
   function readThemePreference(){
