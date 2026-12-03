@@ -258,9 +258,10 @@
         if(error&&window.console&&typeof console.error==="function")console.error("[Udbhava] AI assistant failed at "+stage,error);
       };
       const addCss=()=>{
-        if(document.querySelector('link[data-eg-knowledge-assistant-css]'))return;
-        const css=document.createElement("link");css.rel="stylesheet";css.dataset.egKnowledgeAssistantCss="true";
-        css.href=new URL("./css/knowledge-assistant.css?v=20261122-m8-loader-v13",assistantAssetBase).href;document.head.appendChild(css);
+        if(!document.querySelector('link[data-eg-knowledge-assistant-css]')){
+          const css=document.createElement("link");css.rel="stylesheet";css.dataset.egKnowledgeAssistantCss="true";
+          css.href=new URL("./css/knowledge-assistant.css?v=20261122-m8-loader-v13",assistantAssetBase).href;document.head.appendChild(css);
+        }
         /* Phase 4 assistant skin loads after its base component CSS. */
         if(!document.querySelector("[data-eg-knowledge-assistant-signature-css]")){
           const aiTheme=document.createElement("link");aiTheme.rel="stylesheet";
