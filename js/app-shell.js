@@ -16,7 +16,7 @@
   if(!document.getElementById(softThemeId)){
     const themeLink=document.createElement("link");
     themeLink.id=softThemeId;themeLink.rel="stylesheet";
-    themeLink.href="./css/theme-soft-spectrum.css?v=soft-spectrum-v15";
+    themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1";
     document.head.appendChild(themeLink);
   }
   const themeColor=document.querySelector('meta[name="theme-color"]');
@@ -233,12 +233,12 @@
         if(!link){link=document.createElement("a");link.id="egKnowledgeAssistantFallback";link.className="eg-ka-fallback";document.body.appendChild(link);}
         const detail=error&&error.message?String(error.message).slice(0,140):"";
         link.href=auth.role==="student"?"./study.html":"./help.html";
-        link.textContent="Ask ExamGuru unavailable · "+stage;
-        link.title="Ask ExamGuru could not start at "+stage+(detail?" ("+detail+")":"");
+        link.textContent="Ask Udbhava AI unavailable · "+stage;
+        link.title="Udbhava AI could not start at "+stage+(detail?" ("+detail+")":"");
         link.setAttribute("aria-label",link.title+". Open Knowledge and Help.");
         link.dataset.egAssistantFailure=stage;
         window.__egKnowledgeAssistantDiagnostic={stage,message:detail||null,role:auth.role||"unknown"};
-        if(error&&window.console&&typeof console.error==="function")console.error("[ExamGuru] Ask ExamGuru failed at "+stage,error);
+        if(error&&window.console&&typeof console.error==="function")console.error("[Udbhava] AI assistant failed at "+stage,error);
       };
       const addCss=()=>{
         if(document.querySelector('link[data-eg-knowledge-assistant-css]'))return;
@@ -276,7 +276,7 @@
     /* Reserve the shell columns before auth/config reads to avoid first-paint overlap. */
     document.body.classList.add("c10-shell-ready");
     applyTheme(readThemePreference(),false);
-    const current=getLocation(),auth=await authState();
+    const current=getLocation(),auth=await authState();document.title=document.title.replace(/ExamGuru(?: Quest)?/gi,"Udbhava");
     window.ExamGuruAuthState=auth;
     window.dispatchEvent(new CustomEvent("examguru-auth-state-ready",{detail:auth}));
     if(!["guest","student_pending"].includes(auth.role))loadKnowledgeAssistant(auth);
@@ -294,7 +294,7 @@
     const sidebar=node("aside","c10-sidebar");sidebar.id="c10Sidebar";sidebar.setAttribute("aria-label","Main navigation");
     const sidebarTop=node("div","c10-sidebar-top");
     const brand=node("div","c10-brand");const mark=node("div","c10-brand-mark");const logo=node("img");logo.src="./assets/examguru-saraswati.svg";logo.alt="";logo.width=38;logo.height=38;mark.appendChild(logo);brand.appendChild(mark);
-    const brandCopy=node("div","c10-brand-copy");brandCopy.append(node("div","c10-brand-title","ExamGuru Quest"),node("div","c10-brand-sub",clatExperience?"AI-Enthusiast":"Learn · Practise · Level up"));brand.appendChild(brandCopy);sidebarTop.appendChild(brand);
+    const brandCopy=node("div","c10-brand-copy");brandCopy.append(node("div","c10-brand-title","Udbhava"),node("div","c10-brand-sub",clatExperience?"AI-Enthusiast":"Learn · Grow · Evolve"));brand.appendChild(brandCopy);sidebarTop.appendChild(brand);
     const identity=node("div","c10-user-card");
     identity.append(node("div","c10-user-name",auth.localTestMode&&auth.role==="institution"?"Local preview · "+(auth.institutionRole==="hod"?"Head of Department":(auth.institutionRole||"Institution Admin").replace(/_/g," ")):auth.role==="guest"?"Welcome, learner":(auth.username||"Student")));
     identity.append(node("div","c10-user-class",auth.role==="admin"?"Administrator":auth.role==="student"?(String(auth.classId||"").toUpperCase()==="CLAT"?"CLAT UG 2027":"Class "+String(auth.classId||"not assigned")):auth.role==="parent"?"Parent / Guardian":auth.role==="institution"?(auth.institutionRole==="hod"?"Head of Department":(auth.institutionRole||"Institution member").replace(/_/g," ")):"Sign in to begin"));
@@ -311,9 +311,62 @@
       if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;
       return true;
     });
-    const groups=new Map();
-    visibleLinks.forEach(item=>{if(item.group){if(!groups.has(item.group))groups.set(item.group,[]);groups.get(item.group).push(item);}});
+    if(!["guest","student_pending"].includes(auth.role))visibleLinks.push({label:"Ask Udbhava AI",icon:"✦",action:"open-ai"});
+    const moduleDefinitions={
+      learn:{name:"Udbhava Learn",description:"Learning & practice",icon:"🎓"},
+      campus:{name:"Udbhava Campus",description:"Institution workspace",icon:"🏫"},
+      ai:{name:"Udbhava AI",description:"Intelligent assistance",icon:"✦"},
+      studio:{name:"Udbhava Studio",description:"Content & assessments",icon:"📚"},
+      admin:{name:"Udbhava Admin",description:"Platform administration",icon:"⚙️"}
+    };
+    const availableModules=auth.role==="admin"?["admin","campus","studio","ai"]:auth.role==="institution"?["campus","ai"]:auth.role==="student"||auth.role==="parent"?["learn","ai"]:[];
+    const moduleForItem=item=>{
+      if(item.action==="open-ai")return "ai";
+      if(auth.role==="student"||auth.role==="parent")return "learn";
+      if(auth.role==="institution")return "campus";
+      if(auth.role==="admin"){
+        const href=String(item.href||"");
+        if(item.label==="Institution Operations"||href.includes("institution-"))return "campus";
+        if(["Question banks","CBSE question review","Platform curriculum catalogue","Exam Paper Studio","Knowledge base"].includes(item.label)||href.includes("competitive-exams-admin"))return "studio";
+        return "admin";
+      }
+      return "learn";
+    };
+    let activeModule=auth.role==="admin"
+      ?(current.file.startsWith("institution-")?"campus":
+        (current.file==="competitive-exams-admin.html"||
+          (current.file==="admin.html"&&["#tab-banks","#tab-classes","#tab-knowledge","#tab-exam-papers","#tab-cbse-review"].includes(current.hash)))?"studio":"admin")
+      :auth.role==="institution"?"campus":"learn";
+    if(availableModules.length&&!availableModules.includes(activeModule))activeModule=availableModules[0];
+    const moduleSwitcher=node("section","c10-module-switcher");
+    moduleSwitcher.setAttribute("aria-label","Udbhava modules");
+    moduleSwitcher.appendChild(node("div","c10-module-switcher-title","YOUR MODULES"));
+    const moduleButtons=node("div","c10-module-tabs");
+    const moduleButtonMap=new Map();
+    availableModules.forEach(key=>{
+      const definition=moduleDefinitions[key],button=node("button","c10-module-tab");
+      button.type="button";button.dataset.module=key;
+      button.setAttribute("aria-pressed",String(key===activeModule));
+      button.setAttribute("aria-label",definition.name+" — "+definition.description);
+      button.append(node("span","c10-module-tab-icon",definition.icon),node("span","c10-module-tab-name",definition.name));
+      button.addEventListener("click",()=>activateModule(key));
+      moduleButtonMap.set(key,button);moduleButtons.appendChild(button);
+    });
+    moduleSwitcher.appendChild(moduleButtons);
+    if(auth.role!=="guest"&&availableModules.length)sidebar.appendChild(moduleSwitcher);
     const renderLink=item=>{
+      if(item.action==="open-ai"){
+        const button=node("button","c10-nav-link c10-nav-action");
+        button.type="button";button.append(node("span","c10-nav-icon",item.icon),node("span","c10-nav-link-label",item.label));
+        button.addEventListener("click",async()=>{
+          closeMenu();
+          await loadKnowledgeAssistant(auth);
+          const launcher=document.querySelector(".eg-ka-launcher");
+          if(launcher)launcher.click();
+          else {const fallback=document.getElementById("egKnowledgeAssistantFallback");if(fallback)fallback.click();}
+        });
+        return button;
+      }
       if(item.disabled){
         const link=node("div","c10-nav-link is-disabled");
         link.setAttribute("aria-disabled","true");
@@ -329,27 +382,46 @@
       link.append(node("span","c10-nav-icon",item.icon),node("span","c10-nav-link-label",item.label));
       link.addEventListener("click",()=>closeMenu());return link;
     };
-    const renderedGroups=new Set();
-    visibleLinks.forEach(item=>{
-      if(!item.group){list.appendChild(renderLink(item));return;}
-      if(renderedGroups.has(item.group))return;
-      renderedGroups.add(item.group);
-      const groupItems=groups.get(item.group);
-      const groupId="c10-nav-submenu-"+item.group.toLowerCase().replace(/[^a-z0-9]+/g,"-");
-      const active=groupItems.some(entry=>entry.clatHref&&clatExperience?current.file===entry.clatPage&&current.hash===entry.clatHash:isActive(entry,current));
-      const wrapper=node("section","c10-nav-group"+(active?" is-active":""));
-      const trigger=node("button","c10-nav-group-trigger");
-      trigger.type="button";trigger.setAttribute("aria-expanded",String(active));trigger.setAttribute("aria-controls",groupId);
-      trigger.append(node("span","c10-nav-icon",groupItems[0].icon||"▸"),node("span","c10-nav-group-label",item.group),node("span","c10-nav-chevron","⌄"));
-      const submenu=node("div","c10-nav-submenu");submenu.id=groupId;submenu.hidden=!active;
-      groupItems.forEach(entry=>submenu.appendChild(renderLink(entry)));
-      trigger.addEventListener("click",()=>{
-        const expanded=trigger.getAttribute("aria-expanded")==="true";
-        trigger.setAttribute("aria-expanded",String(!expanded));submenu.hidden=expanded;
-        wrapper.classList.toggle("is-expanded",!expanded);
+    const renderModuleLinks=moduleKey=>{
+      list.replaceChildren();
+      const moduleLinks=visibleLinks.filter(item=>moduleForItem(item)===moduleKey);
+      if(!moduleLinks.length){list.appendChild(node("div","c10-nav-empty","More "+moduleDefinitions[moduleKey].name.replace("Udbhava ","")+" tools will appear here as they become available."));return;}
+      const groups=new Map();
+      moduleLinks.forEach(item=>{if(item.group){if(!groups.has(item.group))groups.set(item.group,[]);groups.get(item.group).push(item);}});
+      const renderedGroups=new Set();
+      moduleLinks.forEach(item=>{
+        if(!item.group){list.appendChild(renderLink(item));return;}
+        if(renderedGroups.has(item.group))return;
+        renderedGroups.add(item.group);
+        const groupItems=groups.get(item.group);
+        const groupId="c10-nav-submenu-"+moduleKey+"-"+item.group.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+        const active=groupItems.some(entry=>entry.clatHref&&clatExperience?current.file===entry.clatPage&&current.hash===entry.clatHash:isActive(entry,current));
+        const wrapper=node("section","c10-nav-group"+(active?" is-active":""));
+        const trigger=node("button","c10-nav-group-trigger");
+        trigger.type="button";trigger.setAttribute("aria-expanded",String(active));trigger.setAttribute("aria-controls",groupId);
+        trigger.append(node("span","c10-nav-icon",groupItems[0].icon||"▸"),node("span","c10-nav-group-label",item.group),node("span","c10-nav-chevron","⌄"));
+        const submenu=node("div","c10-nav-submenu");submenu.id=groupId;submenu.hidden=!active;
+        groupItems.forEach(entry=>submenu.appendChild(renderLink(entry)));
+        trigger.addEventListener("click",()=>{
+          const expanded=trigger.getAttribute("aria-expanded")==="true";
+          trigger.setAttribute("aria-expanded",String(!expanded));submenu.hidden=expanded;
+          wrapper.classList.toggle("is-expanded",!expanded);
+        });
+        wrapper.append(trigger,submenu);list.appendChild(wrapper);
       });
-      wrapper.append(trigger,submenu);list.appendChild(wrapper);
-    });
+    };
+    function activateModule(moduleKey){
+      if(!availableModules.includes(moduleKey))return;
+      activeModule=moduleKey;
+      moduleButtonMap.forEach((button,key)=>{
+        const active=key===moduleKey;
+        button.classList.toggle("active",active);
+        button.setAttribute("aria-pressed",String(active));
+      });
+      renderModuleLinks(moduleKey);
+    }
+    if(availableModules.length)activateModule(activeModule);
+    else visibleLinks.forEach(item=>list.appendChild(renderLink(item)));
     sidebar.appendChild(list);
     const bottom=node("div","c10-sidebar-bottom");
     bottom.append(node("div","",auth.role==="guest"?"Sign in to open your learning dashboard.":"Signed in"+(auth.username?" as "+auth.username:"")+"."));
@@ -361,7 +433,7 @@
     const mobileBrand=node("span","c10-topbar-brand"),mobileLogo=node("img");
     mobileLogo.src="./assets/examguru-saraswati.svg";mobileLogo.alt="";mobileLogo.width=32;mobileLogo.height=32;mobileBrand.appendChild(mobileLogo);
     const mobileCopy=node("div","c10-topbar-copy");
-    mobileCopy.append(node("div","c10-mobile-title","ExamGuru Quest"),node("div","c10-mobile-sub",auth.localTestMode?"Local role preview · "+(auth.role==="admin"?"Platform Admin":auth.role==="institution"?(auth.institutionRole||"Institution Admin").replace(/_/g," "):auth.role):clatExperience?"AI-Enthusiast · CLAT UG 2027":auth.role==="guest"?"Sign in to continue":(auth.username||"Student")+" · "+(auth.role==="admin"?"Administrator":auth.role==="parent"?"Parent":"Class "+String(auth.classId||"not assigned"))));
+    mobileCopy.append(node("div","c10-mobile-title","Udbhava"),node("div","c10-mobile-sub",auth.localTestMode?"Local role preview · "+(auth.role==="admin"?"Platform Admin":auth.role==="institution"?(auth.institutionRole||"Institution Admin").replace(/_/g," "):auth.role):clatExperience?"AI-Enthusiast · CLAT UG 2027":auth.role==="guest"?"Sign in to continue":(auth.username||"Student")+" · "+(auth.role==="admin"?"Administrator":auth.role==="parent"?"Parent":auth.role==="institution"?(auth.institutionRole||"Institution").replace(/_/g," "):"Class "+String(auth.classId||"not assigned"))));
     const localRoles=auth.localTestMode?(()=>{try{const directory=JSON.parse(localStorage.getItem("examguru_iam_local_v1")||"null");const u=(directory?.users||[]).find(x=>String(x.username||"").toLowerCase()===String(auth.username||"").toLowerCase());const roles=[...new Set((u?.roles||[]).filter(x=>x.role!=="student"||x.classId).map(x=>x.role))];return roles.length?roles:["platform_admin","school_admin","teacher","parent","institution_viewer"];}catch(_){return ["platform_admin","school_admin","teacher","parent","student","institution_viewer"];}})():[];
     const demoWorkspaceOptions=auth.localTestMode?(()=>{try{const envs=JSON.parse(localStorage.getItem("examguru_demo_environments_v2")||"[]");return (Array.isArray(envs)?envs:[]).flatMap(env=>{const a=env.accounts||{},inst=env.institutionId,name=env.displayName||"Demo Institution",rows=[];if(a.institutionAdmin)rows.push({key:"demo-admin@"+inst,role:"institution",institutionRole:"school_admin",institutionId:inst,demoUserId:a.institutionAdmin.userId,label:"Institution Admin · "+name});if(a.hod)rows.push({key:"demo-hod@"+inst,role:"institution",institutionRole:"hod",institutionId:inst,demoUserId:a.hod.userId,label:"HOD · "+name});if(a.teacher)rows.push({key:"demo-teacher@"+inst,role:"institution",institutionRole:"teacher",institutionId:inst,demoUserId:a.teacher.userId,label:"Teacher · "+name});if(a.institutionViewer)rows.push({key:"demo-viewer@"+inst,role:"institution",institutionRole:"institution_viewer",institutionId:inst,demoUserId:a.institutionViewer.userId,label:"Institution Viewer · "+name});if(a.parent)rows.push({key:"demo-parent@"+inst,role:"parent",institutionRole:"parent",institutionId:inst,demoUserId:a.parent.userId,label:"Parent · "+name});if(a.student6)rows.push({key:"demo-student6@"+inst,role:"student",institutionRole:"student",institutionId:inst,demoUserId:a.student6.userId,studentId:a.student6.studentId,classId:"6",contentClassId:"6",username:a.student6.username,displayName:a.student6.displayName,label:"Student · Class 6 · "+name});if(a.student10)rows.push({key:"demo-student10@"+inst,role:"student",institutionRole:"student",institutionId:inst,demoUserId:a.student10.userId,studentId:a.student10.studentId,classId:"10",contentClassId:"10",username:a.student10.username,displayName:a.student10.displayName,label:"Student · Class 10 · "+name});return rows;}).flat();}catch(_){return [];}})():[];const workspaceOptions=auth.localTestMode?[{key:"platform_admin",role:"admin",label:"Platform Admin"},...(()=>{try{const d=JSON.parse(localStorage.getItem("examguru_iam_local_v1")||"null"),u=(d?.users||[]).find(x=>String(x.username||"").toLowerCase()===String(auth.username||"").toLowerCase()),roles=(u?.roles||[]).filter(r=>r.role!=="platform_admin"&&(r.role!=="student"||r.classId)).map(r=>({key:r.role+"@"+(r.institutionId||""),role:["school_admin","institution_viewer","teacher"].includes(r.role)?"institution":r.role,institutionRole:r.role,institutionId:r.institutionId,label:({school_admin:"Institution Admin",teacher:"Teacher",parent:"Parent",student:"Student",institution_viewer:"Institution Viewer"})[r.role]||r.role}));roles.filter(x=>x.institutionRole==="teacher").slice().forEach(x=>roles.push({key:"hod@"+x.institutionId,role:"institution",institutionRole:"hod",institutionId:x.institutionId,label:"HOD + Teacher · "+((d?.institutions||[]).find(i=>i.institutionId===x.institutionId)?.name||"Institution")+" (preview)"}));const known=new Set(roles.filter(x=>x.institutionId).map(x=>x.institutionId));(d?.institutions||[]).filter(i=>i.status==="active"&&!known.has(i.institutionId)).forEach(i=>roles.push({key:"school_admin@"+i.institutionId,role:"institution",institutionRole:"school_admin",institutionId:i.institutionId,label:"Institution Admin · "+i.name+" (preview)"}));{const studentOptions=["3","6","10","CLAT"].map(cls=>({key:"student@"+cls,role:"student",institutionRole:"student",institutionId:"TEST-INSTITUTION-001",label:"Student · "+(cls==="CLAT"?"CLAT UG 2027":"Class "+cls),contentClassId:cls}));const idx=roles.findIndex(x=>x.key.startsWith("student@"));if(idx>=0)roles.splice(idx,1,...studentOptions);else roles.push(...studentOptions);}return roles.concat(demoWorkspaceOptions);}catch(_){return [];}})()]:(auth.availableWorkspaces||[]);
     const visibleWorkspaceOptions=auth.localTestMode&&auth.role!=="admin"?workspaceOptions.filter(w=>w.institutionId===auth.institutionId):workspaceOptions;
@@ -387,7 +459,7 @@
     if(auth.role!=="guest"){
       const isPreviewSession=auth.localTestMode&&auth.role!=="admin";
       const logout=node("button","c10-header-signout",isPreviewSession?"↩ Exit preview":"↪ Sign out");
-      logout.id="c10HeaderSignout";logout.type="button";logout.setAttribute("aria-label",isPreviewSession?"Exit role preview":"Sign out of ExamGuru");
+      logout.id="c10HeaderSignout";logout.type="button";logout.setAttribute("aria-label",isPreviewSession?"Exit role preview":"Sign out of Udbhava");
       logout.addEventListener("click",async()=>{
         logout.disabled=true;
         if(isPreviewSession){try{sessionStorage.setItem("examguru_rbac_test_role_v1","platform_admin");sessionStorage.removeItem("examguru_active_demo_workspace_v1");sessionStorage.removeItem("examguru_demo_preview_user_id");const student=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null"),envs=JSON.parse(localStorage.getItem("examguru_demo_environments_v2")||"[]"),demoIds=(Array.isArray(envs)?envs:[]).flatMap(env=>env.studentIds||[]);if(student&&(student.studentId==="local-student-preview"||demoIds.includes(student.studentId)))sessionStorage.removeItem("c10playground_static_student_v1");sessionStorage.removeItem("examguru_student_access_notice_v1");}catch(_){}location.replace("./admin.html#tab-overview");return;}

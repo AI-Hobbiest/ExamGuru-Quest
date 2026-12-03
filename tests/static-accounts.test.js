@@ -35,8 +35,8 @@ for (const [username, classId] of expectedAccounts) {
 assert.ok(auth.includes('name: "PBKDF2"') && auth.includes('hash: "SHA-256"'));
 assert.ok(auth.includes("window.C10StudentAuth"));
 assert.ok(auth.includes("loadFamilyDatabase") && auth.includes("getLinkedChildren"));
-assert.ok(loginPage.includes('<h2 id="loginTitle">Sign in to ExamGuru</h2>'), "shared sign-in page must use a role-neutral title");
-assert.ok(loginPage.includes("ExamGuru will identify your account and open the right workspace automatically."), "shared sign-in page must explain automatic role-based routing");
+assert.ok(loginPage.includes('<h2 id="loginTitle">Sign in to Udbhava</h2>'), "shared sign-in page must use a role-neutral Udbhava title");
+assert.ok(loginPage.includes("Udbhava will identify your account and open the right workspace automatically."), "shared sign-in page must explain automatic role-based routing");
 assert.ok(loginPage.includes("Students, parents and administrators all use this same sign-in page."), "all account types must share one login page");
 assert.ok(!loginPage.includes("Student &amp; Parent sign in"), "login page must not be role-specific");
 assert.ok(!loginPage.includes("Temporary MVP admin sign-in only"), "admin-only warning must not appear on shared login");

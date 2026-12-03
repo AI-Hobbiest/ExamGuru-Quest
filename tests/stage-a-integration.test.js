@@ -33,7 +33,7 @@ assert.ok(read("js/parent-dashboard.js").includes("chapterResults"));
 assert.ok(read("js/parent-dashboard.js").includes("answerRecords"));
 assert.ok(read("js/parent-dashboard.js").includes('?["mathematics","mathematics-sof","english"]'));
 const family=JSON.parse(read("data/family-access.json"));assert.equal(family.kind,"c10-family-access");assert.ok(Array.isArray(family.parents)&&Array.isArray(family.parentStudentLinks));
-assert.match(read("index.html"),/<h2 id="loginTitle">Sign in to ExamGuru<\/h2>/);
+assert.match(read("index.html"),/<h2 id="loginTitle">Sign in to Udbhava<\/h2>/);
 assert.match(read("index.html"),/Students, parents and administrators all use this same sign-in page/);
 assert.ok(read("admin.html").includes("Preview student Study Library"), "Admin action must clearly describe the student-facing preview");
 assert.ok(read("study.html").includes('id="studyBackLink"'), "Study Library must provide contextual back navigation");

@@ -123,7 +123,7 @@ assert.ok(clatPage.includes('id="actualPapersTab"')&&clatPage.includes('id="mode
 assert.ok(clatPracticeScript.includes('const actual=which==="actual"')&&clatPracticeScript.includes('wireLibraryTab("actualPapersTab","actual")')&&clatPracticeScript.includes('wireLibraryTab("modelPapersTab","model")')&&clatPracticeScript.includes('$("modelPaperCount").textContent=String(availablePapers().length)')&&clatPracticeScript.includes('$("actualPaperCount").textContent=String(catalog.papers.length)'),"paper tabs switch libraries and display live paper counts");
 assert.ok(clatPage.includes(".clat-pyq-open{color:#fff!important")&&clatPracticeScript.includes('paperLink.textContent="Open Question Paper (PDF)"')&&clatPracticeScript.includes('paperLink.className="clat-btn clat-pyq-open"'),"previous-year PDF action has a readable high-contrast label");
 assert.ok(nav.includes('current.file==="clat-login.html"')&&nav.includes('location.replace(clatExperience?"./clat-login.html":"./index.html")'),"CLAT guests and sign-outs remain within the separate CLAT entry route");
-assert.ok(nav.includes('clatExperience?"AI-Enthusiast":"Learn · Practise · Level up"')&&nav.includes('clatExperience?"AI-Enthusiast · CLAT UG 2027"'),"desktop and mobile CLAT navigation display the abstracted brand");
+assert.ok(nav.includes('clatExperience?"AI-Enthusiast":"Learn · Grow · Evolve"')&&nav.includes('clatExperience?"AI-Enthusiast · CLAT UG 2027"'),"desktop and mobile navigation preserve CLAT attribution and use the Udbhava brand tagline elsewhere");
 assert.ok(pageAccess.includes('const clatRoute=page==="clat.html"||page==="clat-dashboard.html"')&&pageAccess.includes('const signInTarget=clatRoute?"./clat-login.html":"./index.html"'),"unauthenticated CLAT visitors are routed to the CLAT-specific login page");
 assert.ok(homepage.includes('id="adminLoginForm"'),"landing page offers the temporary admin username/password form");
 assert.ok(homepage.includes('login-page.js'),"landing page loads the login flow");
@@ -141,8 +141,8 @@ assert.ok(roleTheme.includes("body.c10-theme-quest"),"student-facing pages have 
 assert.ok(roleTheme.includes("body.c10-theme-admin"),"Admin Workspace has a dedicated Lavender theme");
 assert.ok(roleTheme.includes("#f0a82e"),"Quest quiz primary action uses the yellow-orange accent");
 assert.ok(roleTheme.includes("#e4f4e7")&&roleTheme.includes("#eee9ff")&&roleTheme.includes("#fff0c8"),"Quest palette includes green, lavender and yellow");
-assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=soft-spectrum-v15"')&&nav.includes('themeColor.setAttribute("content",dark?"#2B3948":"#FFFFFF")'),"shared app shell loads Soft Spectrum after legacy styles and updates browser theme colour");
-assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=soft-spectrum-v15"')&&nav.indexOf('document.body.classList.add("c10-shell-ready")')<nav.indexOf("const current=getLocation(),auth=await authState();"),"shell reserves layout space before asynchronous authentication/config reads");
+assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1"')&&nav.includes('themeColor.setAttribute("content",dark?"#2B3948":"#FFFFFF")'),"shared app shell loads Soft Spectrum after legacy styles and updates browser theme colour");
+assert.ok(nav.includes('themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1"')&&nav.indexOf('document.body.classList.add("c10-shell-ready")')<nav.indexOf("const current=getLocation(),auth=await authState();"),"shell reserves layout space before asynchronous authentication/config reads");
 assert.ok(softSpectrum.includes(".c10-sidebar{\n  box-sizing:border-box!important;\n  width:var(--c10-sidebar-width)!important;")&&softSpectrum.includes(".c10-mobilebar{\n  box-sizing:border-box!important;\n  left:var(--c10-sidebar-width)!important;"),"desktop sidebar and top bar share a border-box column boundary without overlap");
 assert.ok(softSpectrum.includes("width:min(290px,86vw)!important")&&softSpectrum.includes("width:100%!important"),"compact viewport drawer and top bar remain within the viewport");
 assert.ok(nav.includes('const themeStorageKey="examguru_theme_preference_v1"')&&nav.includes('localStorage.setItem(themeStorageKey,dark?"dark":"light")')&&nav.includes('id="c10ThemeToggle"')&&nav.includes('button.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme")'),"theme control persists the user's choice with accessible labels");
@@ -287,3 +287,13 @@ assert.ok(nav.includes("contentClassId||result.user.classId")&&nav.includes("Ins
 for(const file of ["institution-branches.html","institution-academics.html","institution-departments.html","institution-assignments.html","institution-enrolments.html"]){
   assert.ok(fs.existsSync(file),"Dedicated institution module exists: "+file);
 }
+
+
+assert.ok(nav.includes('name:"Udbhava Learn"')&&nav.includes('name:"Udbhava Campus"')&&nav.includes('name:"Udbhava AI"')&&nav.includes('name:"Udbhava Studio"')&&nav.includes('name:"Udbhava Admin"'),"shared navigation exposes the five Udbhava product modules");
+assert.ok(nav.includes('const availableModules=auth.role==="admin"?["admin","campus","studio","ai"]')&&nav.includes('auth.role==="institution"?["campus","ai"]')&&nav.includes('auth.role==="student"||auth.role==="parent"?["learn","ai"]'),"module availability follows the existing authenticated role without granting permissions");
+assert.ok(nav.includes('if(auth.role==="institution")return "campus"')&&nav.includes('if(auth.role==="student"||auth.role==="parent")return "learn"')&&nav.includes('href.includes("competitive-exams-admin")'),"existing routes are classified into Learn, Campus and Studio while preserving role boundaries");
+assert.ok(nav.includes('action:"open-ai"')&&nav.includes('loadKnowledgeAssistant(auth)')&&nav.includes('launcher.click()'),"Udbhava AI opens the existing contextual assistant rather than creating a separate AI backend");
+assert.ok(softSpectrum.includes("--udbhava-indigo:#39346f")&&softSpectrum.includes(".c10-module-switcher")&&softSpectrum.includes(".c10-module-tab.active"),"Udbhava heritage-modern design tokens and module selector styles are present");
+assert.ok(homepage.includes("Sign in | Udbhava")&&homepage.includes("Welcome to Udbhava"),"shared sign-in experience is branded Udbhava");
+assert.ok(admin.includes("Welcome to Udbhava Admin"),"platform administration home uses the Udbhava Admin name");
+assert.ok(fs.readFileSync("docs/udbhava-product-architecture.md","utf8").includes("Udbhava Studio"),"Udbhava product architecture is documented alongside the application source");

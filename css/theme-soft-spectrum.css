@@ -1315,3 +1315,206 @@ body.eg-theme-dark.c10-shell-ready .eg-surface.dash-stat,
 body.eg-theme-dark.c10-shell-ready .eg-surface.study-stat{
   border-top-width:3px!important;
 }
+
+
+/* Udbhava identity layer — Saraswathi artwork is retained unchanged. */
+:root{
+  --udbhava-ink:#302d48;
+  --udbhava-muted:#747087;
+  --udbhava-indigo:#39346f;
+  --udbhava-indigo-strong:#2b275d;
+  --udbhava-sage:#66866c;
+  --udbhava-sage-soft:#e9f0e6;
+  --udbhava-gold:#c4a15a;
+  --udbhava-ivory:#faf8f2;
+  --udbhava-line:#e7e2d7;
+}
+body.c10-shell-ready:not(.eg-theme-dark){
+  color:var(--udbhava-ink)!important;
+  background:radial-gradient(ellipse at 0 0,rgba(233,240,230,.68),transparent 30rem),radial-gradient(ellipse at 100% 0,rgba(238,233,247,.58),transparent 32rem),var(--udbhava-ivory)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar{
+  color:var(--udbhava-ink)!important;
+  background:linear-gradient(180deg,#fbf9f3 0%,#f6f3eb 100%)!important;
+  border-right:1px solid var(--udbhava-line)!important;
+  box-shadow:7px 0 24px rgba(54,48,83,.055)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar-top{
+  background:linear-gradient(180deg,#fbf9f3 0%,#f6f3eb 100%)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-brand{
+  border-bottom-color:var(--udbhava-line)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-brand-title,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-user-name{
+  color:var(--udbhava-indigo-strong)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-brand-sub,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-user-class,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar-bottom{
+  color:var(--udbhava-muted)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-brand-mark{
+  background:#fff!important;border:1px solid #e5ddc9!important;box-shadow:0 3px 10px rgba(57,52,111,.07)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-user-card{
+  background:rgba(255,255,255,.78)!important;border-color:var(--udbhava-line)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-nav-group-trigger,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar .c10-nav-link,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link:visited{
+  color:#4b4961!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-nav-group-trigger:hover,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-nav-group-trigger:focus-visible,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar .c10-nav-link:hover,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar .c10-nav-link:focus-visible{
+  color:var(--udbhava-indigo)!important;background:#fff!important;border-color:#e6e0d4!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar .c10-nav-link.active,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-sidebar a.c10-nav-link.active:visited{
+  color:var(--udbhava-indigo-strong)!important;
+  background:linear-gradient(100deg,#e9f0e6,#f1eee6)!important;
+  border-color:#dce5d8!important;box-shadow:inset 3px 0 0 var(--udbhava-sage)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-nav-chevron,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-nav-label{color:#7f7a68!important}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-nav-submenu{border-left-color:#ddd8ca!important}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-mobilebar{
+  color:var(--udbhava-indigo-strong)!important;
+  background:linear-gradient(100deg,#fbf9f3,#f3f0e7)!important;
+  border-bottom:1px solid var(--udbhava-line)!important;
+  box-shadow:0 5px 18px rgba(48,45,72,.07)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-menu-toggle,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-theme-toggle,
+body.c10-shell-ready:not(.eg-theme-dark) .c10-role-switcher{
+  color:var(--udbhava-indigo)!important;background:#fff!important;border-color:#e2dccf!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .c10-header-signout{
+  color:var(--udbhava-indigo)!important;background:#fff!important;border-color:#e2dccf!important;
+}
+.c10-module-switcher{
+  margin:0 3px 12px;padding:10px 9px 11px;border:1px solid rgba(196,161,90,.35);
+  border-radius:15px;background:rgba(255,255,255,.58);
+}
+.c10-module-switcher-title{
+  margin:0 0 8px 2px;font-size:.62rem;font-weight:900;letter-spacing:.13em;
+  color:#85806f;line-height:1.2;
+}
+.c10-module-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.c10-module-tab{
+  display:flex;align-items:center;gap:7px;min-width:0;min-height:39px;padding:7px 8px;
+  border:1px solid #e7e2d7;border-radius:10px;background:#fff;color:#504c62;
+  font:inherit;font-size:.69rem;font-weight:780;text-align:left;cursor:pointer;
+  transition:background .15s ease,border-color .15s ease,transform .15s ease;
+}
+.c10-module-tab:hover,.c10-module-tab:focus-visible{
+  border-color:#c9b47f;background:#fffdf8;outline:none;
+}
+.c10-module-tab:focus-visible{box-shadow:0 0 0 3px rgba(196,161,90,.2)}
+.c10-module-tab.active{
+  color:#302d62;background:linear-gradient(120deg,#e9f0e6,#f5f0e3);
+  border-color:#c9d8c5;box-shadow:inset 0 0 0 1px rgba(102,134,108,.08);
+}
+.c10-module-tab-icon{display:inline-grid;place-items:center;flex:none;width:17px;font-size:.9rem}
+.c10-module-tab-name{min-width:0;overflow-wrap:anywhere;line-height:1.2}
+.c10-nav-action{
+  width:100%;font:inherit;text-align:left;cursor:pointer;background:transparent;
+}
+.c10-nav-empty{
+  margin:8px 4px;padding:12px;border:1px dashed #d8d1c2;border-radius:12px;
+  color:#777266;font-size:.76rem;line-height:1.45;
+}
+body.eg-theme-dark .c10-module-switcher{background:#263b4d;border-color:#526578}
+body.eg-theme-dark .c10-module-switcher-title{color:#bac8d4}
+body.eg-theme-dark .c10-module-tab{color:#e5edf4;background:#30495d;border-color:#526578}
+body.eg-theme-dark .c10-module-tab.active{color:#fff;background:#455a68;border-color:#a58b58}
+body.eg-theme-dark .c10-nav-action{color:#e5edf4}
+@media(max-width:1100px){
+  .c10-module-switcher{margin-top:2px}
+  .c10-module-tab{min-height:42px;font-size:.72rem}
+}
+@media(max-width:380px){
+  .c10-module-tab{gap:5px;padding:6px;font-size:.66rem}
+  .c10-module-tab-icon{width:15px;font-size:.82rem}
+}
+
+
+/* Udbhava visual language for the main learning and administration surfaces. */
+body.c10-shell-ready:not(.eg-theme-dark) .login-eyebrow{
+  color:var(--udbhava-indigo)!important;background:#f1eee4!important;border-color:#e4d9bd!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story h1{color:var(--udbhava-ink)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story h1 span{color:var(--udbhava-sage)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story>p,
+body.c10-shell-ready:not(.eg-theme-dark) .login-subtitle{color:var(--udbhava-muted)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .login-card{
+  background:rgba(255,255,255,.96)!important;border-color:var(--udbhava-line)!important;
+  box-shadow:0 20px 55px rgba(48,45,72,.09)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-card-mark{
+  background:#f6f1e5!important;border-color:#e5dcc6!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-field input{
+  border-color:#ddd8ca!important;color:var(--udbhava-ink)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-submit,
+body.c10-shell-ready:not(.eg-theme-dark) .btn,
+body.c10-shell-ready:not(.eg-theme-dark) button.btn{
+  color:#fff!important;background:linear-gradient(115deg,var(--udbhava-indigo),#56518a)!important;
+  border-color:var(--udbhava-indigo)!important;box-shadow:0 6px 16px rgba(57,52,111,.16)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .btn.secondary,
+body.c10-shell-ready:not(.eg-theme-dark) button.secondary{
+  color:var(--udbhava-indigo)!important;background:#f0eee6!important;border-color:#e4ddcb!important;box-shadow:none!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) :is(.card,.panel,.quiz,.stat,.subject-launch,.dash-panel,.subject-launch-card){
+  border-color:var(--udbhava-line)!important;box-shadow:0 8px 23px rgba(48,45,72,.045)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-hero{
+  color:var(--udbhava-ink)!important;
+  background:linear-gradient(120deg,#f0ede4 0%,#e9f0e6 55%,#f4efe1 100%)!important;
+  border:1px solid #e2ddce!important;box-shadow:0 12px 30px rgba(48,45,72,.065)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-kicker{color:var(--udbhava-sage)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-hero h1{color:var(--udbhava-indigo-strong)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-hero p{color:#686477!important}
+body.c10-shell-ready:not(.eg-theme-dark) .level-orb{
+  color:var(--udbhava-indigo)!important;background:linear-gradient(145deg,#f3ead3,#f7f3e9)!important;
+  border:1px solid #e4d4ad!important;box-shadow:0 7px 16px rgba(57,52,111,.075)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .level-orb strong{color:var(--udbhava-indigo-strong)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .level-orb span{color:#82724c!important}
+body.c10-shell-ready:not(.eg-theme-dark) .xp-track{background:#e6e1d5!important}
+body.c10-shell-ready:not(.eg-theme-dark) .xp-track i{background:linear-gradient(90deg,#66866c,#a0ad79,#c4a15a)!important}
+body.c10-shell-ready:not(.eg-theme-dark) .dash-tag{
+  color:var(--udbhava-indigo)!important;background:#f1eee4!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .subject-launch-card{
+  background:linear-gradient(150deg,#fff,#f8f6ee)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .subject-launch-card:hover{
+  border-color:#cbb985!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .subject-fill{
+  background:linear-gradient(90deg,#66866c,#a7ae80,#c4a15a)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .trend-bar{
+  background:linear-gradient(180deg,#c4a15a,#66866c)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .week-fill{
+  background:linear-gradient(180deg,#a5b58e,#66866c)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .eg-ka-launcher{
+  color:#fff!important;background:linear-gradient(115deg,#39346f,#56518a)!important;
+  box-shadow:0 10px 24px rgba(57,52,111,.22)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .eg-ka-panel{
+  border-color:#e5decf!important;box-shadow:0 18px 55px rgba(48,45,72,.16)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .eg-ka-header{
+  background:linear-gradient(110deg,#f0ede4,#e9f0e6)!important;color:var(--udbhava-indigo-strong)!important;
+}
