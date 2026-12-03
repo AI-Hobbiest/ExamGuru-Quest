@@ -53,4 +53,7 @@ assert.ok(shell.includes("knowledge-assistant.css?v=20261122-m8-loader-v13"));
 const shellVersion="app-shell.js?v=20261203-hod-dual-workspace-v1";
 assert.ok(fs.readFileSync("admin.html","utf8").includes(shellVersion));
 assert.ok(fs.readFileSync("index.html","utf8").includes(shellVersion));
+assert.ok(fs.readFileSync("institution-operations.html","utf8").includes(shellVersion));
+assert.ok(fs.readFileSync("teacher-workspace.html","utf8").includes(shellVersion));
+assert.ok(fs.readFileSync("teacher-workspace.html","utf8").includes("teacher-workspace.js?v=20261203-membership-scope-v1"));
 console.log("M8 entitlement, tenant-scope and cache-busted assistant tests passed.");
