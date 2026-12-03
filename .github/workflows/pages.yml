@@ -128,6 +128,7 @@ jobs:
           node tests/stage-a-integration.test.js
           node tests/class-12-curriculum.test.js
           node tests/app-shell.test.js
+          node tests/route-access.test.js
           node tests/knowledge-assistant.test.js
           node tests/institution-addons.test.js
           node --check js/institution-dashboard.js && node tests/institution-dashboard.test.js
@@ -233,6 +234,8 @@ jobs:
           cp js/student-auth.js _site/js/student-auth.js
           cp js/login-page.js _site/js/login-page.js
           cp js/page-access.js _site/js/page-access.js
+          cp js/route-access.js _site/js/route-access.js
+          test -s _site/js/route-access.js
           cp js/api-config.js _site/js/api-config.js
           cp js/api-client.js _site/js/api-client.js
           cp js/m4-operations.js _site/js/m4-operations.js
