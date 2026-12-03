@@ -77,6 +77,11 @@
     return;
   }
 
+  if(page==="parent.html"){
+    if(session&&session.role==="parent")return;
+    location.replace(signInTarget);return;
+  }
+
   if(page==="study.html"){
     if(isAdminSession()){
       window.C10StudyViewerRole="admin";
