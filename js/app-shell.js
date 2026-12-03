@@ -139,18 +139,19 @@
         if(result&&result.user){
           let identity={},memberships=[],platformRoles=[];
           try{const v2=await window.C10Api.identityV2();identity=v2.identity||{};memberships=identity.memberships||[];platformRoles=identity.platformRoles||identity.platform_roles||[];}catch(_){}
+          const hodDepartmentsFor=membership=>{try{const state=window.ExamGuruInstitutionData?.getStateFor(membership.institutionId);return (state?.departments||[]).filter(d=>d.status!=="inactive"&&d.hodMembershipId===membership.membershipId);}catch(_){return [];}};
           const eligible=memberships.filter(m=>["school_admin","teacher","institution_viewer"].includes(m.role));
           const active=eligible.find(m=>m.membershipId===identity.context?.membershipId&&m.institutionId===identity.context?.institutionId);
           const platformAllowed=result.user.role==="admin"||platformRoles.includes("platform_admin");
           const workspaces=[];if(platformAllowed)workspaces.push({key:"platform_admin",role:"admin",label:"Platform Admin"});
-          eligible.forEach(m=>workspaces.push({key:"institution:"+m.membershipId,role:"institution",institutionRole:m.role,institutionId:m.institutionId,membershipId:m.membershipId,departmentIds:m.departmentIds||[],teacherMembershipId:m.teacherMembershipId||null,label:(m.institutionName||m.institutionId)+" · "+m.role}));
+          eligible.forEach(m=>{const hodDepartments=m.role==="teacher"?hodDepartmentsFor(m):[];const institutionRole=hodDepartments.length?"hod":m.role;workspaces.push({key:"institution:"+m.membershipId,role:"institution",institutionRole,institutionId:m.institutionId,membershipId:m.membershipId,departmentIds:hodDepartments.length?hodDepartments.map(d=>d.departmentId):(m.departmentIds||[]),teacherMembershipId:hodDepartments.length?m.membershipId:(m.teacherMembershipId||null),label:(m.institutionName||m.institutionId)+" · "+(hodDepartments.length?"HOD + Teacher":m.role)});});
           const requested=sessionStorage.getItem("examguru_active_workspace_v1");
           const requestedMembership=requested?.startsWith("institution:")?eligible.find(m=>"institution:"+m.membershipId===requested):null;
           if((requested==="platform_admin"||!requested)&&platformAllowed)return {role:"admin",username:identity.user?.displayName||identity.user?.username||result.user.githubLogin||result.user.username||"",availableWorkspaces:workspaces};
           const membership=requestedMembership||active;
-          if(membership)return {role:"institution",institutionRole:membership.role,institutionId:membership.institutionId,membershipId:membership.membershipId,departmentIds:membership.departmentIds||[],teacherMembershipId:membership.teacherMembershipId||null,username:identity.user?.displayName||identity.user?.username||result.user.username||"",availableWorkspaces:workspaces};
+          if(membership){const hodDepartments=membership.role==="teacher"?hodDepartmentsFor(membership):[];const isHod=hodDepartments.length>0;return {role:"institution",institutionRole:isHod?"hod":membership.role,institutionId:membership.institutionId,membershipId:membership.membershipId,departmentIds:isHod?hodDepartments.map(d=>d.departmentId):(membership.departmentIds||[]),teacherMembershipId:isHod?membership.membershipId:(membership.teacherMembershipId||null),username:identity.user?.displayName||identity.user?.username||result.user.username||"",availableWorkspaces:workspaces};}
           if(platformAllowed)return {role:"admin",username:identity.user?.displayName||identity.user?.username||result.user.githubLogin||result.user.username||"",availableWorkspaces:workspaces};
-          if(eligible[0]){const membership=eligible[0];return {role:"institution",institutionRole:membership.role,institutionId:membership.institutionId,membershipId:membership.membershipId,departmentIds:membership.departmentIds||[],teacherMembershipId:membership.teacherMembershipId||null,username:identity.user?.displayName||identity.user?.username||result.user.username||"",availableWorkspaces:workspaces};}
+          if(eligible[0]){const membership=eligible[0],hodDepartments=membership.role==="teacher"?hodDepartmentsFor(membership):[],isHod=hodDepartments.length>0;return {role:"institution",institutionRole:isHod?"hod":membership.role,institutionId:membership.institutionId,membershipId:membership.membershipId,departmentIds:isHod?hodDepartments.map(d=>d.departmentId):(membership.departmentIds||[]),teacherMembershipId:isHod?membership.membershipId:(membership.teacherMembershipId||null),username:identity.user?.displayName||identity.user?.username||result.user.username||"",availableWorkspaces:workspaces};}
           if(result.user.role==="student")return {role:"student",username:result.user.username||"",classId:String(result.user.contentClassId||result.user.classId||"")};
           if(result.user.role==="parent")return {role:"parent",username:result.user.username||"",displayName:result.user.displayName||result.user.username||""};
         }
@@ -303,7 +304,7 @@
     const visibleLinks=links.filter(item=>{
       if(item.auth!==auth.role)return false;
       if(item.institutionOnly&&!auth.institutionId)return false;
-      if(item.institutionRoles&&!item.institutionRoles.includes(auth.institutionRole))return false;
+      if(item.institutionRoles&&!item.institutionRoles.includes(auth.institutionRole)&&!(auth.institutionRole==="hod"&&item.institutionRoles.includes("teacher")))return false;
       if(isClatStudent&&!["CLAT UG 2027","Dashboard","Assessment Test","FAQ & Guide","My profile","Test history","Levels & rewards","Backup & restore"].includes(item.label))return false;
       if(item.subject&&subjectConfig&&!subjectConfig.subjects.includes(item.subject))return false;
       if(auth.role==="student"&&auth.institutionId&&item.entitlement){const parts=item.entitlement.split(":");if(!window.ExamGuruLocalIAM?.hasEntitlement(auth.institutionId,parts[0],parts[1]))return false;}
