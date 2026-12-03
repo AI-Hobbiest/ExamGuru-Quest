@@ -1,6 +1,6 @@
 # Udbhava Product Architecture
 
-> Working product identity: **Udbhava**. Name, trademark and domain clearance remain separate launch checks. This document defines product architecture and navigation; it does not alter learning content.
+> Adopted product brand: **Udbhava**. The existing product naming and visual system use Udbhava. Trademark and domain checks are separate business/legal tasks. This document defines product architecture and navigation; it does not alter learning content.
 
 ## Product model
 
@@ -66,7 +66,7 @@ Udbhava AI is a dedicated module entry for the existing assistant, but the assis
 - No changes to assessment history, progress records, learning data, entitlement data or institution records.
 - No new backend, database, hosting service or identity provider.
 - No repository split into five applications.
-- The current `assets/examguru-saraswati.svg` is a symbolic Saraswathi-inspired emblem (lotus, open book and Veena string), not a figurative portrait of the Goddess. It remains untouched during this change. A recognisable figurative master depiction is still required to satisfy the final logo brief and must be provided or explicitly approved before the logo is finalised.
+- The current `assets/examguru-saraswati.svg` is the approved artwork for the present release. It is a symbolic Saraswathi-inspired emblem (lotus, open book and Veena string), not a figurative portrait of the Goddess. Retain it unchanged; no replacement or additional figurative artwork is required for this branding release.
 - No claim that browser-local state or client-side role checks provide server-enforced tenant isolation.
 
 ## Implementation and validation scope
