@@ -65,6 +65,8 @@
     const file=String(path||"index.html").split("/").pop()||"index.html";
     const role=roleFor(auth);
     const allowed=!!role&&!!routeRules[file]&&routeRules[file].includes(role);
+    if(allowed&&auth?.localTestMode===true&&role==="student"&&["assigned-test.html","assigned-paper.html"].includes(file))
+      return {allowed:false,role,reason:"local-preview-has-no-student-assessment-session",redirect:"./dashboard.html"};
     if(allowed&&file==="study.html"&&role==="parent"){
       const params=new URLSearchParams(String(search||""));
       if(!params.get("childId"))return {allowed:false,role,reason:"parent-child-required",redirect:"./parent.html"};
