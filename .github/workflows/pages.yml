@@ -838,7 +838,7 @@ jobs:
         shell: bash
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-          STAGING_REPOSITORY: ${{ vars.UDHBAVA_STAGING_REPOSITORY }}
+          STAGING_REPOSITORY: ${{ vars.UDBHAVA_STAGING_REPOSITORY }}
         run: |
           set -euo pipefail
           if [ -z "${DEPLOY_TOKEN:-}" ]; then
@@ -853,7 +853,7 @@ jobs:
           git -C _staging branch -M main
           staging_repository="${STAGING_REPOSITORY:-AI-Hobbiest/ExamGuru-Quest-Site}"
           if [[ ! "$staging_repository" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
-            echo "::error::UDHBAVA_STAGING_REPOSITORY must be an owner/repository value."
+            echo "::error::UDBHAVA_STAGING_REPOSITORY must be an owner/repository value."
             exit 1
           fi
           git -C _staging remote add origin "https://x-access-token:${DEPLOY_TOKEN}@github.com/${staging_repository}.git"
