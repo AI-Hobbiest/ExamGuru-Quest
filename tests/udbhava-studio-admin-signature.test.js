@@ -12,8 +12,8 @@ assert.ok(shell.includes('const studioSignatureRoutes=["admin.html","competitive
 assert.ok(shell.includes('const adminSignatureRoutes=["admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"]'));
 assert.ok(shell.includes('document.body.classList.add("udbhava-studio-page")'));
 assert.ok(shell.includes('document.body.classList.add("udbhava-admin-page")'));
-assert.ok(shell.includes('udbhava-signature-studio.css?v=20261203-phase5-v1'));
-assert.ok(shell.includes('udbhava-signature-admin.css?v=20261203-phase6-v1'));
+assert.ok(shell.includes('udbhava-signature-studio.css?v=20261206-signature-polish-v1'));
+assert.ok(shell.includes('udbhava-signature-admin.css?v=20261206-signature-polish-v1'));
 assert.ok(shell.indexOf('loadSignatureRouteStyle("udbhavaSignatureStudioTheme"')<shell.indexOf('loadSignatureRouteStyle("udbhavaSignatureAdminTheme"'));
 
 for(const file of ["admin.html","competitive-exams-admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"]){
