@@ -1,8 +1,13 @@
 /* Institution-scoped local academic data. Never imports the global class catalogue. */
 (()=>{"use strict";const KEY="examguru_institution_data_v1",iam=()=>window.ExamGuruLocalIAM;
+const browserStorage=window.ExamGuruBrowserMemory||{
+ getItem(key){try{return browserStorage.getItem(key);}catch(_){return null;}},
+ setItem(key,value){try{browserStorage.setItem(key,value);return true;}catch(_){return false;}},
+ removeItem(key){try{browserStorage.removeItem(key);}catch(_){}}
+};
 function seed(){return {schemaVersion:1,institutions:{}};}
-let root;try{root=JSON.parse(localStorage.getItem(KEY)||"null");}catch(_){}if(!root||root.schemaVersion!==1)root=seed();
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(root));return true;}catch(_){return false;}}
+let root;try{root=JSON.parse(browserStorage.getItem(KEY)||"null");}catch(_){}if(!root||root.schemaVersion!==1)root=seed();
+function persist(){try{browserStorage.setItem(KEY,JSON.stringify(root));return true;}catch(_){return false;}}
 function currentId(){try{return sessionStorage.getItem("examguru_active_institution_v1")||iam()?.institutionId||"TEST-INSTITUTION-001";}catch(_){return iam()?.institutionId||"TEST-INSTITUTION-001";}}
 function record(id=currentId()){if(!root.institutions[id])root.institutions[id]={branches:[],grades:[],subjects:[],classes:[],departments:[],assignments:[],enrolments:[],guardianLinks:[],branchAdmins:[]};
 const r=root.institutions[id],user=iam()?.findUser("Jayaprakashganathe@gmail.com");
