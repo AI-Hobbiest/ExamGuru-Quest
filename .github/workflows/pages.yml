@@ -204,7 +204,6 @@ jobs:
           cp css/udbhava-signature-ai.css _site/css/udbhava-signature-ai.css
           cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css
           cp css/udbhava-signature-admin.css _site/css/udbhava-signature-admin.css
-          test -s _site/js/browser-memory.js
           test -s _site/css/udbhava-signature.css
           test -s _site/css/udbhava-signature-campus.css
           test -s _site/css/udbhava-signature-ai.css
@@ -217,6 +216,7 @@ jobs:
           cp css/question-media.css _site/css/question-media.css
           cp css/chapter-reference-hub.css _site/css/chapter-reference-hub.css
           cp js/browser-memory.js _site/js/browser-memory.js
+          test -s _site/js/browser-memory.js
           cp js/storage.js _site/js/storage.js
           cp js/competency-tagger.js _site/js/competency-tagger.js
           cp js/question-bank.js _site/js/question-bank.js
