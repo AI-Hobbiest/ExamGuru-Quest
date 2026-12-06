@@ -8,7 +8,7 @@ const browserStorage=window.ExamGuruBrowserMemory||{
 };
 function seed(){return {schemaVersion:1,institutions:{}};}
 let root;try{root=JSON.parse(browserStorage.getItem(KEY)||"null");}catch(_){}if(!root||root.schemaVersion!==1)root=seed();
-function persist(){try{browserStorage.setItem(KEY,JSON.stringify(root));return true;}catch(_){return false;}}
+function persist(){try{return browserStorage.setItem(KEY,JSON.stringify(root))===true;}catch(_){return false;}}
 function currentId(){try{return sessionStorage.getItem("examguru_active_institution_v1")||iam()?.institutionId||"TEST-INSTITUTION-001";}catch(_){return iam()?.institutionId||"TEST-INSTITUTION-001";}}
 function record(id=currentId()){if(!root.institutions[id])root.institutions[id]={branches:[],grades:[],subjects:[],classes:[],departments:[],assignments:[],enrolments:[],guardianLinks:[],branchAdmins:[]};
 const r=root.institutions[id],user=iam()?.findUser("Jayaprakashganathe@gmail.com");
