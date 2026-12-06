@@ -1,0 +1,111 @@
+name: Publish private Udbhava preview
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: private-udbhava-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    # Safety gates: this must be an organisation-owned repository, and the
+    # owner must explicitly mark Pages as private before this workflow can run.
+    if: github.repository_owner != 'AI-Hobbiest' && vars.UDHBAVA_PRIVATE_PAGES_READY == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out private staging source
+        uses: actions/checkout@v4
+
+      - name: Verify organisation ownership and private Pages visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          owner_type="$(gh api "repos/${GITHUB_REPOSITORY}" --jq '.owner.type')"
+          if [[ "$owner_type" != "Organization" ]]; then
+            echo "::error::Private Udbhava Pages can only be deployed from the organisation-owned repository."
+            exit 1
+          fi
+          pages_public="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.public')"
+          if [[ "$pages_public" != "false" ]]; then
+            echo "::error::GitHub Pages is not confirmed private. Set Pages visibility to Private before deployment."
+            exit 1
+          fi
+          echo "Confirmed: organisation-owned repository and private GitHub Pages."
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble and validate the Udbhava site
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site
+          cp -- *.html _site/
+          cp -R assets css data js _site/
+          cp -- .nojekyll _site/
+
+          for file in \
+            index.html admin.html dashboard.html parent.html \
+            css/udbhava-design-system.css css/udbhava-signature-learn.css \
+            css/udbhava-signature-campus.css css/udbhava-signature-studio.css \
+            css/udbhava-signature-admin.css js/app-shell.js js/route-access.js \
+            data/classes.json data/student-accounts.json data/family-access.json
+          do
+            test -s "_site/$file" || { echo "::error::Required preview asset missing: $file"; exit 1; }
+          done
+
+          python3 - <<'PY'
+          from html import unescape
+          from pathlib import Path
+          from urllib.parse import unquote, urlparse
+          import re
+          root = Path("_site").resolve()
+          missing = []
+          checked = 0
+          for page in sorted(root.glob("*.html")):
+              source = page.read_text(encoding="utf-8")
+              for raw in re.findall(r'''(?i)\b(?:src|href)\s*=\s*["']([^"']+)["']''', source):
+                  value = unescape(raw.strip())
+                  if not value or value.startswith(("#", "//")):
+                      continue
+                  parsed = urlparse(value)
+                  if parsed.scheme or not parsed.path or parsed.path.startswith("{"):
+                      continue
+                  path = unquote(parsed.path)
+                  candidate = (root / path.lstrip("/")) if path.startswith("/") else (page.parent / path)
+                  candidate = candidate.resolve()
+                  if not candidate.is_relative_to(root):
+                      missing.append(f"{page.relative_to(root)} -> escapes site: {value}")
+                  elif not candidate.exists():
+                      missing.append(f"{page.relative_to(root)} -> missing: {value}")
+                  checked += 1
+          if missing:
+              raise SystemExit("Local HTML asset validation failed:\n" + "\n".join(missing[:80]))
+          print(f"Validated {checked} local HTML links/assets across {len(list(root.glob('*.html')))} pages.")
+          PY
+
+          find _site/js -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Upload private Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy private Udbhava preview
+        id: deployment
+        uses: actions/deploy-pages@v4
