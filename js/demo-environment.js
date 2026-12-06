@@ -4,10 +4,11 @@
  */
 (() => {
   "use strict";
-  const browserStorage = window.ExamGuruBrowserMemory || {
-    getItem:key=>{try{return browserStorage.getItem(key);}catch(_){return null;}},
-    setItem:(key,value)=>{try{browserStorage.setItem(key,value);return true;}catch(_){return false;}},
-    removeItem:key=>{try{browserStorage.removeItem(key);}catch(_){}}
+const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_){return null;}})();
+  const browserStorage=window.ExamGuruBrowserMemory||{
+    getItem:key=>{try{return nativeStorage?nativeStorage.getItem(key):null;}catch(_){return null;}},
+    setItem:(key,value)=>{try{if(!nativeStorage)return false;nativeStorage.setItem(key,value);return true;}catch(_){return false;}},
+    removeItem:key=>{try{nativeStorage&&nativeStorage.removeItem(key);}catch(_){}}
   };
   const MANIFEST_KEY = "examguru_demo_environments_v2";
   const ADMIN_KEY = "examguru_mvp_admin_session_v1";
