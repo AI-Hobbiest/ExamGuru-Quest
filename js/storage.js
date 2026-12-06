@@ -17,6 +17,8 @@
     try{if(browserMemory)return browserMemory.setItem(OUTBOX_KEY,raw);globalThis.localStorage.setItem(OUTBOX_KEY,raw);return true;}catch(_){return false;}
   }
   function enqueuePending(record){
+    // Do not duplicate every browser-local record into the sync outbox unless a sync adapter is active.
+    if(!syncAdapter || typeof syncAdapter.upsertRecord!=="function") return;
     const items=readOutbox();
     const key=record.kind+":"+record.recordId;
     const index=items.findIndex(item=>item.key===key);
