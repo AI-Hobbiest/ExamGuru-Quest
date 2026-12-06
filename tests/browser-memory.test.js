@@ -60,4 +60,46 @@ assert.ok(shellSource.includes("window.ExamGuruBrowserMemory")&&shellSource.incl
 assert.ok(pageSource.includes("window.ExamGuruBrowserMemory")&&pageSource.includes("browserStorage.getItem(key)"),"Demo Management uses the same fallback for its manifest and audit records");
 assert.ok(workflow.includes("cp js/browser-memory.js _site/js/browser-memory.js")&&workflow.includes("js/browser-memory.js?v=20261206-storage-resilience-v1"),"Pages publishes the adapter before application scripts");
 assert.ok(theme.includes("-webkit-text-fill-color:#fffefa!important")&&theme.includes(".login-story h1 span")&&theme.includes("var(--ud-sage)"),"Signature theme enforces button contrast and the agreed sign-in palette");
+// Exercise the real demo services with localStorage blocked, then re-open them
+// in a fresh document that shares only the same-tab sessionStorage.
+const integratedSession=mapStore();
+const integrated=contextWith(blocked,integratedSession);
+integrated.document={readyState:"loading",addEventListener(){}};
+integrated.location={pathname:"/admin.html"};
+integratedSession.setItem("examguru_mvp_admin_session_v1",JSON.stringify({
+  role:"admin",username:"demo.admin",demoAccount:true,rbacTestMode:"local-platform-admin"
+}));
+vm.runInNewContext(adapterSource,integrated);
+for(const file of [
+  "js/storage.js",
+  "js/iam-local-store.js",
+  "js/institution-data-store.js",
+  "js/institution-content-store.js",
+  "js/demo-environment.js"
+]){
+  vm.runInNewContext(fs.readFileSync(file,"utf8"),integrated,{filename:file});
+}
+const created=integrated.ExamGuruDemoEnvironment.create({
+  source:"platform-admin",institutionName:"First Load Session Demo",includeStudentActivity:true
+});
+assert.equal(created.counts.students,200,"real demo creation succeeds when localStorage is blocked");
+assert.equal(created.counts.studentAttempts,2200,"student activity is persisted through the fallback");
+assert.ok(integrated.ExamGuruDemoEnvironment.readManifest().length===1,"demo manifest is saved in sessionStorage");
+
+// A fresh page context simulates the first role-workspace navigation.
+const reopenedPage=contextWith(blocked,integratedSession);
+reopenedPage.document={readyState:"loading",addEventListener(){}};
+reopenedPage.location={pathname:"/admin.html"};
+vm.runInNewContext(adapterSource,reopenedPage);
+for(const file of [
+  "js/storage.js",
+  "js/iam-local-store.js",
+  "js/institution-data-store.js",
+  "js/institution-content-store.js",
+  "js/demo-environment.js"
+]){
+  vm.runInNewContext(fs.readFileSync(file,"utf8"),reopenedPage,{filename:file});
+}
+assert.equal(reopenedPage.ExamGuruDemoEnvironment.readManifest().length,1,"demo manifest survives a same-tab page reload");
+assert.equal(reopenedPage.ExamGuruDemoEnvironment.previewOptions().length,15,"all sample role workspaces load on the first destination page");
 console.log("Browser-memory tests passed: localStorage fallback, same-tab persistence, C10Storage integration, graceful no-storage detection and Udbhava contrast.");
