@@ -834,6 +834,11 @@ jobs:
           test -s _staging/.github/workflows/private-udbhava-pages.yml
           test -s _staging/docs/private-pages-preview-setup.md
           echo "Preserved guarded private Pages deployment workflow and setup guide in staging overlay."
+          cmp --silent deployment/private-preview/.github/workflows/private-udbhava-pages.yml _staging/.github/workflows/private-udbhava-pages.yml
+          cmp --silent deployment/private-preview/docs/private-pages-preview-setup.md _staging/docs/private-pages-preview-setup.md
+          grep -q "vars.UDBHAVA_PRIVATE_PAGES_READY" _staging/.github/workflows/private-udbhava-pages.yml
+          grep -q "UDBHAVA_STAGING_REPOSITORY" _staging/docs/private-pages-preview-setup.md
+          echo "Verified exact private preview overlay and Udbhava configuration names."
       - name: Publish staging site to separate repository
         if: github.event_name != 'pull_request' && (success() || steps.deployment.outcome == 'failure') && steps.prepare_staging.outcome == 'success'
         shell: bash
