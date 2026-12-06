@@ -19,7 +19,7 @@ jobs:
   deploy:
     # Safety gates: this must be an organisation-owned repository, and the
     # owner must explicitly mark Pages as private before this workflow can run.
-    if: github.repository_owner != 'AI-Hobbiest' && vars.UDHBAVA_PRIVATE_PAGES_READY == 'true'
+    if: github.repository_owner != 'AI-Hobbiest' && vars.UDBHAVA_PRIVATE_PAGES_READY == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

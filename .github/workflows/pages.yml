@@ -788,7 +788,8 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Prepare staging-only overrides
-        if: github.event_name != 'pull_request'
+        id: prepare_staging
+        if: github.event_name != 'pull_request' && (success() || steps.deployment.outcome == 'failure')
         run: |
           set -euo pipefail
           rm -rf _staging
@@ -834,11 +835,11 @@ jobs:
           test -s _staging/docs/private-pages-preview-setup.md
           echo "Preserved guarded private Pages deployment workflow and setup guide in staging overlay."
       - name: Publish staging site to separate repository
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (success() || steps.deployment.outcome == 'failure') && steps.prepare_staging.outcome == 'success'
         shell: bash
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
-          STAGING_REPOSITORY: ${{ vars.UDHBAVA_STAGING_REPOSITORY }}
+          STAGING_REPOSITORY: ${{ vars.UDBHAVA_STAGING_REPOSITORY }}
         run: |
           set -euo pipefail
           if [ -z "${DEPLOY_TOKEN:-}" ]; then
@@ -853,7 +854,7 @@ jobs:
           git -C _staging branch -M main
           staging_repository="${STAGING_REPOSITORY:-AI-Hobbiest/ExamGuru-Quest-Site}"
           if [[ ! "$staging_repository" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
-            echo "::error::UDHBAVA_STAGING_REPOSITORY must be an owner/repository value."
+            echo "::error::UDBHAVA_STAGING_REPOSITORY must be an owner/repository value."
             exit 1
           fi
           git -C _staging remote add origin "https://x-access-token:${DEPLOY_TOKEN}@github.com/${staging_repository}.git"
