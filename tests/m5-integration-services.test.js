@@ -94,6 +94,7 @@ assert.throws(()=>api.toCsv({}),/learning report/);
   schemaVersion:1,kind:"learning-library",mistakes:[{questionKey:"q2",question:"Question 2",subjectId:"science",status:"open"}],
   bookmarks:[{questionKey:"q3",question:"Question 3",subjectId:"science"}],responses:[]
  });
+ assert.equal(localStorageApi.getSyncStatus().pending,0,"browser-local writes do not duplicate data into an inactive sync outbox");
  const readLocal=api.createLocalLearningRecordsReader({storage:localStorageApi,classId:"6",profileId:"profile-1",
   banks:[{id:"class-6-science",subjectId:"science",title:"Science"},{id:"class-6-mathematics-sof",subjectId:"mathematics-sof",title:"Mathematics SOF"}]});
  const localRecords=await readLocal({studentId:"student-1",classId:"6",profileId:"profile-1"});
@@ -103,6 +104,15 @@ assert.throws(()=>api.toCsv({}),/learning report/);
  assert.equal(localRecords.bookmarks.length,1);
  assert.equal(localRecords.progress.length,2,"reader walks every active-class bank including SOF banks");
  assert.equal(localRecords.progress[1].bankId,"class-6-mathematics-sof");
+
+ let syncUploads=0;
+ localStorageApi.configureSyncAdapter({upsertRecord:async()=>{syncUploads++;return {ok:true};}});
+ localStorageApi.createLocalStore({kind:"test-attempt-ledger",recordId:"sync-enabled",defaults:()=>({attempts:[]})}).save({attempts:[{attemptId:"sync-1"}]});
+ assert.equal(localStorageApi.getSyncStatus().pending,1,"records enter the outbox only after a sync adapter is configured");
+ const syncResult=await localStorageApi.syncPending();
+ assert.equal(syncResult.synced,1);
+ assert.equal(syncUploads,1);
+ assert.equal(localStorageApi.getSyncStatus().pending,0,"successful sync clears the configured adapter outbox");
 
  const first=await local.upsertRecord({kind:"attempt",recordId:"a1",idempotencyKey:"request-1",expectedVersion:0,data:{score:9}});
  assert.equal(first.record.version,1);
