@@ -99,6 +99,7 @@ jobs:
       - name: Run quiz regression tests
         run: |
           node tests/demo-environment.test.js
+          node tests/browser-memory.test.js
           node tests/clat-engine.test.js
           node tests/clat-pdf.test.js
           node tests/clat-dashboard.test.js
@@ -182,7 +183,13 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261204-udbhava-signature-phase5-6-v1|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261206-udbhava-signature-polish-v1|g' _site/*.html
+          # Load the storage adapter before page scripts so localStorage restrictions can fall back to same-tab sessionStorage.
+          for file in _site/*.html; do
+            if ! grep -q 'js/browser-memory.js' "$file"; then
+              sed -i 's|</head>|<script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script></head>|g' "$file"
+            fi
+          done
           grep -q 'js/app-shell.js' _site/admin.html
           mkdir -p _site/js _site/data _site/css _site/data/contracts/v1 _site/data/clat _site/data/competitive-exams
           mkdir -p _site/js/domain
@@ -197,6 +204,7 @@ jobs:
           cp css/udbhava-signature-ai.css _site/css/udbhava-signature-ai.css
           cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css
           cp css/udbhava-signature-admin.css _site/css/udbhava-signature-admin.css
+          test -s _site/js/browser-memory.js
           test -s _site/css/udbhava-signature.css
           test -s _site/css/udbhava-signature-campus.css
           test -s _site/css/udbhava-signature-ai.css
@@ -208,6 +216,7 @@ jobs:
           cp css/admin.css _site/css/admin.css
           cp css/question-media.css _site/css/question-media.css
           cp css/chapter-reference-hub.css _site/css/chapter-reference-hub.css
+          cp js/browser-memory.js _site/js/browser-memory.js
           cp js/storage.js _site/js/storage.js
           cp js/competency-tagger.js _site/js/competency-tagger.js
           cp js/question-bank.js _site/js/question-bank.js
