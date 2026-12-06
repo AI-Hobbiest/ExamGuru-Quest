@@ -1,9 +1,10 @@
 /* Institution-scoped local academic data. Never imports the global class catalogue. */
 (()=>{"use strict";const KEY="examguru_institution_data_v1",iam=()=>window.ExamGuruLocalIAM;
+const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_){return null;}})();
 const browserStorage=window.ExamGuruBrowserMemory||{
- getItem(key){try{return browserStorage.getItem(key);}catch(_){return null;}},
- setItem(key,value){try{browserStorage.setItem(key,value);return true;}catch(_){return false;}},
- removeItem(key){try{browserStorage.removeItem(key);}catch(_){}}
+ getItem(key){try{return nativeStorage?nativeStorage.getItem(key):null;}catch(_){return null;}},
+ setItem(key,value){try{if(!nativeStorage)return false;nativeStorage.setItem(key,value);return true;}catch(_){return false;}},
+ removeItem(key){try{nativeStorage&&nativeStorage.removeItem(key);}catch(_){}}
 };
 function seed(){return {schemaVersion:1,institutions:{}};}
 let root;try{root=JSON.parse(browserStorage.getItem(KEY)||"null");}catch(_){}if(!root||root.schemaVersion!==1)root=seed();
