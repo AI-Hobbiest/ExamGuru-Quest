@@ -786,7 +786,7 @@ jobs:
       - name: Deploy production site
         if: github.event_name != 'pull_request'
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5.0.1
       - name: Prepare staging-only overrides
         id: prepare_staging
         if: github.event_name != 'pull_request' && (success() || steps.deployment.outcome == 'failure')
