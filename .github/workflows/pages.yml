@@ -788,7 +788,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Prepare staging-only overrides
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (success() || steps.deployment.outcome == 'failure')
         run: |
           set -euo pipefail
           rm -rf _staging
@@ -834,7 +834,7 @@ jobs:
           test -s _staging/docs/private-pages-preview-setup.md
           echo "Preserved guarded private Pages deployment workflow and setup guide in staging overlay."
       - name: Publish staging site to separate repository
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (success() || steps.deployment.outcome == 'failure')
         shell: bash
         env:
           DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
