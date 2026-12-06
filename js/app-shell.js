@@ -45,6 +45,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
   }
   /* Route-scoped Udbhava Signature layers for Studio and Platform Admin only. */
   const signatureRouteFile=(location.pathname.split("/").pop()||"index.html").toLowerCase();
+  const learnerDashboardRoutes=["dashboard.html"];
   const studioSignatureRoutes=["admin.html","competitive-exams-admin.html"];
   const adminSignatureRoutes=["admin.html","user-management.html","platform-entitlements.html","platform-demo-management.html"];
   if(document.body&&studioSignatureRoutes.includes(signatureRouteFile))document.body.classList.add("udbhava-studio-page");
@@ -59,6 +60,9 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
   }
   if(adminSignatureRoutes.includes(signatureRouteFile)){
     loadSignatureRouteStyle("udbhavaSignatureAdminTheme","./css/udbhava-signature-admin.css?v=20261206-signature-polish-v1");
+  }
+  if(learnerDashboardRoutes.includes(signatureRouteFile)){
+    loadSignatureRouteStyle("udbhavaSignatureDashboardTheme","./css/udbhava-signature-dashboard.css?v=20261206-dashboard-signature-v1");
   }
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
