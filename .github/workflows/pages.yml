@@ -200,6 +200,8 @@ jobs:
           cp css/theme-roles-v2.css _site/css/theme-roles-v2.css
           cp css/theme-soft-spectrum.css _site/css/theme-soft-spectrum.css
           cp css/udbhava-signature.css _site/css/udbhava-signature.css
+          cp css/udbhava-signature-dashboard.css _site/css/udbhava-signature-dashboard.css
+          test -s _site/css/udbhava-signature-dashboard.css
           cp css/udbhava-signature-campus.css _site/css/udbhava-signature-campus.css
           cp css/udbhava-signature-ai.css _site/css/udbhava-signature-ai.css
           cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css
