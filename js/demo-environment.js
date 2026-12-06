@@ -4,6 +4,11 @@
  */
 (() => {
   "use strict";
+  const browserStorage = window.ExamGuruBrowserMemory || {
+    getItem:key=>{try{return browserStorage.getItem(key);}catch(_){return null;}},
+    setItem:(key,value)=>{try{browserStorage.setItem(key,value);return true;}catch(_){return false;}},
+    removeItem:key=>{try{browserStorage.removeItem(key);}catch(_){}}
+  };
   const MANIFEST_KEY = "examguru_demo_environments_v2";
   const ADMIN_KEY = "examguru_mvp_admin_session_v1";
   const STUDENT_SESSION_KEY = "c10playground_static_student_v1";
@@ -13,10 +18,10 @@
   const now = () => new Date().toISOString();
   const uid = prefix => prefix + "-" + Date.now().toString(36).toUpperCase() + "-" + Math.random().toString(36).slice(2,8).toUpperCase();
   function readManifest() {
-    try { const value = JSON.parse(localStorage.getItem(MANIFEST_KEY) || "[]"); return Array.isArray(value) ? value : []; }
+    try { const value = JSON.parse(browserStorage.getItem(MANIFEST_KEY) || "[]"); return Array.isArray(value) ? value : []; }
     catch (_) { return []; }
   }
-  function writeManifest(rows) { localStorage.setItem(MANIFEST_KEY, JSON.stringify(rows)); }
+  function writeManifest(rows) { browserStorage.setItem(MANIFEST_KEY, JSON.stringify(rows)); }
   function isPlatformAdmin() {
     try {
       const session = JSON.parse(sessionStorage.getItem(ADMIN_KEY) || "null");
@@ -113,6 +118,7 @@
   function create(input) {
     const options = input || {};
     if (!isPlatformAdmin()) throw new Error("Sign in as Platform Admin to prepare a demo workspace.");
+    if (window.ExamGuruBrowserMemory && !window.ExamGuruBrowserMemory.persistentBackend()) throw new Error("BROWSER MEMORY UNAVAILABLE: Safari or this browser is blocking both website storage and session storage. Enable website data for this site, then reload Udbhava and create the demo again.");
     if (options.source === "demo-account" && options.accountRulesConfirmed !== true) throw new Error("Please confirm that demo profiles should follow the standard account-creation rules.");
     const api = services(), iam = api.iam, data = api.data, storage = api.storage;
     const suffix = Date.now().toString(36).toLowerCase() + Math.random().toString(36).slice(2,5);
@@ -237,13 +243,13 @@
     });
     try {
       if (!environmentId) {
-        localStorage.removeItem("examguru_m7_local_demos_v1");
-        localStorage.removeItem("examguru_m7_local_demo_audit_v1");
+        browserStorage.removeItem("examguru_m7_local_demos_v1");
+        browserStorage.removeItem("examguru_m7_local_demo_audit_v1");
       } else {
-        const demos=JSON.parse(localStorage.getItem("examguru_m7_local_demos_v1")||"[]"),removedDemoIds=new Set(demos.filter(x=>removedIds.has(x.environmentId)).map(x=>x.demoId));
-        localStorage.setItem("examguru_m7_local_demos_v1",JSON.stringify(demos.filter(x=>!removedIds.has(x.environmentId))));
-        const events=JSON.parse(localStorage.getItem("examguru_m7_local_demo_audit_v1")||"[]");
-        localStorage.setItem("examguru_m7_local_demo_audit_v1",JSON.stringify(events.filter(x=>!removedDemoIds.has(x.demoId))));
+        const demos=JSON.parse(browserStorage.getItem("examguru_m7_local_demos_v1")||"[]"),removedDemoIds=new Set(demos.filter(x=>removedIds.has(x.environmentId)).map(x=>x.demoId));
+        browserStorage.setItem("examguru_m7_local_demos_v1",JSON.stringify(demos.filter(x=>!removedIds.has(x.environmentId))));
+        const events=JSON.parse(browserStorage.getItem("examguru_m7_local_demo_audit_v1")||"[]");
+        browserStorage.setItem("examguru_m7_local_demo_audit_v1",JSON.stringify(events.filter(x=>!removedDemoIds.has(x.demoId))));
       }
     } catch (_) {}
     return {removed:targets.length};
