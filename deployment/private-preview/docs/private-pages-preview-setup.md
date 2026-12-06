@@ -18,7 +18,7 @@ Official guidance:
 3. Transfer `AI-Hobbiest/ExamGuru-Quest-Site` into that organisation. Keep the repository private.
 4. In the transferred repository, open **Settings → Pages**. Configure the publishing source as **GitHub Actions** and set **GitHub Pages visibility** to **Private**. Do not continue while it says Public.
 5. Under **Settings → Secrets and variables → Actions → Variables**, add:
-   - Name: `UDHBAVA_PRIVATE_PAGES_READY`
+   - Name: `UDBHAVA_PRIVATE_PAGES_READY`
    - Value: `true`
 6. Give only approved testers read access to the private repository. Private Pages access follows repository read access.
 7. Open **Actions → Publish private Udbhava preview → Run workflow**.
@@ -27,7 +27,7 @@ The workflow checks the repository owner and reads the GitHub Pages `.public` fl
 
 ## Keep the staging feed connected
 
-The content pipeline in `AI-Hobbiest/ExamGuru-Quest` now supports a repository variable named `UDHBAVA_STAGING_REPOSITORY`. After transferring the target repository, set this variable in the **source** repository to `<organisation-name>/ExamGuru-Quest-Site`. Until that variable is set, the workflow safely retains the existing `AI-Hobbiest/ExamGuru-Quest-Site` destination. Ensure the source repository's `DEPLOY_TOKEN` secret has write access to the transferred organisation repository (for a fine-grained token, grant repository Contents read/write). Do not make the destination public to work around a token-permission issue.
+The content pipeline in `AI-Hobbiest/ExamGuru-Quest` now supports a repository variable named `UDBHAVA_STAGING_REPOSITORY`. After transferring the target repository, set this variable in the **source** repository to `<organisation-name>/ExamGuru-Quest-Site`. Until that variable is set, the workflow safely retains the existing `AI-Hobbiest/ExamGuru-Quest-Site` destination. Ensure the source repository's `DEPLOY_TOKEN` secret has write access to the transferred organisation repository (for a fine-grained token, grant repository Contents read/write). Do not make the destination public to work around a token-permission issue.
 
 ## Safety boundary
 
