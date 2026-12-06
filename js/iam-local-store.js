@@ -1,10 +1,11 @@
 /* Browser-local IAM v2. Additive schema: legacy users and memberships are preserved. */
 (()=>{"use strict";
 const KEY="examguru_iam_local_v1",ADMIN="Jayaprakashganathe@gmail.com",INST="TEST-INSTITUTION-001",DIRECT="INST-DIRECT-001";
+const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_){return null;}})();
 const browserStorage=window.ExamGuruBrowserMemory||{
- getItem(key){try{return browserStorage.getItem(key);}catch(_){return null;}},
- setItem(key,value){try{browserStorage.setItem(key,value);return true;}catch(_){return false;}},
- removeItem(key){try{browserStorage.removeItem(key);}catch(_){}}
+ getItem(key){try{return nativeStorage?nativeStorage.getItem(key):null;}catch(_){return null;}},
+ setItem(key,value){try{if(!nativeStorage)return false;nativeStorage.setItem(key,value);return true;}catch(_){return false;}},
+ removeItem(key){try{nativeStorage&&nativeStorage.removeItem(key);}catch(_){}}
 };
 function memberId(userId,role,institutionId){return "MEM-"+String(userId).replace(/[^A-Z0-9]/gi,"").slice(-12).toUpperCase()+"-"+String(role).toUpperCase()+"-"+String(institutionId||"PLATFORM").replace(/[^A-Z0-9]/gi,"").slice(-8).toUpperCase();}
 const TYPES=["school","college","coaching_centre","competitive_exam_provider","direct","other"];
