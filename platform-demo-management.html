@@ -25,7 +25,7 @@ try{admin=JSON.parse(sessionStorage.getItem(SESSION)||"null");}catch(_){}
 if(!admin||admin.role!=="admin"||admin.username!=="Jayaprakashganathe@gmail.com"){location.replace("./index.html?admin=login-required");return;}
 $("authStatus").textContent="Local administrator session detected. This is a browser-side convenience check, not a security boundary.";
 function read(key){try{const x=JSON.parse(browserStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch(_){return [];}}
-function write(key,x){browserStorage.setItem(key,JSON.stringify(x));}
+function write(key,x){if(browserStorage.setItem(key,JSON.stringify(x))!==true)throw new Error("Browser storage unavailable; demo history was not saved.");}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function id(prefix){return prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();}
 function audit(demo,action,details){const a=read(AUDIT);a.unshift({eventId:id("EVT"),demoId:demo.demoId,action,actor:admin.username,at:new Date().toISOString(),details:details||{}});write(AUDIT,a);}
