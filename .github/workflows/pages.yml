@@ -825,6 +825,14 @@ jobs:
               cmp --silent "_site/$file" "_staging/$file" || { echo "::error::Shared Class 12 data differs between production and staging: $file"; exit 1; }
             fi
           done
+          # Preserve the organisation-gated private preview setup in the staging copy only.
+          # These files are intentionally outside _site, so they never enter the public Pages site.
+          mkdir -p _staging/.github/workflows _staging/docs
+          cp deployment/private-preview/.github/workflows/private-udbhava-pages.yml _staging/.github/workflows/private-udbhava-pages.yml
+          cp deployment/private-preview/docs/private-pages-preview-setup.md _staging/docs/private-pages-preview-setup.md
+          test -s _staging/.github/workflows/private-udbhava-pages.yml
+          test -s _staging/docs/private-pages-preview-setup.md
+          echo "Preserved guarded private Pages deployment workflow and setup guide in staging overlay."
       - name: Publish staging site to separate repository
         if: github.event_name != 'pull_request'
         shell: bash
