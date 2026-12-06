@@ -22,7 +22,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     try { const value = JSON.parse(browserStorage.getItem(MANIFEST_KEY) || "[]"); return Array.isArray(value) ? value : []; }
     catch (_) { return []; }
   }
-  function writeManifest(rows) { browserStorage.setItem(MANIFEST_KEY, JSON.stringify(rows)); }
+  function writeManifest(rows) { if (browserStorage.setItem(MANIFEST_KEY, JSON.stringify(rows)) !== true) throw new Error("Browser storage unavailable; demo workspace manifest could not be saved."); }
   function isPlatformAdmin() {
     try {
       const session = JSON.parse(sessionStorage.getItem(ADMIN_KEY) || "null");
@@ -103,7 +103,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
           accuracyCount:score,accuracyTotal:10,marksEarned:score,maxMarks:10,marksAccuracy:score*10
         };
       });
-      ledger.save({attempts,activeAttempt:null,answerRecords:[]});
+      if (ledger.save({attempts,activeAttempt:null,answerRecords:[]}).persisted !== true) throw new Error("Browser storage unavailable; student activity could not be saved.");
       stores.push({kind:"test-attempt-ledger",recordId:bankId,studentId});
       const progress = storage.createLocalStore({
         kind:"subject-progress",recordId:bankId,studentId,
@@ -111,7 +111,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
         validate:value => !!value && Array.isArray(value.missed) && Number.isFinite(value.answered) && Number.isFinite(value.correct) && Array.isArray(value.attempts)
       });
       const answered = attempts.length * 10, correct = attempts.reduce((sum,row)=>sum+row.score,0);
-      progress.save({missed:[],answered,correct,attempts:attempts.map(row=>({attemptId:row.attemptId,score:row.score,submittedAt:row.submittedAt}))});
+      if (progress.save({missed:[],answered,correct,attempts:attempts.map(row=>({attemptId:row.attemptId,score:row.score,submittedAt:row.submittedAt}))}).persisted !== true) throw new Error("Browser storage unavailable; student progress could not be saved.");
       stores.push({kind:"subject-progress",recordId:bankId,studentId});
     });
     return stores;
