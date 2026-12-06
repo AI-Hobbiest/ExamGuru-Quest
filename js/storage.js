@@ -6,16 +6,19 @@
   const ROOT_KEY = "c10playground:store:v1:";
   const OUTBOX_KEY = "c10playground:sync-outbox:v1";
   const memoryFallback = new Map();
+  const browserMemory = globalThis.ExamGuruBrowserMemory || null;
   let syncAdapter = null;
   function readOutbox(){
-    try{return JSON.parse(globalThis.localStorage.getItem(OUTBOX_KEY)||"[]");}catch(_){return memoryFallback.has(OUTBOX_KEY)?JSON.parse(memoryFallback.get(OUTBOX_KEY)||"[]"):[];}
+    try{const raw=browserMemory?browserMemory.getItem(OUTBOX_KEY):globalThis.localStorage.getItem(OUTBOX_KEY);return JSON.parse(raw||"[]");}catch(_){return memoryFallback.has(OUTBOX_KEY)?JSON.parse(memoryFallback.get(OUTBOX_KEY)||"[]"):[];}
   }
   function writeOutbox(items){
     const raw=JSON.stringify(items);
     memoryFallback.set(OUTBOX_KEY,raw);
-    try{globalThis.localStorage.setItem(OUTBOX_KEY,raw);return true;}catch(_){return false;}
+    try{if(browserMemory)return browserMemory.setItem(OUTBOX_KEY,raw);globalThis.localStorage.setItem(OUTBOX_KEY,raw);return true;}catch(_){return false;}
   }
   function enqueuePending(record){
+    // Do not duplicate every browser-local record into the sync outbox unless a sync adapter is active.
+    if(!syncAdapter || typeof syncAdapter.upsertRecord!=="function") return;
     const items=readOutbox();
     const key=record.kind+":"+record.recordId;
     const index=items.findIndex(item=>item.key===key);
@@ -81,6 +84,7 @@
 
     function localGet(key) {
       try {
+        if (browserMemory) return browserMemory.getItem(key);
         if (globalThis.localStorage) return globalThis.localStorage.getItem(key);
       } catch (_) { /* Private mode, storage disabled, or quota errors. */ }
       return memoryFallback.has(key) ? memoryFallback.get(key) : null;
@@ -89,6 +93,7 @@
     function localSet(key, value) {
       memoryFallback.set(key, value);
       try {
+        if (browserMemory) return browserMemory.setItem(key, value);
         if (globalThis.localStorage) {
           globalThis.localStorage.setItem(key, value);
           return true;
@@ -100,7 +105,8 @@
     function localRemove(key) {
       memoryFallback.delete(key);
       try {
-        if (globalThis.localStorage) globalThis.localStorage.removeItem(key);
+        if (browserMemory) browserMemory.removeItem(key);
+      else if (globalThis.localStorage) globalThis.localStorage.removeItem(key);
       } catch (_) { /* Ignore unavailable storage. */ }
     }
 

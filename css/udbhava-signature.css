@@ -397,3 +397,97 @@ body.eg-theme-dark .exam-option{background:#2c3246!important;border-color:#4b516
 }
 
 /* Udbhava visual-overhaul release refresh. No runtime or layout changes. */
+
+
+/* Phase 7 polish — keep the agreed Udbhava Signature palette consistent on
+   the sign-in and Admin surfaces, and guarantee readable button labels. */
+body.c10-shell-ready :is(
+  .btn:not(.secondary):not(.danger),
+  .admin-btn:not(.secondary):not(.danger),
+  .exam-btn:not(.secondary),
+  .paper-btn:not(.secondary),
+  .test-btn:not(.secondary),
+  .report-button:not(.secondary),
+  .login-submit
+){
+  color:#fffefa!important;
+  -webkit-text-fill-color:#fffefa!important;
+  text-shadow:none!important;
+}
+body.c10-shell-ready :is(
+  .btn.secondary,.admin-btn.secondary,.exam-btn.secondary,.paper-btn.secondary,
+  .test-btn.secondary,.report-button.secondary,.github-admin
+){
+  color:var(--ud-indigo-strong)!important;
+  -webkit-text-fill-color:var(--ud-indigo-strong)!important;
+  background:var(--ud-sage-soft)!important;
+  border-color:var(--ud-line)!important;
+}
+body.eg-theme-dark.c10-shell-ready :is(
+  .btn.secondary,.admin-btn.secondary,.exam-btn.secondary,.paper-btn.secondary,
+  .test-btn.secondary,.report-button.secondary,.github-admin
+){
+  color:#eee9ff!important;
+  -webkit-text-fill-color:#eee9ff!important;
+  background:#353b50!important;
+  border-color:#51566d!important;
+}
+
+/* Bring the public sign-in screen out of its former violet-only treatment. */
+body.c10-shell-ready:not(.eg-theme-dark) .login-story h1,
+body.c10-shell-ready:not(.eg-theme-dark) .login-card h2{
+  color:var(--ud-indigo-strong)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story h1 span{
+  color:var(--ud-sage)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-eyebrow{
+  background:var(--ud-gold-soft)!important;
+  color:#735a2c!important;
+  border:1px solid rgba(197,162,95,.38)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-story>p,
+body.c10-shell-ready:not(.eg-theme-dark) .login-subtitle,
+body.c10-shell-ready:not(.eg-theme-dark) .login-footnote,
+body.c10-shell-ready:not(.eg-theme-dark) .login-footer{
+  color:var(--ud-muted)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-highlight,
+body.c10-shell-ready:not(.eg-theme-dark) .login-card{
+  background:var(--ud-paper)!important;
+  border-color:var(--ud-line)!important;
+  box-shadow:var(--ud-shadow)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-highlight b{
+  color:var(--ud-indigo-strong)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-highlight span{
+  color:var(--ud-muted)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-card-mark{
+  background:var(--ud-gold-soft)!important;
+  border-color:rgba(197,162,95,.38)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-field label{
+  color:var(--ud-ink)!important;
+}
+body.c10-shell-ready:not(.eg-theme-dark) .login-field input{
+  background:var(--ud-paper)!important;
+  color:var(--ud-ink)!important;
+  border-color:var(--ud-line)!important;
+}
+body.eg-theme-dark.c10-shell-ready .login-story h1,
+body.eg-theme-dark.c10-shell-ready .login-card h2{
+  color:#f0edf7!important;
+}
+body.eg-theme-dark.c10-shell-ready .login-story h1 span{color:#a9c7ad!important}
+body.eg-theme-dark.c10-shell-ready .login-eyebrow{
+  background:#494031!important;color:#e8d6ac!important;border-color:#716346!important;
+}
+body.eg-theme-dark.c10-shell-ready .login-highlight,
+body.eg-theme-dark.c10-shell-ready .login-card{
+  background:#252a3c!important;border-color:#41445a!important;
+}
+body.eg-theme-dark.c10-shell-ready .login-field input{
+  background:#30364a!important;color:#f0edf7!important;border-color:#50556c!important;
+}

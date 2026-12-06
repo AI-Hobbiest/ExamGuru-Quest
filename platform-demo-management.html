@@ -10,6 +10,7 @@ body{background:#f6f5fb;color:#29294c;font-family:system-ui,sans-serif}.wrap{max
 </main><script src="./js/storage.js"></script><script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script><script src="./js/institution-data-store.js?v=20261127-demo-lifecycle-v1"></script><script src="./js/institution-content-store.js?v=demo-env-v2"></script><script src="./js/demo-environment.js?v=demo-env-wizard-v1"></script>
 <script>
 (function(){"use strict";
+const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_){return null;}})(); const browserStorage=window.ExamGuruBrowserMemory||{     getItem:key=>{try{return nativeStorage?nativeStorage.getItem(key):null;}catch(_){return null;}},     setItem:(key,value)=>{try{if(!nativeStorage)return false;nativeStorage.setItem(key,value);return true;}catch(_){return false;}},     removeItem:key=>{try{nativeStorage&&nativeStorage.removeItem(key);}catch(_){}}   };
 const KEY="examguru_m7_local_demos_v1",AUDIT="examguru_m7_local_demo_audit_v1",SESSION="examguru_mvp_admin_session_v1";
 const $=id=>document.getElementById(id),catalog={
 "institution-admin":{name:"Institution Admin",roles:["school_admin"],profile:"school_sample"},
@@ -23,8 +24,8 @@ let admin=null;
 try{admin=JSON.parse(sessionStorage.getItem(SESSION)||"null");}catch(_){}
 if(!admin||admin.role!=="admin"||admin.username!=="Jayaprakashganathe@gmail.com"){location.replace("./index.html?admin=login-required");return;}
 $("authStatus").textContent="Local administrator session detected. This is a browser-side convenience check, not a security boundary.";
-function read(key){try{const x=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch(_){return [];}}
-function write(key,x){localStorage.setItem(key,JSON.stringify(x));}
+function read(key){try{const x=JSON.parse(browserStorage.getItem(key)||"[]");return Array.isArray(x)?x:[];}catch(_){return [];}}
+function write(key,x){if(browserStorage.setItem(key,JSON.stringify(x))!==true)throw new Error("Browser storage unavailable; demo history was not saved.");}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function id(prefix){return prefix+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,7).toUpperCase();}
 function audit(demo,action,details){const a=read(AUDIT);a.unshift({eventId:id("EVT"),demoId:demo.demoId,action,actor:admin.username,at:new Date().toISOString(),details:details||{}});write(AUDIT,a);}
