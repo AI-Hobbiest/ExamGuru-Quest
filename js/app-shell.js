@@ -1,10 +1,11 @@
 /* Responsive, session-aware navigation for ExamGuru Quest. */
 (() => {
   "use strict";
+const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_){return null;}})();
   const browserStorage=window.ExamGuruBrowserMemory||{
-    getItem:key=>{try{return browserStorage.getItem(key);}catch(_){return null;}},
-    setItem:(key,value)=>{try{browserStorage.setItem(key,value);return true;}catch(_){return false;}},
-    removeItem:key=>{try{browserStorage.removeItem(key);}catch(_){}}
+    getItem:key=>{try{return nativeStorage?nativeStorage.getItem(key):null;}catch(_){return null;}},
+    setItem:(key,value)=>{try{if(!nativeStorage)return false;nativeStorage.setItem(key,value);return true;}catch(_){return false;}},
+    removeItem:key=>{try{nativeStorage&&nativeStorage.removeItem(key);}catch(_){}}
   };
   /* Keep role-specific content hidden until identity and direct-route access are resolved. */
   if(document.body)document.body.style.visibility="hidden";
