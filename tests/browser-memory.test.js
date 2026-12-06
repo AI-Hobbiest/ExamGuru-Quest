@@ -84,6 +84,7 @@ const created=integrated.ExamGuruDemoEnvironment.create({
 });
 assert.equal(created.counts.students,200,"real demo creation succeeds when localStorage is blocked");
 assert.equal(created.counts.studentAttempts,2200,"student activity is persisted through the fallback");
+assert.equal(integrated.C10Storage.getSyncStatus().pending,0,"local-only demo writes do not fill an unused sync outbox");
 assert.ok(integrated.ExamGuruDemoEnvironment.readManifest().length===1,"demo manifest is saved in sessionStorage");
 
 // A fresh page context simulates the first role-workspace navigation.
