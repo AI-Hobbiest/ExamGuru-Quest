@@ -1,18 +1,18 @@
 /* Udbhava Signature — Phase 1 & 2 visual layer.
    Presentation only: no controls, data models, permissions or workflows are altered. */
 :root{
-  --ud-ink:#292743;
-  --ud-muted:#716e81;
-  --ud-indigo:#40386f;
-  --ud-indigo-strong:#302a59;
-  --ud-sage:#6d8b72;
-  --ud-sage-soft:#edf2e9;
-  --ud-gold:#c5a25f;
-  --ud-gold-soft:#f7f0df;
-  --ud-ivory:#f8f6ef;
-  --ud-paper:#fffefa;
-  --ud-line:#e8e2d6;
-  --ud-lavender:#f0edf7;
+  --ud-ink:#2D304F;
+  --ud-muted:#6F7184;
+  --ud-indigo:#3C416F;
+  --ud-indigo-strong:#2C3158;
+  --ud-sage:#7B927C;
+  --ud-sage-soft:#E9EFE5;
+  --ud-gold:#BE9C5C;
+  --ud-gold-soft:#F5F0E2;
+  --ud-ivory:#F7F5ED;
+  --ud-paper:#FFFEFA;
+  --ud-line:#E4E0D4;
+  --ud-lavender:#E9EFE5;
   --ud-shadow:0 12px 34px rgba(45,40,76,.055);
   --ud-shadow-hover:0 17px 42px rgba(45,40,76,.09);
   --ud-radius:20px;
@@ -28,8 +28,8 @@ body.c10-theme-admin:not(.eg-theme-dark){
   --ss-muted:var(--ud-muted);
   --ss-line:var(--ud-line);
   --ss-blue:var(--ud-indigo);
-  --ss-blue-soft:var(--ud-lavender);
-  --ss-lavender:var(--ud-lavender);
+  --ss-blue-soft:var(--ud-sage-soft);
+  --ss-lavender:var(--ud-sage-soft);
   --ss-lavender-ink:var(--ud-indigo);
   --ss-mint:var(--ud-sage-soft);
   --ss-mint-ink:#42664a;
@@ -49,33 +49,33 @@ body.eg-theme-dark{
   color-scheme:dark;
 }
 body.eg-theme-dark{
-  --ss-page:#1c2030;
-  --ss-surface:#252a3c;
-  --ss-surface-soft:#2b3043;
-  --ss-ink:#f0edf7;
-  --ss-muted:#b8b4c8;
-  --ss-line:#41445a;
-  --ss-blue:#bcb3e4;
-  --ss-blue-soft:#38364e;
-  --ss-lavender:#39364d;
-  --ss-lavender-ink:#ddd5f4;
-  --ss-mint:#2b4039;
-  --ss-mint-ink:#b9d5c0;
-  --ss-cream:#494031;
-  --ss-cream-ink:#e8d6ac;
+  --ss-page:#202237;
+  --ss-surface:#292D46;
+  --ss-surface-soft:#343852;
+  --ss-ink:#F0F0F7;
+  --ss-muted:#B8B8C9;
+  --ss-line:#4A4D68;
+  --ss-blue:#B7B9DE;
+  --ss-blue-soft:#383B59;
+  --ss-lavender:#383B59;
+  --ss-lavender-ink:#EFF0FF;
+  --ss-mint:#383B59;
+  --ss-mint-ink:#B7B9DE;
+  --ss-cream:#403C39;
+  --ss-cream-ink:#D5BD89;
   --ss-shadow:0 12px 34px rgba(0,0,0,.2);
   --ss-shadow-hover:0 18px 42px rgba(0,0,0,.28);
-  --ud-paper:#252a3c;
-  --ud-ivory:#1c2030;
-  --ud-ink:#f0edf7;
-  --ud-muted:#b8b4c8;
-  --ud-indigo:#c4bbea;
-  --ud-indigo-strong:#eee9ff;
-  --ud-sage:#a9c7ad;
-  --ud-sage-soft:#2b4039;
-  --ud-gold:#d7bd7c;
-  --ud-gold-soft:#494031;
-  --ud-line:#41445a;
+  --ud-paper:#292D46;
+  --ud-ivory:#202237;
+  --ud-ink:#F0F0F7;
+  --ud-muted:#B8B8C9;
+  --ud-indigo:#B7B9DE;
+  --ud-indigo-strong:#EFF0FF;
+  --ud-sage:#A9B9A1;
+  --ud-sage-soft:#383B59;
+  --ud-gold:#D5BD89;
+  --ud-gold-soft:#403C39;
+  --ud-line:#4A4D68;
 }
 body.c10-shell-ready :is(h1,h2,h3,h4,h5,h6){letter-spacing:-.018em}
 body.c10-shell-ready :is(p,.muted,.dash-help,.exam-muted,.learning-help,.study-meta){line-height:1.65}
