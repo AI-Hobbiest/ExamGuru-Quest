@@ -6,7 +6,7 @@
   const SEED_TAG = "gaya-demo-seed-v1";
   const SUBJECTS = [
     {
-      id: "science", title: "Science", name: "Science · Unit Assessment",
+      id: "science", title: "Science", name: "DEMO · Science · Unit Assessment",
       score: 4,
       chapters: ["Chemical Reactions and Equations", "Acids, Bases and Salts", "Life Processes", "Light – Reflection and Refraction", "Electricity"],
       prompts: [
@@ -27,7 +27,7 @@
       answers: ["b", "c", "b", "a", "c"]
     },
     {
-      id: "mathematics", title: "Mathematics", name: "Mathematics · Skills Check",
+      id: "mathematics", title: "Mathematics", name: "DEMO · Mathematics · Skills Check",
       score: 3,
       chapters: ["Real Numbers", "Polynomials", "Pair of Linear Equations", "Quadratic Equations", "Arithmetic Progressions"],
       prompts: [
@@ -48,7 +48,7 @@
       answers: ["b", "c", "a", "b", "a"]
     },
     {
-      id: "english", title: "English", name: "English · Reading & Grammar",
+      id: "english", title: "English", name: "DEMO · English · Reading & Grammar",
       score: 5,
       chapters: ["Reading Comprehension", "Grammar", "Writing Skills", "First Flight", "Footprints Without Feet"],
       prompts: [
@@ -93,10 +93,10 @@
       return { seeded: 0, skipped: true };
     }
     const existing = manager.listForStudent(student.studentId) || [];
-    const done = new Set(existing.filter(row => row.createdBy === SEED_TAG).map(row => row.title));
+    const done = new Set(existing.filter(row => row.createdBy === SEED_TAG).map(row => row.subjectId));
     let seeded = 0;
     SUBJECTS.forEach(subject => {
-      if (done.has(subject.name)) return;
+      if (done.has(subject.id)) return;
       const assignment = manager.createMcqAssignment({
         studentId: student.studentId,
         studentName: student.displayName || "Bhanu Student",
