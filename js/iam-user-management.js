@@ -19,13 +19,8 @@ function render(){
   const searchable=[u.displayName,u.username,...roles.map(r=>labels[r.role]||r.role),...roles.map(r=>r.classId||u.classId||""),...roles.map(r=>r.branchId||""),...institutions].join(" ").toLowerCase();
   return {roles,institutions,scope,searchable};
  };
- scopedUsers.filter(u=>{
-  const data=detailsFor(u);
-  return (roleFilter==="all"||data.roles.some(r=>r.role===roleFilter))
-   &&(statusFilter==="all"||u.status===statusFilter)
-   &&(!query||data.searchable.includes(query));
- }).forEach(u=>{
-  const option=document.createElement("option");option.value=u.userId;option.textContent=u.displayName+" · "+u.username;if(u.status==="active")select.append(option);
+ scopedUsers.filter(u=>u.status==="active").forEach(u=>{
+  const option=document.createElement("option");option.value=u.userId;option.textContent=u.displayName+" · "+u.username;select.append(option);
  });
  const filteredUsers=scopedUsers.filter(u=>{
   const data=detailsFor(u);
@@ -38,7 +33,7 @@ function render(){
   const info=detailsFor(u),row=document.createElement("tr");
   const personCell=document.createElement("td"),person=document.createElement("div");person.className="iam-directory-person";
   const avatar=document.createElement("span");avatar.className="iam-user-avatar";
-  avatar.textContent=String(u.displayName||u.username||"U").trim().split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"U";
+  avatar.textContent=String(u.displayName||u.username||"U").trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"U";
   const personCopy=document.createElement("span");personCopy.className="iam-user-copy";
   const name=document.createElement("strong");name.textContent=u.displayName||"Unnamed user";
   const username=document.createElement("small");username.textContent=u.username||"No username";
