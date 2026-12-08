@@ -21,7 +21,7 @@ const SUBJECTS={mathematics:["mathematics","maths","math"],science:["science"],e
 const TOPIC_SUBJECTS=[
  ["science",/\b(photosynthesis|chlorophyll|cell|cells|respiration|digestion|force|motion|gravity|evaporation|condensation|water cycle|electricity|light|reproduction|nutrition|ecosystem|solar system|chemical reaction|acid|base|magnet|heat|sound|pollination|transpiration)\b/],
  ["mathematics",/\b(fraction|fractions|decimal|percentage|percent|equation|algebra|geometry|triangle|ratio|proportion|area|perimeter|volume|probability|integer|multiplication|division|mean|median|mode|factor|multiple|prime number)\b/],
- ["english",/\b(noun|verb|adjective|adverb|pronoun|tense|grammar|comprehension|preposition|conjunction|metaphor|simile|punctuation|subject verb agreement)\b/],
+ ["english",/\b(nouns?|verbs?|adjective|adverb|pronoun|tense|grammar|comprehension|preposition|conjunction|metaphor|simile|punctuation|subject verb agreement)\b/],
  ["social-science",/\b(democracy|constitution|history|geography|climate|agriculture|resources|election|parliament|independence|civilisation|civilization|map|civics|latitude|longitude|federalism|government)\b/],
  ["hindi",/\b(hindi|vyakaran|sangya|sarvanam|kriya|visheshan)\b/]
 ];
