@@ -37,6 +37,8 @@
   }
   function readSession(){
     try{
+      const demo=JSON.parse(sessionStorage.getItem("udbhava_demo_account_session_v1")||"null");
+      if(demo&&demo.demoAccount===true&&demo.role==="student")return {username:String(demo.username||"BhanuStudent"),role:"student",studentId:String(demo.studentId||"GAYA-DEMO-STUDENT-001"),classId:"10",displayName:String(demo.displayName||"Bhanu Student"),demoAccount:true,expiresAt:String(demo.expiresAt||""),institutionId:String(demo.institutionId||"")};
       const value=JSON.parse(sessionStorage.getItem(SESSION_KEY)||"null");
       if(!value||typeof value.username!=="string")return null;
       return value.role==="parent"
@@ -60,6 +62,7 @@
   }
   async function restoreSession(){
     const current=readSession();if(!current)return null;
+    if(current.demoAccount===true){if(!Number.isFinite(Date.parse(current.expiresAt))||Date.now()>=Date.parse(current.expiresAt)){logout();return null;}return current;}
     try{
       if(current.role==="parent"){
         const family=await loadFamilyDatabase();
@@ -77,6 +80,6 @@
     const ids=new Set(family.parentStudentLinks.filter(link=>String(link.parentId)===current.parentId&&link.active!==false).map(link=>String(link.studentId)));
     return db.accounts.filter(item=>item.active!==false&&ids.has(stableStudentId(item))).map(item=>publicView(item,"student"));
   }
-  function logout(){sessionStorage.removeItem(SESSION_KEY);}
+  function logout(){sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("udbhava_demo_account_session_v1");}
   window.C10StudentAuth=Object.freeze({loadDatabase,loadFamilyDatabase,stableStudentId,login,currentUser:readSession,restoreSession,getLinkedChildren,logout});
 })();
