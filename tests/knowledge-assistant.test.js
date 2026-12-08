@@ -53,7 +53,7 @@ assert.ok(shell.includes("knowledge-assistant.css?v=20261122-m8-loader-v13"));
 assert.ok(shell.includes("udbhava-signature-ai.css?v=20261206-signature-polish-v1")&&shell.includes("data-eg-knowledge-assistant-signature-css"),"Phase 4 loads the Udbhava AI Signature layer after its base assistant stylesheet");
 const aiSignature=fs.readFileSync("css/udbhava-signature-ai.css","utf8");
 assert.ok(aiSignature.includes(".eg-ka-messages")&&aiSignature.includes(".eg-ka-input")&&aiSignature.includes(".eg-ka-source"),"AI Signature styles preserve the existing assistant message, input and source-link components");
-const adminShellVersion="app-shell.js?v=20261203-hod-dual-workspace-v1";
+const adminShellVersion="app-shell.js?v=20261208-gaya-demo-v1";
 const learnShellVersion="app-shell.js?v=20261208-gaya-demo-v1";
 assert.ok(fs.readFileSync("admin.html","utf8").includes(adminShellVersion));
 assert.ok(fs.readFileSync("index.html","utf8").includes(learnShellVersion));
