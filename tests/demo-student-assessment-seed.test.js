@@ -9,7 +9,7 @@ const context={
     C10StudentAuth:{restoreSession:async()=>({role:"student",demoAccount:true,studentId:"GAYA-DEMO-STUDENT-001",classId:"10",displayName:"Bhanu Student"})},
     C10AssessmentService:{
       listForStudent:id=>rows.filter(x=>x.studentId===id),
-      createMcqAssignment(args){const row={...args,assignmentId:"demo-"+(rows.length+1),questionSnapshot:args.questions,attempts:[],status:"assigned"};rows.push(row);return row;},
+      createMcqAssignment(args){const row={...args,assignmentId:"demo-"+(rows.length+1),questionCount:args.questions.length,questionSnapshot:args.questions,attempts:[],status:"assigned"};rows.push(row);return row;},
       start(id,studentId){const row=rows.find(x=>x.assignmentId===id);row.status="in-progress";row.attempts.push({status:"in-progress",answers:{}});},
       submit(id,studentId,answers){const row=rows.find(x=>x.assignmentId===id);const attempt=row.attempts[0];attempt.status="submitted";attempt.answers=answers;row.status="completed";}
     },
