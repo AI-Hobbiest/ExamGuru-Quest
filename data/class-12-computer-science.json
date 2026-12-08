@@ -1,1 +1,3923 @@
-[]
+[
+  {
+    "chapter_no": 1,
+    "title": "Computational Thinking and Programming - 2",
+    "key": "computational-thinking-and-programming-2",
+    "questions": [
+      {
+        "id": "c12cs01q001",
+        "question": "Which statement best defines User-defined function?",
+        "options": [
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "A parameter is a variable named in a function definition that receives a value during a call."
+        ],
+        "answer": 0,
+        "explanation": "User-defined function: A named reusable block of Python statements written by the programmer to perform a particular task.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q002",
+        "question": "Which concept is illustrated by the following example: A programmer defines calculate_total() and calls it wherever a total is required.",
+        "options": [
+          "Built-in function",
+          "Module function",
+          "Parameter",
+          "User-defined function"
+        ],
+        "answer": 3,
+        "explanation": "A programmer defines calculate_total() and calls it wherever a total is required. This illustrates User-defined function.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q003",
+        "question": "What is the main purpose of User-defined function?",
+        "options": [
+          "It organises related functionality into reusable modules.",
+          "It allows a function to operate on values supplied by a caller.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language."
+        ],
+        "answer": 2,
+        "explanation": "It supports reuse, modularity and easier testing of a program.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q004",
+        "question": "Which statement about User-defined function is correct?",
+        "options": [
+          "A parameter appears in the function definition.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 1,
+        "explanation": "Defining a function does not execute its body; the function runs when called.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q005",
+        "question": "A learner is reviewing this case: A programmer defines calculate_total() and calls it wherever a total is required. Which conclusion is most appropriate?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A parameter appears in the function definition."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from User-defined function. Defining a function does not execute its body; the function runs when called.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q006",
+        "question": "Which statement best defines Built-in function?",
+        "options": [
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "A parameter is a variable named in a function definition that receives a value during a call.",
+          "A function supplied by Python and available for use without writing its implementation."
+        ],
+        "answer": 3,
+        "explanation": "Built-in function: A function supplied by Python and available for use without writing its implementation.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q007",
+        "question": "Which concept is illustrated by the following example: A program uses len(records) to find the number of elements in a list.",
+        "options": [
+          "Module function",
+          "Parameter",
+          "Built-in function",
+          "User-defined function"
+        ],
+        "answer": 2,
+        "explanation": "A program uses len(records) to find the number of elements in a list. This illustrates Built-in function.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q008",
+        "question": "What is the main purpose of Built-in function?",
+        "options": [
+          "It allows a function to operate on values supplied by a caller.",
+          "It provides standard operations through the Python language.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It organises related functionality into reusable modules."
+        ],
+        "answer": 1,
+        "explanation": "It provides standard operations through the Python language.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q009",
+        "question": "Which statement about Built-in function is correct?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The module must be imported or its name made available before use.",
+          "A parameter appears in the function definition."
+        ],
+        "answer": 0,
+        "explanation": "The function can be called when its arguments satisfy its requirements.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q010",
+        "question": "A learner is reviewing this case: A program uses len(records) to find the number of elements in a list. Which conclusion is most appropriate?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The module must be imported or its name made available before use.",
+          "A parameter appears in the function definition.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Built-in function. The function can be called when its arguments satisfy its requirements.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q011",
+        "question": "Which statement best defines Module function?",
+        "options": [
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A parameter is a variable named in a function definition that receives a value during a call.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task."
+        ],
+        "answer": 2,
+        "explanation": "Module function: A function provided by a module and accessed after importing that module or function.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q012",
+        "question": "Which concept is illustrated by the following example: A program imports math and calls math.sqrt(81).",
+        "options": [
+          "Parameter",
+          "Module function",
+          "User-defined function",
+          "Built-in function"
+        ],
+        "answer": 1,
+        "explanation": "A program imports math and calls math.sqrt(81). This illustrates Module function.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q013",
+        "question": "What is the main purpose of Module function?",
+        "options": [
+          "It organises related functionality into reusable modules.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It allows a function to operate on values supplied by a caller."
+        ],
+        "answer": 0,
+        "explanation": "It organises related functionality into reusable modules.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q014",
+        "question": "Which statement about Module function is correct?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "A parameter appears in the function definition.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 3,
+        "explanation": "The module must be imported or its name made available before use.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q015",
+        "question": "A learner is reviewing this case: A program imports math and calls math.sqrt(81). Which conclusion is most appropriate?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "A parameter appears in the function definition.",
+          "The module must be imported or its name made available before use.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Module function. The module must be imported or its name made available before use.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q016",
+        "question": "Which statement best defines Parameter?",
+        "options": [
+          "A function provided by a module and accessed after importing that module or function.",
+          "A parameter is a variable named in a function definition that receives a value during a call.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation."
+        ],
+        "answer": 1,
+        "explanation": "Parameter: A parameter is a variable named in a function definition that receives a value during a call.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q017",
+        "question": "Which concept is illustrated by the following example: In def greet(name):, name is the parameter.",
+        "options": [
+          "Parameter",
+          "User-defined function",
+          "Built-in function",
+          "Module function"
+        ],
+        "answer": 0,
+        "explanation": "In def greet(name):, name is the parameter. This illustrates Parameter.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q018",
+        "question": "What is the main purpose of Parameter?",
+        "options": [
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It allows a function to operate on values supplied by a caller."
+        ],
+        "answer": 3,
+        "explanation": "It allows a function to operate on values supplied by a caller.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q019",
+        "question": "Which statement about Parameter is correct?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A parameter appears in the function definition.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "A parameter appears in the function definition.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q020",
+        "question": "A learner is reviewing this case: In def greet(name):, name is the parameter. Which conclusion is most appropriate?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "A parameter appears in the function definition.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Parameter. A parameter appears in the function definition.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q021",
+        "question": "Which statement best defines Argument?",
+        "options": [
+          "An argument is the actual value or expression supplied to a function when it is called.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function."
+        ],
+        "answer": 0,
+        "explanation": "Argument: An argument is the actual value or expression supplied to a function when it is called.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q022",
+        "question": "Which concept is illustrated by the following example: In greet('Asha'), the string 'Asha' is the argument.",
+        "options": [
+          "User-defined function",
+          "Built-in function",
+          "Module function",
+          "Argument"
+        ],
+        "answer": 3,
+        "explanation": "In greet('Asha'), the string 'Asha' is the argument. This illustrates Argument.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q023",
+        "question": "What is the main purpose of Argument?",
+        "options": [
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It supplies the data needed for a particular function call.",
+          "It supports reuse, modularity and easier testing of a program."
+        ],
+        "answer": 2,
+        "explanation": "It supplies the data needed for a particular function call.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q024",
+        "question": "Which statement about Argument is correct?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "An argument is written in the function call.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "An argument is written in the function call.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q025",
+        "question": "A learner is reviewing this case: In greet('Asha'), the string 'Asha' is the argument. Which conclusion is most appropriate?",
+        "options": [
+          "An argument is written in the function call.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Argument. An argument is written in the function call.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q026",
+        "question": "Which statement best defines Default parameter?",
+        "options": [
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "A default parameter is assigned a value in the function definition that is used when the caller omits that argument."
+        ],
+        "answer": 3,
+        "explanation": "Default parameter: A default parameter is assigned a value in the function definition that is used when the caller omits that argument.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q027",
+        "question": "Which concept is illustrated by the following example: In def greet(name, punctuation='!'), the punctuation argument may be omitted.",
+        "options": [
+          "Built-in function",
+          "Module function",
+          "Default parameter",
+          "User-defined function"
+        ],
+        "answer": 2,
+        "explanation": "In def greet(name, punctuation='!'), the punctuation argument may be omitted. This illustrates Default parameter.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q028",
+        "question": "What is the main purpose of Default parameter?",
+        "options": [
+          "It organises related functionality into reusable modules.",
+          "It makes selected inputs optional while preserving a predictable default.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language."
+        ],
+        "answer": 1,
+        "explanation": "It makes selected inputs optional while preserving a predictable default.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q029",
+        "question": "Which statement about Default parameter is correct?",
+        "options": [
+          "A supplied argument overrides the default for that call.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "A supplied argument overrides the default for that call.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q030",
+        "question": "A learner is reviewing this case: In def greet(name, punctuation='!'), the punctuation argument may be omitted. Which conclusion is most appropriate?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A supplied argument overrides the default for that call."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Default parameter. A supplied argument overrides the default for that call.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q031",
+        "question": "Which statement best defines Positional arguments?",
+        "options": [
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "Positional arguments are matched to parameters according to their order in a function call.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task."
+        ],
+        "answer": 2,
+        "explanation": "Positional arguments: Positional arguments are matched to parameters according to their order in a function call.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q032",
+        "question": "Which concept is illustrated by the following example: In power(2, 3), 2 and 3 are matched to the first and second parameters.",
+        "options": [
+          "Module function",
+          "Positional arguments",
+          "User-defined function",
+          "Built-in function"
+        ],
+        "answer": 1,
+        "explanation": "In power(2, 3), 2 and 3 are matched to the first and second parameters. This illustrates Positional arguments.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q033",
+        "question": "What is the main purpose of Positional arguments?",
+        "options": [
+          "They pass values using the parameter order.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules."
+        ],
+        "answer": 0,
+        "explanation": "They pass values using the parameter order.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q034",
+        "question": "Which statement about Positional arguments is correct?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "Changing argument order can change which parameter receives each value."
+        ],
+        "answer": 3,
+        "explanation": "Changing argument order can change which parameter receives each value.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q035",
+        "question": "A learner is reviewing this case: In power(2, 3), 2 and 3 are matched to the first and second parameters. Which conclusion is most appropriate?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "Changing argument order can change which parameter receives each value.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Positional arguments. Changing argument order can change which parameter receives each value.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q036",
+        "question": "Which statement best defines Return statement?",
+        "options": [
+          "A function provided by a module and accessed after importing that module or function.",
+          "A return statement ends a function call and sends a value back to the caller.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation."
+        ],
+        "answer": 1,
+        "explanation": "Return statement: A return statement ends a function call and sends a value back to the caller.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q037",
+        "question": "Which concept is illustrated by the following example: A function calculates an area and returns the result for storage in another variable.",
+        "options": [
+          "Return statement",
+          "User-defined function",
+          "Built-in function",
+          "Module function"
+        ],
+        "answer": 0,
+        "explanation": "A function calculates an area and returns the result for storage in another variable. This illustrates Return statement.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q038",
+        "question": "What is the main purpose of Return statement?",
+        "options": [
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It makes a computed value available to the calling expression."
+        ],
+        "answer": 3,
+        "explanation": "It makes a computed value available to the calling expression.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q039",
+        "question": "Which statement about Return statement is correct?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A return statement does not merely display the value on screen.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "A return statement does not merely display the value on screen.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q040",
+        "question": "A learner is reviewing this case: A function calculates an area and returns the result for storage in another variable. Which conclusion is most appropriate?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "A return statement does not merely display the value on screen.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Return statement. A return statement does not merely display the value on screen.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q041",
+        "question": "Which statement best defines Flow of execution?",
+        "options": [
+          "Flow of execution is the order in which Python runs statements, including function calls and returns.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function."
+        ],
+        "answer": 0,
+        "explanation": "Flow of execution: Flow of execution is the order in which Python runs statements, including function calls and returns.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q042",
+        "question": "Which concept is illustrated by the following example: A program calls a function, executes its body and then continues after the call.",
+        "options": [
+          "User-defined function",
+          "Built-in function",
+          "Module function",
+          "Flow of execution"
+        ],
+        "answer": 3,
+        "explanation": "A program calls a function, executes its body and then continues after the call. This illustrates Flow of execution.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q043",
+        "question": "What is the main purpose of Flow of execution?",
+        "options": [
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It describes how control moves through a program.",
+          "It supports reuse, modularity and easier testing of a program."
+        ],
+        "answer": 2,
+        "explanation": "It describes how control moves through a program.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q044",
+        "question": "Which statement about Flow of execution is correct?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "A function body normally executes when a call transfers control to it.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "A function body normally executes when a call transfers control to it.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q045",
+        "question": "A learner is reviewing this case: A program calls a function, executes its body and then continues after the call. Which conclusion is most appropriate?",
+        "options": [
+          "A function body normally executes when a call transfers control to it.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Flow of execution. A function body normally executes when a call transfers control to it.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q046",
+        "question": "Which statement best defines Local scope?",
+        "options": [
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "A local variable is defined inside a function and is normally accessible only within that function's local scope."
+        ],
+        "answer": 3,
+        "explanation": "Local scope: A local variable is defined inside a function and is normally accessible only within that function's local scope.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q047",
+        "question": "Which concept is illustrated by the following example: The variable total assigned inside calculate() is used only within that function.",
+        "options": [
+          "Built-in function",
+          "Module function",
+          "Local scope",
+          "User-defined function"
+        ],
+        "answer": 2,
+        "explanation": "The variable total assigned inside calculate() is used only within that function. This illustrates Local scope.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q048",
+        "question": "What is the main purpose of Local scope?",
+        "options": [
+          "It organises related functionality into reusable modules.",
+          "It keeps temporary function data separate from unrelated code.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language."
+        ],
+        "answer": 1,
+        "explanation": "It keeps temporary function data separate from unrelated code.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q049",
+        "question": "Which statement about Local scope is correct?",
+        "options": [
+          "A local variable does not automatically change a global variable of the same name.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "A local variable does not automatically change a global variable of the same name.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q050",
+        "question": "A learner is reviewing this case: The variable total assigned inside calculate() is used only within that function. Which conclusion is most appropriate?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A local variable does not automatically change a global variable of the same name."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Local scope. A local variable does not automatically change a global variable of the same name.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q051",
+        "question": "Which statement best defines Global statement?",
+        "options": [
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "The global statement declares that assignments in a function refer to a name defined at module scope.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task."
+        ],
+        "answer": 2,
+        "explanation": "Global statement: The global statement declares that assignments in a function refer to a name defined at module scope.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q052",
+        "question": "Which concept is illustrated by the following example: A function uses global counter before assigning a new value to counter.",
+        "options": [
+          "Module function",
+          "Global statement",
+          "User-defined function",
+          "Built-in function"
+        ],
+        "answer": 1,
+        "explanation": "A function uses global counter before assigning a new value to counter. This illustrates Global statement.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q053",
+        "question": "What is the main purpose of Global statement?",
+        "options": [
+          "It allows a function to rebind a module-level variable.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules."
+        ],
+        "answer": 0,
+        "explanation": "It allows a function to rebind a module-level variable.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q054",
+        "question": "Which statement about Global statement is correct?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "Without a global declaration, assignment to a name inside a function creates a local binding."
+        ],
+        "answer": 3,
+        "explanation": "Without a global declaration, assignment to a name inside a function creates a local binding.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q055",
+        "question": "A learner is reviewing this case: A function uses global counter before assigning a new value to counter. Which conclusion is most appropriate?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "Without a global declaration, assignment to a name inside a function creates a local binding.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Global statement. Without a global declaration, assignment to a name inside a function creates a local binding.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q056",
+        "question": "Which statement best defines Exception?",
+        "options": [
+          "A function provided by a module and accessed after importing that module or function.",
+          "An exception is an event raised during execution that interrupts normal program flow unless it is handled.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation."
+        ],
+        "answer": 1,
+        "explanation": "Exception: An exception is an event raised during execution that interrupts normal program flow unless it is handled.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q057",
+        "question": "Which concept is illustrated by the following example: Calling int('hello') raises a ValueError.",
+        "options": [
+          "Exception",
+          "User-defined function",
+          "Built-in function",
+          "Module function"
+        ],
+        "answer": 0,
+        "explanation": "Calling int('hello') raises a ValueError. This illustrates Exception.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q058",
+        "question": "What is the main purpose of Exception?",
+        "options": [
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It signals a runtime error or exceptional condition that can be handled."
+        ],
+        "answer": 3,
+        "explanation": "It signals a runtime error or exceptional condition that can be handled.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q059",
+        "question": "Which statement about Exception is correct?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A matching exception handler can respond to the error.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "A matching exception handler can respond to the error.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q060",
+        "question": "A learner is reviewing this case: Calling int('hello') raises a ValueError. Which conclusion is most appropriate?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "A matching exception handler can respond to the error.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Exception. A matching exception handler can respond to the error.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q061",
+        "question": "Which statement best defines try block?",
+        "options": [
+          "A try block contains statements that may raise exceptions and are monitored by exception handlers.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function."
+        ],
+        "answer": 0,
+        "explanation": "try block: A try block contains statements that may raise exceptions and are monitored by exception handlers.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q062",
+        "question": "Which concept is illustrated by the following example: A program places int(user_text) inside a try block before conversion.",
+        "options": [
+          "User-defined function",
+          "Built-in function",
+          "Module function",
+          "try block"
+        ],
+        "answer": 3,
+        "explanation": "A program places int(user_text) inside a try block before conversion. This illustrates try block.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q063",
+        "question": "What is the main purpose of try block?",
+        "options": [
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It identifies operations for which exception handling is provided.",
+          "It supports reuse, modularity and easier testing of a program."
+        ],
+        "answer": 2,
+        "explanation": "It identifies operations for which exception handling is provided.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q064",
+        "question": "Which statement about try block is correct?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "When a handled exception occurs, control transfers to a matching except block.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "When a handled exception occurs, control transfers to a matching except block.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q065",
+        "question": "A learner is reviewing this case: A program places int(user_text) inside a try block before conversion. Which conclusion is most appropriate?",
+        "options": [
+          "When a handled exception occurs, control transfers to a matching except block.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from try block. When a handled exception occurs, control transfers to a matching except block.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q066",
+        "question": "Which statement best defines except block?",
+        "options": [
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "An except block handles a specified exception raised while executing the associated try block."
+        ],
+        "answer": 3,
+        "explanation": "except block: An except block handles a specified exception raised while executing the associated try block.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q067",
+        "question": "Which concept is illustrated by the following example: An except ValueError block handles an invalid integer conversion.",
+        "options": [
+          "Built-in function",
+          "Module function",
+          "except block",
+          "User-defined function"
+        ],
+        "answer": 2,
+        "explanation": "An except ValueError block handles an invalid integer conversion. This illustrates except block.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q068",
+        "question": "What is the main purpose of except block?",
+        "options": [
+          "It organises related functionality into reusable modules.",
+          "It allows the program to respond to a known error condition.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language."
+        ],
+        "answer": 1,
+        "explanation": "It allows the program to respond to a known error condition.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q069",
+        "question": "Which statement about except block is correct?",
+        "options": [
+          "An except block does not run when no matching exception occurs.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "An except block does not run when no matching exception occurs.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q070",
+        "question": "A learner is reviewing this case: An except ValueError block handles an invalid integer conversion. Which conclusion is most appropriate?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "An except block does not run when no matching exception occurs."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from except block. An except block does not run when no matching exception occurs.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q071",
+        "question": "Which statement best defines finally block?",
+        "options": [
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "A finally block runs after the try/except sequence whether an exception occurs or not.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task."
+        ],
+        "answer": 2,
+        "explanation": "finally block: A finally block runs after the try/except sequence whether an exception occurs or not.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q072",
+        "question": "Which concept is illustrated by the following example: A file cleanup operation is placed inside finally.",
+        "options": [
+          "Module function",
+          "finally block",
+          "User-defined function",
+          "Built-in function"
+        ],
+        "answer": 1,
+        "explanation": "A file cleanup operation is placed inside finally. This illustrates finally block.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q073",
+        "question": "What is the main purpose of finally block?",
+        "options": [
+          "It is useful for cleanup that must happen on success and failure paths.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules."
+        ],
+        "answer": 0,
+        "explanation": "It is useful for cleanup that must happen on success and failure paths.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q074",
+        "question": "Which statement about finally block is correct?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A finally block is not restricted to error cases."
+        ],
+        "answer": 3,
+        "explanation": "A finally block is not restricted to error cases.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q075",
+        "question": "A learner is reviewing this case: A file cleanup operation is placed inside finally. Which conclusion is most appropriate?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "A finally block is not restricted to error cases.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from finally block. A finally block is not restricted to error cases.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q076",
+        "question": "Which statement best defines Text file read mode?",
+        "options": [
+          "A function provided by a module and accessed after importing that module or function.",
+          "The r mode opens an existing text file for reading and does not create a missing file.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation."
+        ],
+        "answer": 1,
+        "explanation": "Text file read mode: The r mode opens an existing text file for reading and does not create a missing file.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q077",
+        "question": "Which concept is illustrated by the following example: A program opens marks.txt using open('marks.txt','r').",
+        "options": [
+          "Text file read mode",
+          "User-defined function",
+          "Built-in function",
+          "Module function"
+        ],
+        "answer": 0,
+        "explanation": "A program opens marks.txt using open('marks.txt','r'). This illustrates Text file read mode.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q078",
+        "question": "What is the main purpose of Text file read mode?",
+        "options": [
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It retrieves existing text without intentionally replacing file contents."
+        ],
+        "answer": 3,
+        "explanation": "It retrieves existing text without intentionally replacing file contents.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q079",
+        "question": "Which statement about Text file read mode is correct?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "Opening a missing file in read mode raises a file-not-found error.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "Opening a missing file in read mode raises a file-not-found error.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q080",
+        "question": "A learner is reviewing this case: A program opens marks.txt using open('marks.txt','r'). Which conclusion is most appropriate?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "Opening a missing file in read mode raises a file-not-found error.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Text file read mode. Opening a missing file in read mode raises a file-not-found error.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q081",
+        "question": "Which statement best defines Text file write mode?",
+        "options": [
+          "The w mode opens a text file for writing and truncates an existing file or creates it if absent.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function."
+        ],
+        "answer": 0,
+        "explanation": "Text file write mode: The w mode opens a text file for writing and truncates an existing file or creates it if absent.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q082",
+        "question": "Which concept is illustrated by the following example: A program writes a fresh report using open('report.txt','w').",
+        "options": [
+          "User-defined function",
+          "Built-in function",
+          "Module function",
+          "Text file write mode"
+        ],
+        "answer": 3,
+        "explanation": "A program writes a fresh report using open('report.txt','w'). This illustrates Text file write mode.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q083",
+        "question": "What is the main purpose of Text file write mode?",
+        "options": [
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "It creates a new output file or replaces the existing contents.",
+          "It supports reuse, modularity and easier testing of a program."
+        ],
+        "answer": 2,
+        "explanation": "It creates a new output file or replaces the existing contents.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q084",
+        "question": "Which statement about Text file write mode is correct?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "Write mode removes the previous contents of an existing file.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "Write mode removes the previous contents of an existing file.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q085",
+        "question": "A learner is reviewing this case: A program writes a fresh report using open('report.txt','w'). Which conclusion is most appropriate?",
+        "options": [
+          "Write mode removes the previous contents of an existing file.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Text file write mode. Write mode removes the previous contents of an existing file.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q086",
+        "question": "Which statement best defines Text file append mode?",
+        "options": [
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "The a mode opens a text file for writing at the end and creates it if it does not exist."
+        ],
+        "answer": 3,
+        "explanation": "Text file append mode: The a mode opens a text file for writing at the end and creates it if it does not exist.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q087",
+        "question": "Which concept is illustrated by the following example: A program adds a new log entry using open('activity.txt','a').",
+        "options": [
+          "Built-in function",
+          "Module function",
+          "Text file append mode",
+          "User-defined function"
+        ],
+        "answer": 2,
+        "explanation": "A program adds a new log entry using open('activity.txt','a'). This illustrates Text file append mode.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q088",
+        "question": "What is the main purpose of Text file append mode?",
+        "options": [
+          "It organises related functionality into reusable modules.",
+          "It adds new text without overwriting earlier records.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language."
+        ],
+        "answer": 1,
+        "explanation": "It adds new text without overwriting earlier records.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q089",
+        "question": "Which statement about Text file append mode is correct?",
+        "options": [
+          "Append mode places new writes at the end of the file.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use."
+        ],
+        "answer": 0,
+        "explanation": "Append mode places new writes at the end of the file.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q090",
+        "question": "A learner is reviewing this case: A program adds a new log entry using open('activity.txt','a'). Which conclusion is most appropriate?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "Append mode places new writes at the end of the file."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Text file append mode. Append mode places new writes at the end of the file.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q091",
+        "question": "Which statement best defines with statement?",
+        "options": [
+          "A function supplied by Python and available for use without writing its implementation.",
+          "A function provided by a module and accessed after importing that module or function.",
+          "The with statement uses a context manager to manage a file resource and close it when the block exits.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task."
+        ],
+        "answer": 2,
+        "explanation": "with statement: The with statement uses a context manager to manage a file resource and close it when the block exits.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q092",
+        "question": "Which concept is illustrated by the following example: A program reads data inside with open('data.txt','r') as f:.",
+        "options": [
+          "Module function",
+          "with statement",
+          "User-defined function",
+          "Built-in function"
+        ],
+        "answer": 1,
+        "explanation": "A program reads data inside with open('data.txt','r') as f:. This illustrates with statement.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q093",
+        "question": "What is the main purpose of with statement?",
+        "options": [
+          "It manages file resources reliably, including when an error occurs inside the block.",
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules."
+        ],
+        "answer": 0,
+        "explanation": "It manages file resources reliably, including when an error occurs inside the block.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q094",
+        "question": "Which statement about with statement is correct?",
+        "options": [
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "The file is closed automatically when execution leaves the with block."
+        ],
+        "answer": 3,
+        "explanation": "The file is closed automatically when execution leaves the with block.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q095",
+        "question": "A learner is reviewing this case: A program reads data inside with open('data.txt','r') as f:. Which conclusion is most appropriate?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "The file is closed automatically when execution leaves the with block.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from with statement. The file is closed automatically when execution leaves the with block.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs01q096",
+        "question": "Which statement best defines seek and tell?",
+        "options": [
+          "A function provided by a module and accessed after importing that module or function.",
+          "seek() changes a file object's current position, while tell() reports the current position.",
+          "A named reusable block of Python statements written by the programmer to perform a particular task.",
+          "A function supplied by Python and available for use without writing its implementation."
+        ],
+        "answer": 1,
+        "explanation": "seek and tell: seek() changes a file object's current position, while tell() reports the current position.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs01q097",
+        "question": "Which concept is illustrated by the following example: A program calls f.seek(0) to return to the beginning and f.tell() to inspect the position.",
+        "options": [
+          "seek and tell",
+          "User-defined function",
+          "Built-in function",
+          "Module function"
+        ],
+        "answer": 0,
+        "explanation": "A program calls f.seek(0) to return to the beginning and f.tell() to inspect the position. This illustrates seek and tell.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q098",
+        "question": "What is the main purpose of seek and tell?",
+        "options": [
+          "It supports reuse, modularity and easier testing of a program.",
+          "It provides standard operations through the Python language.",
+          "It organises related functionality into reusable modules.",
+          "They support controlled movement and inspection within a file stream."
+        ],
+        "answer": 3,
+        "explanation": "They support controlled movement and inspection within a file stream.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs01q099",
+        "question": "Which statement about seek and tell is correct?",
+        "options": [
+          "The function can be called when its arguments satisfy its requirements.",
+          "The module must be imported or its name made available before use.",
+          "The next read or write is affected by the current file position.",
+          "Defining a function does not execute its body; the function runs when called."
+        ],
+        "answer": 2,
+        "explanation": "The next read or write is affected by the current file position.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs01q100",
+        "question": "A learner is reviewing this case: A program calls f.seek(0) to return to the beginning and f.tell() to inspect the position. Which conclusion is most appropriate?",
+        "options": [
+          "The module must be imported or its name made available before use.",
+          "The next read or write is affected by the current file position.",
+          "Defining a function does not execute its body; the function runs when called.",
+          "The function can be called when its arguments satisfy its requirements."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from seek and tell. The next read or write is affected by the current file position.",
+        "difficulty": "Challenge"
+      }
+    ]
+  },
+  {
+    "chapter_no": 2,
+    "title": "Computer Networks",
+    "key": "computer-networks",
+    "questions": [
+      {
+        "id": "c12cs02q001",
+        "question": "Which statement best defines ARPANET?",
+        "options": [
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Bandwidth describes the capacity of a communication channel and is commonly expressed as a data rate for a digital link.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet."
+        ],
+        "answer": 3,
+        "explanation": "ARPANET: ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q002",
+        "question": "Which concept is illustrated by the following example: A history question asks for the network that linked early research computers.",
+        "options": [
+          "Data communication components",
+          "Bandwidth",
+          "ARPANET",
+          "NSFNET"
+        ],
+        "answer": 2,
+        "explanation": "A history question asks for the network that linked early research computers. This illustrates ARPANET.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q003",
+        "question": "What is the main purpose of ARPANET?",
+        "options": [
+          "It describes the potential capacity of a link rather than the exact experienced speed.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange."
+        ],
+        "answer": 1,
+        "explanation": "It demonstrated wide-area packet networking between research institutions.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q004",
+        "question": "Which statement about ARPANET is correct?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Actual throughput may be lower because of congestion and protocol overhead."
+        ],
+        "answer": 0,
+        "explanation": "It was a foundational stage in the development of the Internet.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q005",
+        "question": "A learner is reviewing this case: A history question asks for the network that linked early research computers. Which conclusion is most appropriate?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from ARPANET. It was a foundational stage in the development of the Internet.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q006",
+        "question": "Which statement best defines NSFNET?",
+        "options": [
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Bandwidth describes the capacity of a communication channel and is commonly expressed as a data rate for a digital link.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet."
+        ],
+        "answer": 2,
+        "explanation": "NSFNET: NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q007",
+        "question": "Which concept is illustrated by the following example: Universities used a high-capacity backbone to exchange data across sites.",
+        "options": [
+          "Bandwidth",
+          "NSFNET",
+          "ARPANET",
+          "Data communication components"
+        ],
+        "answer": 1,
+        "explanation": "Universities used a high-capacity backbone to exchange data across sites. This illustrates NSFNET.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q008",
+        "question": "What is the main purpose of NSFNET?",
+        "options": [
+          "It broadened academic networking and supported wider Internet growth.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It describes the potential capacity of a link rather than the exact experienced speed."
+        ],
+        "answer": 0,
+        "explanation": "It broadened academic networking and supported wider Internet growth.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q009",
+        "question": "Which statement about NSFNET is correct?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "All the components must operate compatibly for communication.",
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 3,
+        "explanation": "Its expansion helped connect regional and campus networks.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q010",
+        "question": "A learner is reviewing this case: Universities used a high-capacity backbone to exchange data across sites. Which conclusion is most appropriate?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "Its expansion helped connect regional and campus networks.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from NSFNET. Its expansion helped connect regional and campus networks.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q011",
+        "question": "Which statement best defines Data communication components?",
+        "options": [
+          "Bandwidth describes the capacity of a communication channel and is commonly expressed as a data rate for a digital link.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity."
+        ],
+        "answer": 1,
+        "explanation": "Data communication components: A data communication system includes sender, receiver, message, transmission medium and protocol.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q012",
+        "question": "Which concept is illustrated by the following example: A laptop sends a document over Wi-Fi to a printer using agreed communication rules.",
+        "options": [
+          "Data communication components",
+          "ARPANET",
+          "NSFNET",
+          "Bandwidth"
+        ],
+        "answer": 0,
+        "explanation": "A laptop sends a document over Wi-Fi to a printer using agreed communication rules. This illustrates Data communication components.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q013",
+        "question": "What is the main purpose of Data communication components?",
+        "options": [
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "It describes the potential capacity of a link rather than the exact experienced speed.",
+          "They identify the endpoints, information, path and rules needed for data exchange."
+        ],
+        "answer": 3,
+        "explanation": "They identify the endpoints, information, path and rules needed for data exchange.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q014",
+        "question": "Which statement about Data communication components is correct?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "All the components must operate compatibly for communication.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "All the components must operate compatibly for communication.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q015",
+        "question": "A learner is reviewing this case: A laptop sends a document over Wi-Fi to a printer using agreed communication rules. Which conclusion is most appropriate?",
+        "options": [
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "All the components must operate compatibly for communication.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Data communication components. All the components must operate compatibly for communication.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q016",
+        "question": "Which statement best defines Bandwidth?",
+        "options": [
+          "Bandwidth describes the capacity of a communication channel and is commonly expressed as a data rate for a digital link.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol."
+        ],
+        "answer": 0,
+        "explanation": "Bandwidth: Bandwidth describes the capacity of a communication channel and is commonly expressed as a data rate for a digital link.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q017",
+        "question": "Which concept is illustrated by the following example: A network link is advertised with a capacity of 100 Mbps.",
+        "options": [
+          "ARPANET",
+          "NSFNET",
+          "Data communication components",
+          "Bandwidth"
+        ],
+        "answer": 3,
+        "explanation": "A network link is advertised with a capacity of 100 Mbps. This illustrates Bandwidth.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q018",
+        "question": "What is the main purpose of Bandwidth?",
+        "options": [
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It describes the potential capacity of a link rather than the exact experienced speed.",
+          "It demonstrated wide-area packet networking between research institutions."
+        ],
+        "answer": 2,
+        "explanation": "It describes the potential capacity of a link rather than the exact experienced speed.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q019",
+        "question": "Which statement about Bandwidth is correct?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "Actual throughput may be lower because of congestion and protocol overhead.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q020",
+        "question": "A learner is reviewing this case: A network link is advertised with a capacity of 100 Mbps. Which conclusion is most appropriate?",
+        "options": [
+          "Actual throughput may be lower because of congestion and protocol overhead.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Bandwidth. Actual throughput may be lower because of congestion and protocol overhead.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q021",
+        "question": "Which statement best defines Data transfer rate?",
+        "options": [
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Data transfer rate is the amount of data transmitted per unit time, commonly measured in bits per second."
+        ],
+        "answer": 3,
+        "explanation": "Data transfer rate: Data transfer rate is the amount of data transmitted per unit time, commonly measured in bits per second.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q022",
+        "question": "Which concept is illustrated by the following example: A connection transfers 20 megabits in one second.",
+        "options": [
+          "NSFNET",
+          "Data communication components",
+          "Data transfer rate",
+          "ARPANET"
+        ],
+        "answer": 2,
+        "explanation": "A connection transfers 20 megabits in one second. This illustrates Data transfer rate.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q023",
+        "question": "What is the main purpose of Data transfer rate?",
+        "options": [
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It quantifies how quickly data is actually transferred.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth."
+        ],
+        "answer": 1,
+        "explanation": "It quantifies how quickly data is actually transferred.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q024",
+        "question": "Which statement about Data transfer rate is correct?",
+        "options": [
+          "It is measured in units such as bit/s, kbit/s or Mbit/s.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "It is measured in units such as bit/s, kbit/s or Mbit/s.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q025",
+        "question": "A learner is reviewing this case: A connection transfers 20 megabits in one second. Which conclusion is most appropriate?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "It is measured in units such as bit/s, kbit/s or Mbit/s."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Data transfer rate. It is measured in units such as bit/s, kbit/s or Mbit/s.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q026",
+        "question": "Which statement best defines IP address?",
+        "options": [
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "An IP address is a logical network-layer address used to identify an interface for Internet Protocol communication.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet."
+        ],
+        "answer": 2,
+        "explanation": "IP address: An IP address is a logical network-layer address used to identify an interface for Internet Protocol communication.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q027",
+        "question": "Which concept is illustrated by the following example: A router forwards a packet towards a destination identified by an IP address.",
+        "options": [
+          "Data communication components",
+          "IP address",
+          "ARPANET",
+          "NSFNET"
+        ],
+        "answer": 1,
+        "explanation": "A router forwards a packet towards a destination identified by an IP address. This illustrates IP address.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q028",
+        "question": "What is the main purpose of IP address?",
+        "options": [
+          "It supports addressing and routing across interconnected networks.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange."
+        ],
+        "answer": 0,
+        "explanation": "It supports addressing and routing across interconnected networks.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q029",
+        "question": "Which statement about IP address is correct?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Routers use network-layer addressing to forward packets."
+        ],
+        "answer": 3,
+        "explanation": "Routers use network-layer addressing to forward packets.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q030",
+        "question": "A learner is reviewing this case: A router forwards a packet towards a destination identified by an IP address. Which conclusion is most appropriate?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Routers use network-layer addressing to forward packets.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from IP address. Routers use network-layer addressing to forward packets.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q031",
+        "question": "Which statement best defines Circuit switching?",
+        "options": [
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Circuit switching establishes a dedicated communication path or reserved circuit for the duration of a session.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity."
+        ],
+        "answer": 1,
+        "explanation": "Circuit switching: Circuit switching establishes a dedicated communication path or reserved circuit for the duration of a session.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q032",
+        "question": "Which concept is illustrated by the following example: A traditional telephone system reserves a path between callers during a call.",
+        "options": [
+          "Circuit switching",
+          "ARPANET",
+          "NSFNET",
+          "Data communication components"
+        ],
+        "answer": 0,
+        "explanation": "A traditional telephone system reserves a path between callers during a call. This illustrates Circuit switching.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q033",
+        "question": "What is the main purpose of Circuit switching?",
+        "options": [
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It provides a dedicated path with allocated resources for a connection."
+        ],
+        "answer": 3,
+        "explanation": "It provides a dedicated path with allocated resources for a connection.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q034",
+        "question": "Which statement about Circuit switching is correct?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "The path remains reserved even when no data is being sent.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "The path remains reserved even when no data is being sent.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q035",
+        "question": "A learner is reviewing this case: A traditional telephone system reserves a path between callers during a call. Which conclusion is most appropriate?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "The path remains reserved even when no data is being sent.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Circuit switching. The path remains reserved even when no data is being sent.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q036",
+        "question": "Which statement best defines Packet switching?",
+        "options": [
+          "Packet switching divides data into packets that are forwarded through a network and reassembled at the destination.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol."
+        ],
+        "answer": 0,
+        "explanation": "Packet switching: Packet switching divides data into packets that are forwarded through a network and reassembled at the destination.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q037",
+        "question": "Which concept is illustrated by the following example: An email is split into packets that travel across interconnected networks.",
+        "options": [
+          "ARPANET",
+          "NSFNET",
+          "Data communication components",
+          "Packet switching"
+        ],
+        "answer": 3,
+        "explanation": "An email is split into packets that travel across interconnected networks. This illustrates Packet switching.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q038",
+        "question": "What is the main purpose of Packet switching?",
+        "options": [
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It uses shared network links efficiently by forwarding packets as needed.",
+          "It demonstrated wide-area packet networking between research institutions."
+        ],
+        "answer": 2,
+        "explanation": "It uses shared network links efficiently by forwarding packets as needed.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q039",
+        "question": "Which statement about Packet switching is correct?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "Packets may take different paths through the network.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "Packets may take different paths through the network.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q040",
+        "question": "A learner is reviewing this case: An email is split into packets that travel across interconnected networks. Which conclusion is most appropriate?",
+        "options": [
+          "Packets may take different paths through the network.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Packet switching. Packets may take different paths through the network.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q041",
+        "question": "Which statement best defines Twisted-pair cable?",
+        "options": [
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Twisted-pair cable contains insulated copper wire pairs twisted together to reduce electromagnetic interference."
+        ],
+        "answer": 3,
+        "explanation": "Twisted-pair cable: Twisted-pair cable contains insulated copper wire pairs twisted together to reduce electromagnetic interference.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q042",
+        "question": "Which concept is illustrated by the following example: A LAN uses Cat 6 Ethernet cable between a computer and a switch.",
+        "options": [
+          "NSFNET",
+          "Data communication components",
+          "Twisted-pair cable",
+          "ARPANET"
+        ],
+        "answer": 2,
+        "explanation": "A LAN uses Cat 6 Ethernet cable between a computer and a switch. This illustrates Twisted-pair cable.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q043",
+        "question": "What is the main purpose of Twisted-pair cable?",
+        "options": [
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It provides a practical wired medium for local network connections.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth."
+        ],
+        "answer": 1,
+        "explanation": "It provides a practical wired medium for local network connections.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q044",
+        "question": "Which statement about Twisted-pair cable is correct?",
+        "options": [
+          "Twisting helps reduce crosstalk and external interference.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "Twisting helps reduce crosstalk and external interference.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q045",
+        "question": "A learner is reviewing this case: A LAN uses Cat 6 Ethernet cable between a computer and a switch. Which conclusion is most appropriate?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Twisting helps reduce crosstalk and external interference."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Twisted-pair cable. Twisting helps reduce crosstalk and external interference.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q046",
+        "question": "Which statement best defines Coaxial cable?",
+        "options": [
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Coaxial cable has a central conductor, insulating layer, metallic shield and outer jacket.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet."
+        ],
+        "answer": 2,
+        "explanation": "Coaxial cable: Coaxial cable has a central conductor, insulating layer, metallic shield and outer jacket.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q047",
+        "question": "Which concept is illustrated by the following example: A cable television or broadband installation uses a coaxial connection.",
+        "options": [
+          "Data communication components",
+          "Coaxial cable",
+          "ARPANET",
+          "NSFNET"
+        ],
+        "answer": 1,
+        "explanation": "A cable television or broadband installation uses a coaxial connection. This illustrates Coaxial cable.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q048",
+        "question": "What is the main purpose of Coaxial cable?",
+        "options": [
+          "Its shielding helps carry high-frequency signals with reduced external interference.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange."
+        ],
+        "answer": 0,
+        "explanation": "Its shielding helps carry high-frequency signals with reduced external interference.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q049",
+        "question": "Which statement about Coaxial cable is correct?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "It does not consist of unshielded twisted copper pairs."
+        ],
+        "answer": 3,
+        "explanation": "It does not consist of unshielded twisted copper pairs.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q050",
+        "question": "A learner is reviewing this case: A cable television or broadband installation uses a coaxial connection. Which conclusion is most appropriate?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "It does not consist of unshielded twisted copper pairs.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Coaxial cable. It does not consist of unshielded twisted copper pairs.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q051",
+        "question": "Which statement best defines Optical fibre?",
+        "options": [
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "Optical fibre carries information as light through a glass or plastic core.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity."
+        ],
+        "answer": 1,
+        "explanation": "Optical fibre: Optical fibre carries information as light through a glass or plastic core.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q052",
+        "question": "Which concept is illustrated by the following example: A long-distance backbone link uses fibre to carry large amounts of data.",
+        "options": [
+          "Optical fibre",
+          "ARPANET",
+          "NSFNET",
+          "Data communication components"
+        ],
+        "answer": 0,
+        "explanation": "A long-distance backbone link uses fibre to carry large amounts of data. This illustrates Optical fibre.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q053",
+        "question": "What is the main purpose of Optical fibre?",
+        "options": [
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It offers high capacity and low signal loss over long distances."
+        ],
+        "answer": 3,
+        "explanation": "It offers high capacity and low signal loss over long distances.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q054",
+        "question": "Which statement about Optical fibre is correct?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Fibre is resistant to electromagnetic interference.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "Fibre is resistant to electromagnetic interference.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q055",
+        "question": "A learner is reviewing this case: A long-distance backbone link uses fibre to carry large amounts of data. Which conclusion is most appropriate?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "Fibre is resistant to electromagnetic interference.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Optical fibre. Fibre is resistant to electromagnetic interference.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q056",
+        "question": "Which statement best defines Radio-wave transmission?",
+        "options": [
+          "Radio-wave communication transmits signals wirelessly through electromagnetic waves.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol."
+        ],
+        "answer": 0,
+        "explanation": "Radio-wave transmission: Radio-wave communication transmits signals wirelessly through electromagnetic waves.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q057",
+        "question": "Which concept is illustrated by the following example: A Wi-Fi access point communicates with a laptop without a physical cable.",
+        "options": [
+          "ARPANET",
+          "NSFNET",
+          "Data communication components",
+          "Radio-wave transmission"
+        ],
+        "answer": 3,
+        "explanation": "A Wi-Fi access point communicates with a laptop without a physical cable. This illustrates Radio-wave transmission.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q058",
+        "question": "What is the main purpose of Radio-wave transmission?",
+        "options": [
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It supports wireless connectivity across a coverage area.",
+          "It demonstrated wide-area packet networking between research institutions."
+        ],
+        "answer": 2,
+        "explanation": "It supports wireless connectivity across a coverage area.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q059",
+        "question": "Which statement about Radio-wave transmission is correct?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "The signal may be affected by obstacles and interference.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The signal may be affected by obstacles and interference.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q060",
+        "question": "A learner is reviewing this case: A Wi-Fi access point communicates with a laptop without a physical cable. Which conclusion is most appropriate?",
+        "options": [
+          "The signal may be affected by obstacles and interference.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Radio-wave transmission. The signal may be affected by obstacles and interference.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q061",
+        "question": "Which statement best defines Repeater?",
+        "options": [
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "A repeater regenerates or reshapes a signal to extend the distance over which it can travel."
+        ],
+        "answer": 3,
+        "explanation": "Repeater: A repeater regenerates or reshapes a signal to extend the distance over which it can travel.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q062",
+        "question": "Which concept is illustrated by the following example: A repeater is placed along a long cable run to restore a weakened signal.",
+        "options": [
+          "NSFNET",
+          "Data communication components",
+          "Repeater",
+          "ARPANET"
+        ],
+        "answer": 2,
+        "explanation": "A repeater is placed along a long cable run to restore a weakened signal. This illustrates Repeater.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q063",
+        "question": "What is the main purpose of Repeater?",
+        "options": [
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It extends a network segment by regenerating a signal.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth."
+        ],
+        "answer": 1,
+        "explanation": "It extends a network segment by regenerating a signal.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q064",
+        "question": "Which statement about Repeater is correct?",
+        "options": [
+          "It does not select packet routes between IP networks.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "It does not select packet routes between IP networks.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q065",
+        "question": "A learner is reviewing this case: A repeater is placed along a long cable run to restore a weakened signal. Which conclusion is most appropriate?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "It does not select packet routes between IP networks."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Repeater. It does not select packet routes between IP networks.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q066",
+        "question": "Which statement best defines Switch?",
+        "options": [
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "A network switch forwards frames within a LAN using destination MAC-address information.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet."
+        ],
+        "answer": 2,
+        "explanation": "Switch: A network switch forwards frames within a LAN using destination MAC-address information.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q067",
+        "question": "Which concept is illustrated by the following example: A classroom switch connects computers and forwards frames to the relevant port.",
+        "options": [
+          "Data communication components",
+          "Switch",
+          "ARPANET",
+          "NSFNET"
+        ],
+        "answer": 1,
+        "explanation": "A classroom switch connects computers and forwards frames to the relevant port. This illustrates Switch.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q068",
+        "question": "What is the main purpose of Switch?",
+        "options": [
+          "It connects LAN devices and reduces unnecessary delivery to unrelated ports.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange."
+        ],
+        "answer": 0,
+        "explanation": "It connects LAN devices and reduces unnecessary delivery to unrelated ports.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q069",
+        "question": "Which statement about Switch is correct?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "A switch builds and uses a MAC address table."
+        ],
+        "answer": 3,
+        "explanation": "A switch builds and uses a MAC address table.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q070",
+        "question": "A learner is reviewing this case: A classroom switch connects computers and forwards frames to the relevant port. Which conclusion is most appropriate?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "A switch builds and uses a MAC address table.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Switch. A switch builds and uses a MAC address table.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q071",
+        "question": "Which statement best defines Router?",
+        "options": [
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "A router forwards packets between networks using network-layer information such as IP addresses.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity."
+        ],
+        "answer": 1,
+        "explanation": "Router: A router forwards packets between networks using network-layer information such as IP addresses.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q072",
+        "question": "Which concept is illustrated by the following example: A home router connects the local network to an Internet service provider.",
+        "options": [
+          "Router",
+          "ARPANET",
+          "NSFNET",
+          "Data communication components"
+        ],
+        "answer": 0,
+        "explanation": "A home router connects the local network to an Internet service provider. This illustrates Router.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q073",
+        "question": "What is the main purpose of Router?",
+        "options": [
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It links different networks and selects a next hop for packets."
+        ],
+        "answer": 3,
+        "explanation": "It links different networks and selects a next hop for packets.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q074",
+        "question": "Which statement about Router is correct?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Routing decisions use destination network information and routing tables.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "Routing decisions use destination network information and routing tables.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q075",
+        "question": "A learner is reviewing this case: A home router connects the local network to an Internet service provider. Which conclusion is most appropriate?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "Routing decisions use destination network information and routing tables.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Router. Routing decisions use destination network information and routing tables.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q076",
+        "question": "Which statement best defines PAN and LAN?",
+        "options": [
+          "A PAN connects a person's nearby devices, while a LAN connects devices in a limited local area such as a home or office.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol."
+        ],
+        "answer": 0,
+        "explanation": "PAN and LAN: A PAN connects a person's nearby devices, while a LAN connects devices in a limited local area such as a home or office.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q077",
+        "question": "Which concept is illustrated by the following example: A phone connects to a wearable device while office computers form a LAN.",
+        "options": [
+          "ARPANET",
+          "NSFNET",
+          "Data communication components",
+          "PAN and LAN"
+        ],
+        "answer": 3,
+        "explanation": "A phone connects to a wearable device while office computers form a LAN. This illustrates PAN and LAN.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q078",
+        "question": "What is the main purpose of PAN and LAN?",
+        "options": [
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "The categories describe networks by their geographic reach and scale.",
+          "It demonstrated wide-area packet networking between research institutions."
+        ],
+        "answer": 2,
+        "explanation": "The categories describe networks by their geographic reach and scale.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q079",
+        "question": "Which statement about PAN and LAN is correct?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "A LAN normally covers a larger area than a PAN.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "A LAN normally covers a larger area than a PAN.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q080",
+        "question": "A learner is reviewing this case: A phone connects to a wearable device while office computers form a LAN. Which conclusion is most appropriate?",
+        "options": [
+          "A LAN normally covers a larger area than a PAN.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from PAN and LAN. A LAN normally covers a larger area than a PAN.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q081",
+        "question": "Which statement best defines MAN and WAN?",
+        "options": [
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "A MAN spans a metropolitan area, whereas a WAN links networks across large geographic regions."
+        ],
+        "answer": 3,
+        "explanation": "MAN and WAN: A MAN spans a metropolitan area, whereas a WAN links networks across large geographic regions.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q082",
+        "question": "Which concept is illustrated by the following example: A city-wide network is a MAN and an intercity corporate network is a WAN.",
+        "options": [
+          "NSFNET",
+          "Data communication components",
+          "MAN and WAN",
+          "ARPANET"
+        ],
+        "answer": 2,
+        "explanation": "A city-wide network is a MAN and an intercity corporate network is a WAN. This illustrates MAN and WAN.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q083",
+        "question": "What is the main purpose of MAN and WAN?",
+        "options": [
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "They extend connectivity beyond a single building at different scales.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth."
+        ],
+        "answer": 1,
+        "explanation": "They extend connectivity beyond a single building at different scales.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q084",
+        "question": "Which statement about MAN and WAN is correct?",
+        "options": [
+          "A WAN can interconnect multiple LANs over long distances.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "A WAN can interconnect multiple LANs over long distances.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q085",
+        "question": "A learner is reviewing this case: A city-wide network is a MAN and an intercity corporate network is a WAN. Which conclusion is most appropriate?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "A WAN can interconnect multiple LANs over long distances."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from MAN and WAN. A WAN can interconnect multiple LANs over long distances.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q086",
+        "question": "Which statement best defines Star topology?",
+        "options": [
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "In a star topology, each device connects to a central hub or switch.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet."
+        ],
+        "answer": 2,
+        "explanation": "Star topology: In a star topology, each device connects to a central hub or switch.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q087",
+        "question": "Which concept is illustrated by the following example: A lab's computers each have a separate cable to one central switch.",
+        "options": [
+          "Data communication components",
+          "Star topology",
+          "ARPANET",
+          "NSFNET"
+        ],
+        "answer": 1,
+        "explanation": "A lab's computers each have a separate cable to one central switch. This illustrates Star topology.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q088",
+        "question": "What is the main purpose of Star topology?",
+        "options": [
+          "It makes centralised connectivity and fault isolation straightforward.",
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange."
+        ],
+        "answer": 0,
+        "explanation": "It makes centralised connectivity and fault isolation straightforward.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q089",
+        "question": "Which statement about Star topology is correct?",
+        "options": [
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Failure of the central device can affect all attached devices."
+        ],
+        "answer": 3,
+        "explanation": "Failure of the central device can affect all attached devices.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q090",
+        "question": "A learner is reviewing this case: A lab's computers each have a separate cable to one central switch. Which conclusion is most appropriate?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "Failure of the central device can affect all attached devices.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Star topology. Failure of the central device can affect all attached devices.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q091",
+        "question": "Which statement best defines Bus topology?",
+        "options": [
+          "A data communication system includes sender, receiver, message, transmission medium and protocol.",
+          "In a bus topology, devices share a common backbone cable.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity."
+        ],
+        "answer": 1,
+        "explanation": "Bus topology: In a bus topology, devices share a common backbone cable.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q092",
+        "question": "Which concept is illustrated by the following example: Several computers are attached along one shared communication cable.",
+        "options": [
+          "Bus topology",
+          "ARPANET",
+          "NSFNET",
+          "Data communication components"
+        ],
+        "answer": 0,
+        "explanation": "Several computers are attached along one shared communication cable. This illustrates Bus topology.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q093",
+        "question": "What is the main purpose of Bus topology?",
+        "options": [
+          "It demonstrated wide-area packet networking between research institutions.",
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It uses a single main transmission path shared by connected devices."
+        ],
+        "answer": 3,
+        "explanation": "It uses a single main transmission path shared by connected devices.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q094",
+        "question": "Which statement about Bus topology is correct?",
+        "options": [
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication.",
+          "A fault in the backbone can disrupt the connected segment.",
+          "It was a foundational stage in the development of the Internet."
+        ],
+        "answer": 2,
+        "explanation": "A fault in the backbone can disrupt the connected segment.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q095",
+        "question": "A learner is reviewing this case: Several computers are attached along one shared communication cable. Which conclusion is most appropriate?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "A fault in the backbone can disrupt the connected segment.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Bus topology. A fault in the backbone can disrupt the connected segment.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs02q096",
+        "question": "Which statement best defines Tree topology?",
+        "options": [
+          "A tree topology arranges network segments hierarchically, combining branches from a root or backbone.",
+          "ARPANET was an early packet-switching research network and an important predecessor of the modern Internet.",
+          "NSFNET was a major academic and research backbone network that helped expand Internet connectivity.",
+          "A data communication system includes sender, receiver, message, transmission medium and protocol."
+        ],
+        "answer": 0,
+        "explanation": "Tree topology: A tree topology arranges network segments hierarchically, combining branches from a root or backbone.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs02q097",
+        "question": "Which concept is illustrated by the following example: A campus network connects departmental switches to distribution and core switches.",
+        "options": [
+          "ARPANET",
+          "NSFNET",
+          "Data communication components",
+          "Tree topology"
+        ],
+        "answer": 3,
+        "explanation": "A campus network connects departmental switches to distribution and core switches. This illustrates Tree topology.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q098",
+        "question": "What is the main purpose of Tree topology?",
+        "options": [
+          "It broadened academic networking and supported wider Internet growth.",
+          "They identify the endpoints, information, path and rules needed for data exchange.",
+          "It supports hierarchical expansion of a larger network.",
+          "It demonstrated wide-area packet networking between research institutions."
+        ],
+        "answer": 2,
+        "explanation": "It supports hierarchical expansion of a larger network.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs02q099",
+        "question": "Which statement about Tree topology is correct?",
+        "options": [
+          "All the components must operate compatibly for communication.",
+          "The structure provides branches that can be managed as separate segments.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks."
+        ],
+        "answer": 1,
+        "explanation": "The structure provides branches that can be managed as separate segments.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs02q100",
+        "question": "A learner is reviewing this case: A campus network connects departmental switches to distribution and core switches. Which conclusion is most appropriate?",
+        "options": [
+          "The structure provides branches that can be managed as separate segments.",
+          "It was a foundational stage in the development of the Internet.",
+          "Its expansion helped connect regional and campus networks.",
+          "All the components must operate compatibly for communication."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Tree topology. The structure provides branches that can be managed as separate segments.",
+        "difficulty": "Challenge"
+      }
+    ]
+  },
+  {
+    "chapter_no": 3,
+    "title": "Database Management",
+    "key": "database-management",
+    "questions": [
+      {
+        "id": "c12cs03q001",
+        "question": "Which statement best defines Database?",
+        "options": [
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A relation is a table in the relational model consisting of tuples over defined attributes.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases."
+        ],
+        "answer": 2,
+        "explanation": "Database: A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q002",
+        "question": "Which concept is illustrated by the following example: A school stores student, class and assessment records in a structured collection.",
+        "options": [
+          "Relation",
+          "Database",
+          "DBMS",
+          "Relational model"
+        ],
+        "answer": 1,
+        "explanation": "A school stores student, class and assessment records in a structured collection. This illustrates Database.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q003",
+        "question": "What is the main purpose of Database?",
+        "options": [
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It groups records of the same logical entity or subject."
+        ],
+        "answer": 0,
+        "explanation": "It supports reliable storage, retrieval, updating and sharing of related information.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q004",
+        "question": "Which statement about Database is correct?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "Each row represents a tuple and each column represents an attribute.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 3,
+        "explanation": "The organisation of data makes it easier to query and maintain records.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q005",
+        "question": "A learner is reviewing this case: A school stores student, class and assessment records in a structured collection. Which conclusion is most appropriate?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "Each row represents a tuple and each column represents an attribute.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Database. The organisation of data makes it easier to query and maintain records.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q006",
+        "question": "Which statement best defines DBMS?",
+        "options": [
+          "A relation is a table in the relational model consisting of tuples over defined attributes.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "The relational model represents data using relations or tables made of rows and columns."
+        ],
+        "answer": 1,
+        "explanation": "DBMS: A Database Management System is software used to define, create, query, update and control databases.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q007",
+        "question": "Which concept is illustrated by the following example: A school uses MySQL to manage student records and run SQL queries.",
+        "options": [
+          "DBMS",
+          "Database",
+          "Relational model",
+          "Relation"
+        ],
+        "answer": 0,
+        "explanation": "A school uses MySQL to manage student records and run SQL queries. This illustrates DBMS.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q008",
+        "question": "What is the main purpose of DBMS?",
+        "options": [
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It organises data into relations that can be linked through keys.",
+          "It groups records of the same logical entity or subject.",
+          "It provides tools for data definition, manipulation, security and controlled access."
+        ],
+        "answer": 3,
+        "explanation": "It provides tools for data definition, manipulation, security and controlled access.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q009",
+        "question": "Which statement about DBMS is correct?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "Each row represents a tuple and each column represents an attribute.",
+          "Applications interact with data through the DBMS.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "Applications interact with data through the DBMS.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q010",
+        "question": "A learner is reviewing this case: A school uses MySQL to manage student records and run SQL queries. Which conclusion is most appropriate?",
+        "options": [
+          "Each row represents a tuple and each column represents an attribute.",
+          "Applications interact with data through the DBMS.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from DBMS. Applications interact with data through the DBMS.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q011",
+        "question": "Which statement best defines Relational model?",
+        "options": [
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "A relation is a table in the relational model consisting of tuples over defined attributes."
+        ],
+        "answer": 0,
+        "explanation": "Relational model: The relational model represents data using relations or tables made of rows and columns.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q012",
+        "question": "Which concept is illustrated by the following example: A student table stores one student's details in each row and attributes in columns.",
+        "options": [
+          "Database",
+          "DBMS",
+          "Relation",
+          "Relational model"
+        ],
+        "answer": 3,
+        "explanation": "A student table stores one student's details in each row and attributes in columns. This illustrates Relational model.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q013",
+        "question": "What is the main purpose of Relational model?",
+        "options": [
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It groups records of the same logical entity or subject.",
+          "It organises data into relations that can be linked through keys.",
+          "It supports reliable storage, retrieval, updating and sharing of related information."
+        ],
+        "answer": 2,
+        "explanation": "It organises data into relations that can be linked through keys.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q014",
+        "question": "Which statement about Relational model is correct?",
+        "options": [
+          "Each row represents a tuple and each column represents an attribute.",
+          "Relations can be queried and combined using SQL.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "Relations can be queried and combined using SQL.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q015",
+        "question": "A learner is reviewing this case: A student table stores one student's details in each row and attributes in columns. Which conclusion is most appropriate?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Each row represents a tuple and each column represents an attribute."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Relational model. Relations can be queried and combined using SQL.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q016",
+        "question": "Which statement best defines Relation?",
+        "options": [
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A relation is a table in the relational model consisting of tuples over defined attributes."
+        ],
+        "answer": 3,
+        "explanation": "Relation: A relation is a table in the relational model consisting of tuples over defined attributes.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q017",
+        "question": "Which concept is illustrated by the following example: The STUDENT relation has columns StudentID, Name and Class.",
+        "options": [
+          "DBMS",
+          "Relational model",
+          "Relation",
+          "Database"
+        ],
+        "answer": 2,
+        "explanation": "The STUDENT relation has columns StudentID, Name and Class. This illustrates Relation.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q018",
+        "question": "What is the main purpose of Relation?",
+        "options": [
+          "It organises data into relations that can be linked through keys.",
+          "It groups records of the same logical entity or subject.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access."
+        ],
+        "answer": 1,
+        "explanation": "It groups records of the same logical entity or subject.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q019",
+        "question": "Which statement about Relation is correct?",
+        "options": [
+          "Each row represents a tuple and each column represents an attribute.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "Each row represents a tuple and each column represents an attribute.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q020",
+        "question": "A learner is reviewing this case: The STUDENT relation has columns StudentID, Name and Class. Which conclusion is most appropriate?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "Each row represents a tuple and each column represents an attribute."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Relation. Each row represents a tuple and each column represents an attribute.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q021",
+        "question": "Which statement best defines Tuple?",
+        "options": [
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A tuple is a row or record in a relation.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically."
+        ],
+        "answer": 2,
+        "explanation": "Tuple: A tuple is a row or record in a relation.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q022",
+        "question": "Which concept is illustrated by the following example: The row (104, 'Nila', 12) is one tuple in a student table.",
+        "options": [
+          "Relational model",
+          "Tuple",
+          "Database",
+          "DBMS"
+        ],
+        "answer": 1,
+        "explanation": "The row (104, 'Nila', 12) is one tuple in a student table. This illustrates Tuple.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q023",
+        "question": "What is the main purpose of Tuple?",
+        "options": [
+          "It represents one occurrence of the entity described by the table.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys."
+        ],
+        "answer": 0,
+        "explanation": "It represents one occurrence of the entity described by the table.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q024",
+        "question": "Which statement about Tuple is correct?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "A tuple contains values corresponding to the relation's attributes."
+        ],
+        "answer": 3,
+        "explanation": "A tuple contains values corresponding to the relation's attributes.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q025",
+        "question": "A learner is reviewing this case: The row (104, 'Nila', 12) is one tuple in a student table. Which conclusion is most appropriate?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "A tuple contains values corresponding to the relation's attributes.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Tuple. A tuple contains values corresponding to the relation's attributes.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q026",
+        "question": "Which statement best defines Attribute?",
+        "options": [
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "An attribute is a named column of a relation and represents a property of the entity.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases."
+        ],
+        "answer": 1,
+        "explanation": "Attribute: An attribute is a named column of a relation and represents a property of the entity.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q027",
+        "question": "Which concept is illustrated by the following example: StudentName is an attribute in a STUDENT table.",
+        "options": [
+          "Attribute",
+          "Database",
+          "DBMS",
+          "Relational model"
+        ],
+        "answer": 0,
+        "explanation": "StudentName is an attribute in a STUDENT table. This illustrates Attribute.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q028",
+        "question": "What is the main purpose of Attribute?",
+        "options": [
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It defines the kind of value stored in that column."
+        ],
+        "answer": 3,
+        "explanation": "It defines the kind of value stored in that column.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q029",
+        "question": "Which statement about Attribute is correct?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "An attribute has a domain that constrains its permissible values.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "An attribute has a domain that constrains its permissible values.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q030",
+        "question": "A learner is reviewing this case: StudentName is an attribute in a STUDENT table. Which conclusion is most appropriate?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "An attribute has a domain that constrains its permissible values.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Attribute. An attribute has a domain that constrains its permissible values.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q031",
+        "question": "Which statement best defines Domain?",
+        "options": [
+          "A domain is the set of permissible values for an attribute.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns."
+        ],
+        "answer": 0,
+        "explanation": "Domain: A domain is the set of permissible values for an attribute.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q032",
+        "question": "Which concept is illustrated by the following example: A Marks attribute may be restricted to integers from 0 through 100.",
+        "options": [
+          "Database",
+          "DBMS",
+          "Relational model",
+          "Domain"
+        ],
+        "answer": 3,
+        "explanation": "A Marks attribute may be restricted to integers from 0 through 100. This illustrates Domain.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q033",
+        "question": "What is the main purpose of Domain?",
+        "options": [
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It defines valid values for a field and helps maintain data consistency.",
+          "It supports reliable storage, retrieval, updating and sharing of related information."
+        ],
+        "answer": 2,
+        "explanation": "It defines valid values for a field and helps maintain data consistency.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q034",
+        "question": "Which statement about Domain is correct?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "A value outside the defined domain should be treated as invalid.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "A value outside the defined domain should be treated as invalid.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q035",
+        "question": "A learner is reviewing this case: A Marks attribute may be restricted to integers from 0 through 100. Which conclusion is most appropriate?",
+        "options": [
+          "A value outside the defined domain should be treated as invalid.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Domain. A value outside the defined domain should be treated as invalid.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q036",
+        "question": "Which statement best defines Degree and cardinality?",
+        "options": [
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "The degree of a relation is its number of attributes, while its cardinality is its number of tuples."
+        ],
+        "answer": 3,
+        "explanation": "Degree and cardinality: The degree of a relation is its number of attributes, while its cardinality is its number of tuples.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q037",
+        "question": "Which concept is illustrated by the following example: A table with five columns and 40 records has degree 5 and cardinality 40.",
+        "options": [
+          "DBMS",
+          "Relational model",
+          "Degree and cardinality",
+          "Database"
+        ],
+        "answer": 2,
+        "explanation": "A table with five columns and 40 records has degree 5 and cardinality 40. This illustrates Degree and cardinality.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q038",
+        "question": "What is the main purpose of Degree and cardinality?",
+        "options": [
+          "It organises data into relations that can be linked through keys.",
+          "They describe the column count and row count of a relation.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access."
+        ],
+        "answer": 1,
+        "explanation": "They describe the column count and row count of a relation.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q039",
+        "question": "Which statement about Degree and cardinality is correct?",
+        "options": [
+          "Adding a record changes cardinality, while adding a column changes degree.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "Adding a record changes cardinality, while adding a column changes degree.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q040",
+        "question": "A learner is reviewing this case: A table with five columns and 40 records has degree 5 and cardinality 40. Which conclusion is most appropriate?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "Adding a record changes cardinality, while adding a column changes degree."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from Degree and cardinality. Adding a record changes cardinality, while adding a column changes degree.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q041",
+        "question": "Which statement best defines Primary key?",
+        "options": [
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A primary key is the selected candidate key that uniquely identifies each tuple and cannot contain NULL.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically."
+        ],
+        "answer": 2,
+        "explanation": "Primary key: A primary key is the selected candidate key that uniquely identifies each tuple and cannot contain NULL.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q042",
+        "question": "Which concept is illustrated by the following example: StudentID uniquely identifies each row in a STUDENT table.",
+        "options": [
+          "Relational model",
+          "Primary key",
+          "Database",
+          "DBMS"
+        ],
+        "answer": 1,
+        "explanation": "StudentID uniquely identifies each row in a STUDENT table. This illustrates Primary key.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q043",
+        "question": "What is the main purpose of Primary key?",
+        "options": [
+          "It prevents ambiguity when a particular record must be selected or referenced.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys."
+        ],
+        "answer": 0,
+        "explanation": "It prevents ambiguity when a particular record must be selected or referenced.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q044",
+        "question": "Which statement about Primary key is correct?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "A primary key value must be unique and not NULL."
+        ],
+        "answer": 3,
+        "explanation": "A primary key value must be unique and not NULL.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q045",
+        "question": "A learner is reviewing this case: StudentID uniquely identifies each row in a STUDENT table. Which conclusion is most appropriate?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "A primary key value must be unique and not NULL.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from Primary key. A primary key value must be unique and not NULL.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q046",
+        "question": "Which statement best defines Foreign key?",
+        "options": [
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A foreign key is an attribute or set of attributes that references a candidate key, usually the primary key, in another or the same relation.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases."
+        ],
+        "answer": 1,
+        "explanation": "Foreign key: A foreign key is an attribute or set of attributes that references a candidate key, usually the primary key, in another or the same relation.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q047",
+        "question": "Which concept is illustrated by the following example: ClassID in STUDENT refers to ClassID in CLASS.",
+        "options": [
+          "Foreign key",
+          "Database",
+          "DBMS",
+          "Relational model"
+        ],
+        "answer": 0,
+        "explanation": "ClassID in STUDENT refers to ClassID in CLASS. This illustrates Foreign key.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q048",
+        "question": "What is the main purpose of Foreign key?",
+        "options": [
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It establishes a link between related tables and supports referential integrity."
+        ],
+        "answer": 3,
+        "explanation": "It establishes a link between related tables and supports referential integrity.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q049",
+        "question": "Which statement about Foreign key is correct?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "A foreign key value must satisfy the database's referential-integrity rules.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "A foreign key value must satisfy the database's referential-integrity rules.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q050",
+        "question": "A learner is reviewing this case: ClassID in STUDENT refers to ClassID in CLASS. Which conclusion is most appropriate?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "A foreign key value must satisfy the database's referential-integrity rules.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from Foreign key. A foreign key value must satisfy the database's referential-integrity rules.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q051",
+        "question": "Which statement best defines Candidate key?",
+        "options": [
+          "A candidate key is a minimal set of attributes that can uniquely identify each tuple.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns."
+        ],
+        "answer": 0,
+        "explanation": "Candidate key: A candidate key is a minimal set of attributes that can uniquely identify each tuple.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q052",
+        "question": "Which concept is illustrated by the following example: Both RollNumber and AdmissionNumber may independently identify each student.",
+        "options": [
+          "Database",
+          "DBMS",
+          "Relational model",
+          "Candidate key"
+        ],
+        "answer": 3,
+        "explanation": "Both RollNumber and AdmissionNumber may independently identify each student. This illustrates Candidate key.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q053",
+        "question": "What is the main purpose of Candidate key?",
+        "options": [
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It identifies possible minimal unique identifiers from which a primary key can be chosen.",
+          "It supports reliable storage, retrieval, updating and sharing of related information."
+        ],
+        "answer": 2,
+        "explanation": "It identifies possible minimal unique identifiers from which a primary key can be chosen.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q054",
+        "question": "Which statement about Candidate key is correct?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "A candidate key is unique and has no unnecessary attribute.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "A candidate key is unique and has no unnecessary attribute.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q055",
+        "question": "A learner is reviewing this case: Both RollNumber and AdmissionNumber may independently identify each student. Which conclusion is most appropriate?",
+        "options": [
+          "A candidate key is unique and has no unnecessary attribute.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Candidate key. A candidate key is unique and has no unnecessary attribute.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q056",
+        "question": "Which statement best defines DDL?",
+        "options": [
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "Data Definition Language commands define or modify database structures, such as CREATE, ALTER and DROP."
+        ],
+        "answer": 3,
+        "explanation": "DDL: Data Definition Language commands define or modify database structures, such as CREATE, ALTER and DROP.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q057",
+        "question": "Which concept is illustrated by the following example: A developer uses CREATE TABLE to define a new table.",
+        "options": [
+          "DBMS",
+          "Relational model",
+          "DDL",
+          "Database"
+        ],
+        "answer": 2,
+        "explanation": "A developer uses CREATE TABLE to define a new table. This illustrates DDL.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q058",
+        "question": "What is the main purpose of DDL?",
+        "options": [
+          "It organises data into relations that can be linked through keys.",
+          "It manages the schema and database objects rather than individual row values.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access."
+        ],
+        "answer": 1,
+        "explanation": "It manages the schema and database objects rather than individual row values.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q059",
+        "question": "Which statement about DDL is correct?",
+        "options": [
+          "DDL changes the structure or definition of database objects.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "DDL changes the structure or definition of database objects.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q060",
+        "question": "A learner is reviewing this case: A developer uses CREATE TABLE to define a new table. Which conclusion is most appropriate?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "DDL changes the structure or definition of database objects."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from DDL. DDL changes the structure or definition of database objects.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q061",
+        "question": "Which statement best defines DML?",
+        "options": [
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "Data Manipulation Language commands insert, update, delete and retrieve table data.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically."
+        ],
+        "answer": 2,
+        "explanation": "DML: Data Manipulation Language commands insert, update, delete and retrieve table data.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q062",
+        "question": "Which concept is illustrated by the following example: An application uses INSERT to add a new student record.",
+        "options": [
+          "Relational model",
+          "DML",
+          "Database",
+          "DBMS"
+        ],
+        "answer": 1,
+        "explanation": "An application uses INSERT to add a new student record. This illustrates DML.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q063",
+        "question": "What is the main purpose of DML?",
+        "options": [
+          "It works with the data stored within database objects.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys."
+        ],
+        "answer": 0,
+        "explanation": "It works with the data stored within database objects.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q064",
+        "question": "Which statement about DML is correct?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "DML operations change or retrieve row values without necessarily changing the table definition."
+        ],
+        "answer": 3,
+        "explanation": "DML operations change or retrieve row values without necessarily changing the table definition.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q065",
+        "question": "A learner is reviewing this case: An application uses INSERT to add a new student record. Which conclusion is most appropriate?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "DML operations change or retrieve row values without necessarily changing the table definition.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from DML. DML operations change or retrieve row values without necessarily changing the table definition.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q066",
+        "question": "Which statement best defines SQL data type?",
+        "options": [
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "A SQL data type specifies the kind of values a column can store, such as INTEGER, VARCHAR or DATE.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases."
+        ],
+        "answer": 1,
+        "explanation": "SQL data type: A SQL data type specifies the kind of values a column can store, such as INTEGER, VARCHAR or DATE.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q067",
+        "question": "Which concept is illustrated by the following example: A StudentName column uses VARCHAR while DateOfBirth uses DATE.",
+        "options": [
+          "SQL data type",
+          "Database",
+          "DBMS",
+          "Relational model"
+        ],
+        "answer": 0,
+        "explanation": "A StudentName column uses VARCHAR while DateOfBirth uses DATE. This illustrates SQL data type.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q068",
+        "question": "What is the main purpose of SQL data type?",
+        "options": [
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It defines valid value representation and influences storage and operations."
+        ],
+        "answer": 3,
+        "explanation": "It defines valid value representation and influences storage and operations.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q069",
+        "question": "Which statement about SQL data type is correct?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "Choosing an appropriate type helps prevent invalid data.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "Choosing an appropriate type helps prevent invalid data.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q070",
+        "question": "A learner is reviewing this case: A StudentName column uses VARCHAR while DateOfBirth uses DATE. Which conclusion is most appropriate?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "Choosing an appropriate type helps prevent invalid data.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from SQL data type. Choosing an appropriate type helps prevent invalid data.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q071",
+        "question": "Which statement best defines Integrity constraint?",
+        "options": [
+          "An integrity constraint is a rule applied to database data, such as NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY or CHECK.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns."
+        ],
+        "answer": 0,
+        "explanation": "Integrity constraint: An integrity constraint is a rule applied to database data, such as NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY or CHECK.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q072",
+        "question": "Which concept is illustrated by the following example: A CHECK constraint restricts an age field to non-negative values.",
+        "options": [
+          "Database",
+          "DBMS",
+          "Relational model",
+          "Integrity constraint"
+        ],
+        "answer": 3,
+        "explanation": "A CHECK constraint restricts an age field to non-negative values. This illustrates Integrity constraint.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q073",
+        "question": "What is the main purpose of Integrity constraint?",
+        "options": [
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It protects correctness and consistency of stored data.",
+          "It supports reliable storage, retrieval, updating and sharing of related information."
+        ],
+        "answer": 2,
+        "explanation": "It protects correctness and consistency of stored data.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q074",
+        "question": "Which statement about Integrity constraint is correct?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "The DBMS rejects changes that violate applicable constraints.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "The DBMS rejects changes that violate applicable constraints.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q075",
+        "question": "A learner is reviewing this case: A CHECK constraint restricts an age field to non-negative values. Which conclusion is most appropriate?",
+        "options": [
+          "The DBMS rejects changes that violate applicable constraints.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from Integrity constraint. The DBMS rejects changes that violate applicable constraints.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q076",
+        "question": "Which statement best defines CREATE and ALTER?",
+        "options": [
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "CREATE defines a new database object, while ALTER changes the structure of an existing object."
+        ],
+        "answer": 3,
+        "explanation": "CREATE and ALTER: CREATE defines a new database object, while ALTER changes the structure of an existing object.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q077",
+        "question": "Which concept is illustrated by the following example: CREATE TABLE makes a table and ALTER TABLE adds a column.",
+        "options": [
+          "DBMS",
+          "Relational model",
+          "CREATE and ALTER",
+          "Database"
+        ],
+        "answer": 2,
+        "explanation": "CREATE TABLE makes a table and ALTER TABLE adds a column. This illustrates CREATE and ALTER.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q078",
+        "question": "What is the main purpose of CREATE and ALTER?",
+        "options": [
+          "It organises data into relations that can be linked through keys.",
+          "They establish or modify the database schema.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access."
+        ],
+        "answer": 1,
+        "explanation": "They establish or modify the database schema.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q079",
+        "question": "Which statement about CREATE and ALTER is correct?",
+        "options": [
+          "ALTER operates on an existing object whereas CREATE introduces an object.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "ALTER operates on an existing object whereas CREATE introduces an object.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q080",
+        "question": "A learner is reviewing this case: CREATE TABLE makes a table and ALTER TABLE adds a column. Which conclusion is most appropriate?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "ALTER operates on an existing object whereas CREATE introduces an object."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from CREATE and ALTER. ALTER operates on an existing object whereas CREATE introduces an object.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q081",
+        "question": "Which statement best defines INSERT and UPDATE?",
+        "options": [
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "INSERT adds new row data, while UPDATE changes values in existing rows.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically."
+        ],
+        "answer": 2,
+        "explanation": "INSERT and UPDATE: INSERT adds new row data, while UPDATE changes values in existing rows.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q082",
+        "question": "Which concept is illustrated by the following example: INSERT adds a new student and UPDATE changes the class of an existing student.",
+        "options": [
+          "Relational model",
+          "INSERT and UPDATE",
+          "Database",
+          "DBMS"
+        ],
+        "answer": 1,
+        "explanation": "INSERT adds a new student and UPDATE changes the class of an existing student. This illustrates INSERT and UPDATE.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q083",
+        "question": "What is the main purpose of INSERT and UPDATE?",
+        "options": [
+          "They maintain table contents by adding records or modifying selected records.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys."
+        ],
+        "answer": 0,
+        "explanation": "They maintain table contents by adding records or modifying selected records.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q084",
+        "question": "Which statement about INSERT and UPDATE is correct?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "An UPDATE should use a suitable WHERE condition when only selected rows are intended."
+        ],
+        "answer": 3,
+        "explanation": "An UPDATE should use a suitable WHERE condition when only selected rows are intended.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q085",
+        "question": "A learner is reviewing this case: INSERT adds a new student and UPDATE changes the class of an existing student. Which conclusion is most appropriate?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "An UPDATE should use a suitable WHERE condition when only selected rows are intended.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "The correct interpretation follows from INSERT and UPDATE. An UPDATE should use a suitable WHERE condition when only selected rows are intended.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q086",
+        "question": "Which statement best defines DELETE?",
+        "options": [
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "DELETE removes selected rows from a table and can use a WHERE condition to limit which rows are affected.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases."
+        ],
+        "answer": 1,
+        "explanation": "DELETE: DELETE removes selected rows from a table and can use a WHERE condition to limit which rows are affected.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q087",
+        "question": "Which concept is illustrated by the following example: DELETE FROM STUDENT WHERE StudentID=104 removes the specified row.",
+        "options": [
+          "DELETE",
+          "Database",
+          "DBMS",
+          "Relational model"
+        ],
+        "answer": 0,
+        "explanation": "DELETE FROM STUDENT WHERE StudentID=104 removes the specified row. This illustrates DELETE.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q088",
+        "question": "What is the main purpose of DELETE?",
+        "options": [
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "It removes records while leaving the table definition in place."
+        ],
+        "answer": 3,
+        "explanation": "It removes records while leaving the table definition in place.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q089",
+        "question": "Which statement about DELETE is correct?",
+        "options": [
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "Without a WHERE condition, DELETE can remove all rows from a table.",
+          "The organisation of data makes it easier to query and maintain records."
+        ],
+        "answer": 2,
+        "explanation": "Without a WHERE condition, DELETE can remove all rows from a table.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q090",
+        "question": "A learner is reviewing this case: DELETE FROM STUDENT WHERE StudentID=104 removes the specified row. Which conclusion is most appropriate?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "Without a WHERE condition, DELETE can remove all rows from a table.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "The correct interpretation follows from DELETE. Without a WHERE condition, DELETE can remove all rows from a table.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q091",
+        "question": "Which statement best defines SELECT and WHERE?",
+        "options": [
+          "SELECT retrieves columns or expressions, while WHERE filters rows according to a condition.",
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns."
+        ],
+        "answer": 0,
+        "explanation": "SELECT and WHERE: SELECT retrieves columns or expressions, while WHERE filters rows according to a condition.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q092",
+        "question": "Which concept is illustrated by the following example: SELECT Name FROM STUDENT WHERE Class=12 returns names of Class 12 students.",
+        "options": [
+          "Database",
+          "DBMS",
+          "Relational model",
+          "SELECT and WHERE"
+        ],
+        "answer": 3,
+        "explanation": "SELECT Name FROM STUDENT WHERE Class=12 returns names of Class 12 students. This illustrates SELECT and WHERE.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q093",
+        "question": "What is the main purpose of SELECT and WHERE?",
+        "options": [
+          "It provides tools for data definition, manipulation, security and controlled access.",
+          "It organises data into relations that can be linked through keys.",
+          "They retrieve a result set containing only the requested data.",
+          "It supports reliable storage, retrieval, updating and sharing of related information."
+        ],
+        "answer": 2,
+        "explanation": "They retrieve a result set containing only the requested data.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q094",
+        "question": "Which statement about SELECT and WHERE is correct?",
+        "options": [
+          "Relations can be queried and combined using SQL.",
+          "WHERE is used to filter rows before the result is returned.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS."
+        ],
+        "answer": 1,
+        "explanation": "WHERE is used to filter rows before the result is returned.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q095",
+        "question": "A learner is reviewing this case: SELECT Name FROM STUDENT WHERE Class=12 returns names of Class 12 students. Which conclusion is most appropriate?",
+        "options": [
+          "WHERE is used to filter rows before the result is returned.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "The correct interpretation follows from SELECT and WHERE. WHERE is used to filter rows before the result is returned.",
+        "difficulty": "Challenge"
+      },
+      {
+        "id": "c12cs03q096",
+        "question": "Which statement best defines ORDER BY?",
+        "options": [
+          "A database is an organised collection of related data that can be stored, accessed and managed systematically.",
+          "A Database Management System is software used to define, create, query, update and control databases.",
+          "The relational model represents data using relations or tables made of rows and columns.",
+          "ORDER BY sorts rows in a query result by one or more expressions, ascending by default or descending with DESC."
+        ],
+        "answer": 3,
+        "explanation": "ORDER BY: ORDER BY sorts rows in a query result by one or more expressions, ascending by default or descending with DESC.",
+        "difficulty": "Easy"
+      },
+      {
+        "id": "c12cs03q097",
+        "question": "Which concept is illustrated by the following example: ORDER BY Marks DESC lists the highest marks first.",
+        "options": [
+          "DBMS",
+          "Relational model",
+          "ORDER BY",
+          "Database"
+        ],
+        "answer": 2,
+        "explanation": "ORDER BY Marks DESC lists the highest marks first. This illustrates ORDER BY.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q098",
+        "question": "What is the main purpose of ORDER BY?",
+        "options": [
+          "It organises data into relations that can be linked through keys.",
+          "It presents query results in a specified sequence.",
+          "It supports reliable storage, retrieval, updating and sharing of related information.",
+          "It provides tools for data definition, manipulation, security and controlled access."
+        ],
+        "answer": 1,
+        "explanation": "It presents query results in a specified sequence.",
+        "difficulty": "Medium"
+      },
+      {
+        "id": "c12cs03q099",
+        "question": "Which statement about ORDER BY is correct?",
+        "options": [
+          "ORDER BY affects result display order and does not redefine the table schema.",
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL."
+        ],
+        "answer": 0,
+        "explanation": "ORDER BY affects result display order and does not redefine the table schema.",
+        "difficulty": "Hard"
+      },
+      {
+        "id": "c12cs03q100",
+        "question": "A learner is reviewing this case: ORDER BY Marks DESC lists the highest marks first. Which conclusion is most appropriate?",
+        "options": [
+          "The organisation of data makes it easier to query and maintain records.",
+          "Applications interact with data through the DBMS.",
+          "Relations can be queried and combined using SQL.",
+          "ORDER BY affects result display order and does not redefine the table schema."
+        ],
+        "answer": 3,
+        "explanation": "The correct interpretation follows from ORDER BY. ORDER BY affects result display order and does not redefine the table schema.",
+        "difficulty": "Challenge"
+      }
+    ]
+  }
+]
