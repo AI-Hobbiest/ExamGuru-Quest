@@ -19,14 +19,11 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
   const shellCss=document.querySelector('link[href*="css/app-shell.css"]');
   if(shellCss)shellCss.href="./css/app-shell.css?v=20261203-udbhava-signature-v1";
   else{const shellLink=document.createElement("link");shellLink.rel="stylesheet";shellLink.href="./css/app-shell.css?v=20261119-iam-v1";document.head.appendChild(shellLink);}
-  /* Load the shared Quest 2.0 light theme after legacy/page-local styles. */
-  const softThemeId="c10SoftSpectrumTheme";
-  if(!document.getElementById(softThemeId)){
-    const themeLink=document.createElement("link");
-    themeLink.id=softThemeId;themeLink.rel="stylesheet";
-    themeLink.href="./css/theme-soft-spectrum.css?v=udbhava-modules-v1";
-    document.head.appendChild(themeLink);
-  }
+  /* Retire the old lavender theme layers from static page heads. */
+  document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>{
+    const href=link.getAttribute("href")||"";
+    if(/(?:^|\/)theme-(?:roles(?:-v2)?|soft-spectrum)\.css(?:\?|$)/i.test(href))link.remove();
+  });
   /* Udbhava Signature is layered after legacy page styles and the shared base theme. */
   const signatureThemeId="udbhavaSignatureTheme";
   if(!document.getElementById(signatureThemeId)){
@@ -64,6 +61,18 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
   if(learnerDashboardRoutes.includes(signatureRouteFile)){
     loadSignatureRouteStyle("udbhavaSignatureDashboardTheme","./css/udbhava-signature-dashboard.css?v=20261206-dashboard-signature-v1");
   }
+  /* Canonical final layer across Learn, Campus, AI, Studio and Admin. */
+  const signatureSystemId="udbhavaSignatureSystem";
+  const ensureSignatureSystemStyle=()=>{
+    let link=document.getElementById(signatureSystemId);
+    if(!link){
+      link=document.createElement("link");link.id=signatureSystemId;link.rel="stylesheet";
+      link.href="./css/udbhava-signature-system.css?v=20261208-no-lavender-v1";
+      document.head.appendChild(link);
+    }
+    return link;
+  };
+  ensureSignatureSystemStyle();
   const themeColor=document.querySelector('meta[name="theme-color"]');
   const themeStorageKey="examguru_theme_preference_v1";
   function readThemePreference(){
@@ -79,7 +88,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     const dark=mode==="dark";
     document.documentElement.classList.toggle("eg-theme-dark",dark);
     if(document.body)document.body.classList.toggle("eg-theme-dark",dark);
-    if(themeColor)themeColor.setAttribute("content",dark?"#1C2030":"#F8F6EF");
+    if(themeColor)themeColor.setAttribute("content",dark?"#17231F":"#F4F7F4");
     if(persist){try{browserStorage.setItem(themeStorageKey,dark?"dark":"light");}catch(_){}}
     const button=document.getElementById("c10ThemeToggle");
     if(button)updateThemeButton(button,dark);
@@ -353,6 +362,9 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
           aiTheme.href=new URL("./css/udbhava-signature-ai.css?v=20261206-signature-polish-v1",assistantAssetBase).href;
           document.head.appendChild(aiTheme);
         }
+        /* Keep the canonical system after the assistant skin, which loads later. */
+        const signatureSystem=document.getElementById(signatureSystemId);
+        if(signatureSystem)document.head.appendChild(signatureSystem);
       };
       const loadScript=(id,path)=>{
         const existing=document.getElementById(id);
