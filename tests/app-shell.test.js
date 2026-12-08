@@ -180,7 +180,7 @@ assert.ok(deployWorkflow.includes("cp css/theme-soft-spectrum.css _site/css/them
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature.css _site/css/udbhava-signature.css")&&deployWorkflow.includes("'css/udbhava-signature.css'"),"Pages deployment copies and verifies the Udbhava Signature stylesheet");
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature-dashboard.css _site/css/udbhava-signature-dashboard.css")&&deployWorkflow.includes("'css/udbhava-signature-dashboard.css'"),"Pages deployment packages and verifies the dedicated learner dashboard Signature stylesheet");
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature-campus.css _site/css/udbhava-signature-campus.css")&&deployWorkflow.includes("'css/udbhava-signature-campus.css'")&&deployWorkflow.includes("cp css/udbhava-signature-ai.css _site/css/udbhava-signature-ai.css")&&deployWorkflow.includes("'css/udbhava-signature-ai.css'"),"Pages deployment packages and verifies both Phase 3 Campus and Phase 4 AI presentation layers");
-assert.ok(deployWorkflow.includes("app-shell.js?v=20261206-udbhava-signature-polish-v1"),"Pages build refreshes the shared-shell cache on every published route");
+assert.ok(deployWorkflow.includes("app-shell.js?v=20261208-gaya-demo-v1"),"Pages build refreshes the shared-shell cache on every published route");
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css")&&deployWorkflow.includes("'css/udbhava-signature-studio.css'")&&deployWorkflow.includes("cp css/udbhava-signature-admin.css _site/css/udbhava-signature-admin.css")&&deployWorkflow.includes("'css/udbhava-signature-admin.css'"),"Pages deployment packages and verifies Phase 5 Studio and Phase 6 Admin stylesheets");
 for(const [name,html,theme] of [["homepage",homepage,"c10-theme-quest"],["practice",practice,"c10-theme-quest"],["profile",profile,"c10-theme-quest"],["dashboard",dashboard,"c10-theme-quest"],["learning",learning,"c10-theme-quest"],["study",study,"c10-theme-quest"],["admin",admin,"c10-theme-admin"]]){
  assert.ok(/\.\/css\/theme-roles-v2\.css\?v=quest\d+/.test(html),name+" loads a versioned role-specific theme");
@@ -204,7 +204,7 @@ assert.ok(nav.includes('const studioSignatureRoutes=["admin.html","competitive-e
 assert.ok(nav.includes('const learnerDashboardRoutes=["dashboard.html"]')&&nav.includes('udbhava-signature-dashboard.css?v=20261206-dashboard-signature-v1'),"Learner dashboard loads its dedicated Signature layer only on the dashboard route");
 assert.ok(!dashboard.includes('class="dash-panel-head eg-surface"'),"Dashboard panel headings must not render as nested bordered surfaces");
 for(const [name,html] of [["homepage",homepage],["dashboard",dashboard],["practice",practice],["study",study],["learning",learning],["parent",parentPage],["profile",profile],["exam practice",examPractice]]){
- assert.ok(html.includes("app-shell.js?v=20261203-udbhava-signature-phase1-2-v1"),name+" loads the refreshed shared shell");
+ assert.ok(html.includes("app-shell.js?v=20261208-gaya-demo-v1"),name+" loads the refreshed shared shell");
  assert.ok(html.includes('content="#F8F6EF"'),name+" uses the Udbhava light browser theme colour");
 }
 assert.ok(homepage.includes("<title>Sign in | Udbhava</title>")&&dashboard.includes("Udbhava")&&practice.includes("Udbhava"),"Phase 1 and 2 entry screens retain Udbhava product naming");

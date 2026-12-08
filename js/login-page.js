@@ -12,7 +12,9 @@
   const status=document.getElementById("loginStatus");
   const say=(message,type="")=>{status.textContent=message;status.className="login-status"+(type?" "+type:"");};
   function hasStudentSession(){try{return !!JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null")?.username;}catch(_){return false;}}
-  if(hasStudentSession()&&window.C10StudentAuth){
+  const activeDemoSession=window.C10DemoAccountAuth?.currentSession?.();
+  if(activeDemoSession)location.replace(activeDemoSession.role==="student"?"./dashboard.html":"./institution-operations.html");
+  if(!activeDemoSession&&hasStudentSession()&&window.C10StudentAuth){
     window.C10StudentAuth.restoreSession().then(account=>{if(account)location.replace(account.role==="parent"?"./parent.html":String(account.classId||"").toUpperCase()==="CLAT"?"./clat-dashboard.html":"./dashboard.html");});
   }
   form.addEventListener("submit",async event=>{
@@ -20,6 +22,15 @@
     if(!form.reportValidity())return;
     submit.disabled=true;submit.textContent="Signing in…";
     try{
+      if(window.C10DemoAccountAuth){
+        const demoResult=await window.C10DemoAccountAuth.login(username.value,password.value);
+        if(demoResult){
+          password.value="";
+          say("Demo sign-in successful. Opening your workspace…","success");
+          location.assign(demoResult.destination);
+          return;
+        }
+      }
       if(window.C10Api&&window.C10Api.isConfigured()){
         window.C10Api.studentLoginPage();
         return;
@@ -64,6 +75,8 @@
     }finally{adminSubmit.disabled=false;}
   });
   const params=new URLSearchParams(location.search);
-  if(params.get("admin")==="login-required")say("Please sign in with the administrator account to open the Admin Workspace.","error");
+  const demoExpiredNotice=sessionStorage.getItem("udbhava_demo_expired_notice_v1")==="true";
+  if(params.get("demo")==="expired"||demoExpiredNotice){sessionStorage.removeItem("udbhava_demo_expired_notice_v1");say("The 7-day Gaya College demo access has expired. Please request fresh demo access.","error");}
+  else if(params.get("admin")==="login-required")say("Please sign in with the administrator account to open the Admin Workspace.","error");
 
 })();
