@@ -19,6 +19,18 @@ const local={institutionId:"INST-A",banks:[{bankId:"B1",name:"School Science",co
 assert.equal(m.institutionDocs(local,auth).length,2);assert.equal(m.institutionDocs({...local,institutionId:"INST-B"},auth).length,0);assert.equal(m.institutionDocs(local,{...auth,contentClassId:"10"}).length,0);const teacher={role:"institution",institutionRole:"teacher",institutionId:"INST-A",assignedClassIds:["6"]};assert.equal(m.institutionDocs(local,teacher).length,2);assert.equal(m.institutionDocs(local,{...teacher,assignedClassIds:["10"]}).length,0);assert.equal(m.institutionDocs(local,{...teacher,assignedClassIds:[]}).length,0);assert.equal(m.bankSources(classes,"Science",teacher,ent,null).length,2);assert.equal(m.bankSources(classes,"Science",{...teacher,assignedClassIds:[]},ent,null).length,0);
 assert.equal(m.countBankQuestions([{questions:[{},{}]},{questions:[{}]}]),3);
 assert.equal(m.classifyIntent("How can u help me?"),"help");
+assert.deepEqual(Array.from(m.inferSubjects("What is photosynthesis?")),["science"]);
+assert.deepEqual(Array.from(m.inferSubjects("How do fractions work?")),["mathematics"]);
+assert.deepEqual(Array.from(m.inferSubjects("Explain nouns and verbs")),["english"]);
+assert.deepEqual(Array.from(m.inferSubjects("What is democracy?")),["social-science"]);
+assert.equal(m.classifyIntent("What is Udbhava AI?"),"help");
+assert.equal(m.classifyIntent("Who are you?"),"help");
+const quickManifest=JSON.parse(fs.readFileSync("data/knowledge-base.json","utf8"));
+const quickIndex=m.buildIndex(null,quickManifest,{role:"student",classId:"6"},null);
+const photoMatches=m.search(quickIndex,"What is photosynthesis?",3);
+assert.ok(photoMatches.some(x=>x.id==="science-photosynthesis-basics"));
+assert.ok(m.answer(photoMatches,"What is photosynthesis?",m.resolveProfile({role:"student",classId:"6"})).text.toLowerCase().includes("chlorophyll"));
+
 assert.equal(m.classifyIntent("How many subjects our institution we have?"),"subject-count");
 assert.equal(m.classifyIntent("Do we have MCQs for Mathematics?"),"subject-availability");
 assert.equal(m.classifyIntent("How about English?"),"subject-availability");
@@ -47,10 +59,10 @@ assert.ok(runtime.includes("I won’t guess."));
 assert.ok(!runtime.includes("String(err?.message||\"\""));assert.ok(!/cloudflare|supabase|firebase/i.test(runtime));
 
 const shell=fs.readFileSync("js/app-shell.js","utf8");
-assert.ok(shell.includes("knowledge-assistant-model.js?v=20261122-m8-loader-v13"));
-assert.ok(shell.includes("knowledge-assistant.js?v=20261122-m8-loader-v13"));
-assert.ok(shell.includes("knowledge-assistant.css?v=20261122-m8-loader-v13"));
-assert.ok(shell.includes("udbhava-signature-ai.css?v=20261206-signature-polish-v1")&&shell.includes("data-eg-knowledge-assistant-signature-css"),"Phase 4 loads the Udbhava AI Signature layer after its base assistant stylesheet");
+assert.ok(shell.includes("knowledge-assistant-model.js?v=20261208-role-aware-retrieval-v1"));
+assert.ok(shell.includes("knowledge-assistant.js?v=20261208-role-aware-retrieval-v1"));
+assert.ok(shell.includes("knowledge-assistant.css?v=20261208-role-aware-retrieval-v1"));
+assert.ok(shell.includes("udbhava-signature-ai.css?v=20261208-indigo-ai-v1")&&shell.includes("data-eg-knowledge-assistant-signature-css"),"Phase 4 loads the Udbhava AI Signature layer after its base assistant stylesheet");
 const aiSignature=fs.readFileSync("css/udbhava-signature-ai.css","utf8");
 assert.ok(aiSignature.includes(".eg-ka-messages")&&aiSignature.includes(".eg-ka-input")&&aiSignature.includes(".eg-ka-source"),"AI Signature styles preserve the existing assistant message, input and source-link components");
 const adminShellVersion="app-shell.js?v=20261203-hod-dual-workspace-v1";
@@ -62,3 +74,7 @@ assert.ok(fs.readFileSync("institution-operations.html","utf8").includes(institu
 assert.ok(fs.readFileSync("teacher-workspace.html","utf8").includes(institutionShellVersion));
 assert.ok(fs.readFileSync("teacher-workspace.html","utf8").includes("teacher-workspace.js?v=20261203-membership-scope-v1"));
 console.log("M8 entitlement, tenant-scope and cache-busted assistant tests passed.");
+assert.ok(runtime.includes("const jsonRequests=new Map()")&&runtime.includes("AbortController")&&runtime.includes("10000"),"assistant caches published JSON requests and bounds fetch wait time");
+assert.ok(runtime.includes("quickMatches=model.search(docs,query,2)")&&runtime.includes(".slice(0,6)"),"assistant searches quick answers before retrieving a bounded set of relevant question banks");
+assert.ok(runtime.includes("eg-ka-loading")&&runtime.includes("profile?.greeting"),"assistant shows a role-aware greeting and visible loading feedback");
+assert.ok(quickManifest.resources.length>=8,"published knowledge manifest contains starter answers for basic questions");
