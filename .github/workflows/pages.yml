@@ -1,4 +1,4 @@
-name: Deploy ExamGuru Quest to GitHub Pages
+name: Deploy UDBHAVA to GitHub Pages
 # Content-only commits also publish the latest static study-library catalogue.
 
 on:
@@ -875,10 +875,10 @@ jobs:
             exit 1
           fi
           git -C _staging init
-          git -C _staging config user.name "ExamGuru Deployment"
-          git -C _staging config user.email "examguru-deploy[bot]@users.noreply.github.com"
+          git -C _staging config user.name "UDBHAVA Deployment"
+          git -C _staging config user.email "udbhava-deploy[bot]@users.noreply.github.com"
           git -C _staging add --all
-          git -C _staging commit -m "Deploy ExamGuru Quest staging build ${GITHUB_SHA}"
+          git -C _staging commit -m "Deploy UDBHAVA staging build ${GITHUB_SHA}"
           git -C _staging branch -M main
           staging_repository="${STAGING_REPOSITORY:-AI-Hobbiest/ExamGuru-Quest-Site}"
           if [[ ! "$staging_repository" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]]; then
