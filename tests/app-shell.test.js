@@ -185,7 +185,11 @@ assert.ok(deployWorkflow.includes("cp css/udbhava-signature-campus.css _site/css
 assert.ok(deployWorkflow.includes("app-shell.js?v=20261208-ivory-sage-indigo-v2"),"Pages build refreshes the shared-shell cache on every published route");
 assert.ok(deployWorkflow.includes("cp css/udbhava-signature-studio.css _site/css/udbhava-signature-studio.css")&&deployWorkflow.includes("'css/udbhava-signature-studio.css'")&&deployWorkflow.includes("cp css/udbhava-signature-admin.css _site/css/udbhava-signature-admin.css")&&deployWorkflow.includes("'css/udbhava-signature-admin.css'"),"Pages deployment packages and verifies Phase 5 Studio and Phase 6 Admin stylesheets");
 for(const [name,html,theme] of [["homepage",homepage,"c10-theme-quest"],["practice",practice,"c10-theme-quest"],["profile",profile,"c10-theme-quest"],["dashboard",dashboard,"c10-theme-quest"],["learning",learning,"c10-theme-quest"],["study",study,"c10-theme-quest"],["admin",admin,"c10-theme-admin"]]){
- assert.ok(/\.\/css\/theme-roles-v2\.css\?v=quest\d+/.test(html),name+" loads a versioned role-specific theme");
+ if(name==="admin"){
+  assert.ok(!html.includes("theme-roles-v2.css"),"Admin does not load the retired lavender role theme");
+ }else{
+  assert.ok(/\.\/css\/theme-roles-v2\.css\?v=quest\d+/.test(html),name+" loads a versioned role-specific compatibility theme");
+ }
  assert.ok(html.includes('class="'+theme)||html.includes('class="eg-quiz-page '+theme),name+" is assigned the correct theme");
 }
 assert.ok(css.includes(".c10-sidebar a.c10-nav-link:visited"),"sidebar link color overrides the global anchor theme");
