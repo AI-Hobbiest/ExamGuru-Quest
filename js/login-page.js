@@ -12,7 +12,9 @@
   const status=document.getElementById("loginStatus");
   const say=(message,type="")=>{status.textContent=message;status.className="login-status"+(type?" "+type:"");};
   function hasStudentSession(){try{return !!JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null")?.username;}catch(_){return false;}}
-  if(hasStudentSession()&&window.C10StudentAuth){
+  const activeDemoSession=window.C10DemoAccountAuth?.currentSession?.();
+  if(activeDemoSession)location.replace(activeDemoSession.role==="student"?"./dashboard.html":"./institution-operations.html");
+  if(!activeDemoSession&&hasStudentSession()&&window.C10StudentAuth){
     window.C10StudentAuth.restoreSession().then(account=>{if(account)location.replace(account.role==="parent"?"./parent.html":String(account.classId||"").toUpperCase()==="CLAT"?"./clat-dashboard.html":"./dashboard.html");});
   }
   form.addEventListener("submit",async event=>{
