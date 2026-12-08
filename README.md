@@ -1,20 +1,20 @@
-# ExamGuru Quest
+# UDBHAVA
 
 A mobile-friendly, non-commercial CBSE learning and MCQ practice portal for multiple classes, hosted on GitHub Pages.
 
 ## Live portal
 
-- Sign-in landing page: https://ai-hobbiest.github.io/ExamGuru-Quest/
-- Learner subject hub and dashboard (after student sign-in): https://ai-hobbiest.github.io/ExamGuru-Quest/dashboard.html
-- Learner dashboard, levels and rewards: https://ai-hobbiest.github.io/ExamGuru-Quest/dashboard.html
-- Study Library: https://ai-hobbiest.github.io/ExamGuru-Quest/study.html
-- Student profile, test history and JSON backup: https://ai-hobbiest.github.io/ExamGuru-Quest/profile.html
-- Admin Workspace (local authoring and reports): https://ai-hobbiest.github.io/ExamGuru-Quest/admin.html
-- Science: https://ai-hobbiest.github.io/ExamGuru-Quest/science.html
-- Mathematics: https://ai-hobbiest.github.io/ExamGuru-Quest/practice.html?subject=mathematics
-- English: https://ai-hobbiest.github.io/ExamGuru-Quest/practice.html?subject=english
-- Social Science: https://ai-hobbiest.github.io/ExamGuru-Quest/practice.html?subject=social-science
-- Hindi Course A/B starter practice: https://ai-hobbiest.github.io/ExamGuru-Quest/practice.html?subject=hindi
+- Sign-in landing page: https://ai-hobbiest.github.io/Udbhava/
+- Learner subject hub and dashboard (after student sign-in): https://ai-hobbiest.github.io/Udbhava/dashboard.html
+- Learner dashboard, levels and rewards: https://ai-hobbiest.github.io/Udbhava/dashboard.html
+- Study Library: https://ai-hobbiest.github.io/Udbhava/study.html
+- Student profile, test history and JSON backup: https://ai-hobbiest.github.io/Udbhava/profile.html
+- Admin Workspace (local authoring and reports): https://ai-hobbiest.github.io/Udbhava/admin.html
+- Science: https://ai-hobbiest.github.io/Udbhava/science.html
+- Mathematics: https://ai-hobbiest.github.io/Udbhava/practice.html?subject=mathematics
+- English: https://ai-hobbiest.github.io/Udbhava/practice.html?subject=english
+- Social Science: https://ai-hobbiest.github.io/Udbhava/practice.html?subject=social-science
+- Hindi Course A/B starter practice: https://ai-hobbiest.github.io/Udbhava/practice.html?subject=hindi
 
 ## Branding and navigation
 
@@ -41,7 +41,7 @@ All 17,424 supported Class 3, Class 6, Class 10 and SOF MCQs receive one of thre
 
 ## Admin Workspace
 
-Open the Admin Workspace at https://ai-hobbiest.github.io/ExamGuru-Quest/admin.html. The page prepares local drafts and exports JSON. It has no in-app admin login or GitHub write token; only a trusted GitHub repository maintainer can publish changes.
+Open the Admin Workspace at https://ai-hobbiest.github.io/Udbhava/admin.html. The page prepares local drafts and exports JSON. It has no in-app admin login or GitHub write token; only a trusted GitHub repository maintainer can publish changes.
 
 For the starter phase, students can sign in with a **username and password** from `data/student-accounts.json`. Passwords are stored as salted PBKDF2-SHA-256 hashes, never as plaintext. For this phase, student accounts use the JSON flat-file database at `data/student-accounts.json`. An administrator creates an account in the Admin Workspace, exports the updated JSON, and commits it to GitHub; the account becomes available to all students after the Pages deployment. This is a deliberate MVP limitation: GitHub Pages is static and cannot write back to the repository. Central account storage and automated account publishing are tech debt for a later Cloudflare Auth or Google OAuth phase. Do not put personal, reused or confidential passwords in this MVP.
 
@@ -84,7 +84,7 @@ Study Library saved/completed state is stored locally per student and is include
 
 The shared practice engine now builds a **consolidated Mistake Book** across the student's class subjects. Incorrect and skipped responses are collected by stable question ID. Changing an answer before the same attempt is submitted updates that attempt's response rather than creating a second mistake. A mistake from a completed earlier attempt remains in the history until the student marks it as mastered; a new incorrect or skipped response reopens it.
 
-Students can save **personal bookmarks** from the question screen. These are separate from the existing exam-time “Mark for review” flag. Saved questions can be practised later through the Saved Questions mode or managed in the [My Learning Hub](https://ai-hobbiest.github.io/ExamGuru-Quest/learning.html).
+Students can save **personal bookmarks** from the question screen. These are separate from the existing exam-time “Mark for review” flag. Saved questions can be practised later through the Saved Questions mode or managed in the [My Learning Hub](https://ai-hobbiest.github.io/Udbhava/learning.html).
 
 **Difficulty-based practice** adds a selector for the difficulty labels already present in each bank (Easy, Medium, Hard and Challenge). It filters the available questions; it does not invent or relabel question difficulty. A subject with no questions at the chosen level returns an empty-selection message instead of silently substituting a different level.
 
@@ -198,7 +198,7 @@ Class 3 Mathematics and English are routed through the shared practice engine. C
 - Parent accounts are managed by the administrator and sign in separately.
 - `data/family-access.json` holds parent accounts and a many-to-many `parentStudentLinks` relationship list. A parent may be linked to several students, and the same student may be linked to multiple parents.
 - The Admin Workspace's **Students & Reports → Family access** panel creates parent accounts and edits the selected parent's child links. The browser downloads an updated `family-access.json`; an authorised maintainer must publish it to GitHub Pages before the changes become active. The generated temporary parent password is shown once in the Admin Workspace; copy it and share it privately.
-- Parents use the **same home-page sign-in form** as students: https://ai-hobbiest.github.io/ExamGuru-Quest/. Enter the parent username and temporary password. The account role is detected from `data/family-access.json`, and a successful sign-in opens `parent.html` (Family Dashboard) rather than the student dashboard. The Family Dashboard lists linked children and their locally available learning progress.
+- Parents use the **same home-page sign-in form** as students: https://ai-hobbiest.github.io/Udbhava/. Enter the parent username and temporary password. The account role is detected from `data/family-access.json`, and a successful sign-in opens `parent.html` (Family Dashboard) rather than the student dashboard. The Family Dashboard lists linked children and their locally available learning progress.
 - Parent account records, salted password hashes and parent–student links are stored in `data/family-access.json`; student usernames and assigned classes remain in `data/student-accounts.json`. Never put plaintext passwords in either file.
 - Student accounts use stable `studentId` values. `js/storage.js` namespaces local progress, attempts, XP inputs and profile records by the signed-in student's ID. The parent dashboard reads linked students' local attempt ledgers from this same device.
 - Existing legacy progress without a student owner is not automatically assigned to the first child who signs in. It remains in the old unscoped local-storage keys and is hidden from the new student-specific views. Do not clear this browser's site data. An already-downloaded JSON backup can be imported under the intended student; a supervised legacy-data assignment/import utility is still needed for history that exists only in the old local keys.
@@ -215,7 +215,7 @@ The approved blueprint records 39 numbered questions, 80 marks and 180 minutes, 
 
 The dedicated mixed-question bank is maintained at `data/exam-papers/question-banks/class-10-science-2026-27-v1.json`. Its 117 approved mixed-question records are combined at runtime with the existing `data/science.json` chapter-wise practice bank used by the Science practice module. The audited 1,400-question source contributes **665 distinct, valid MCQs** after exact-stem deduplication; 435 duplicate stems are not added again, and 300 questions from chapters outside the 2026–27 summative blueprint are excluded. The adapter retains the original practice question ID and chapter, validates all four options and the correct answer, and maps the practice MCQs to the paper blueprint. The source bank has no explicit competency field, so the adapter uses a deterministic prompt-based classifier where needed; the original mixed-question bank continues to supply candidates for slots needing other cognitive levels and question forms. All 16 MCQ slots have at least three eligible candidates in the combined pool. Both Admin Paper Studio and student/parent self-study use this same integrated pool; no MCQs are regenerated or maintained as a second copy. The two flows share the 50-paper history in the same browser, and the generator also holds out MCQs used in either of the previous two papers. Descriptive questions may recur where their slot-specific pool is smaller. Teacher moderation is recommended before high-stakes classroom use.
 
-Syllabus guardrail: the 2026–27 curriculum note says Heredity and Evolution, Periodic Classification and Electric Effects of Electric Current are not assessed in the year-end examination, even though the sample question paper includes heredity questions (including Q6 and Q15). ExamGuru uses the published paper's structure but substitutes examinable Life Processes/Control and Coordination content and excludes the formative-only topic. The source discrepancy is documented in the blueprint.
+Syllabus guardrail: the 2026–27 curriculum note says Heredity and Evolution, Periodic Classification and Electric Effects of Electric Current are not assessed in the year-end examination, even though the sample question paper includes heredity questions (including Q6 and Q15). UDBHAVA uses the published paper's structure but substitutes examinable Life Processes/Control and Coordination content and excludes the formative-only topic. The source discrepancy is documented in the blueprint.
 
 The Studio automatically loads the published question bank when there is no local imported bank. The Class 10 Science pool now contains 117 approved candidates for the 39 paper slots (at least three candidates per slot), with question forms, chapter, marks, competency and internal-choice requirements preserved. Both the student/parent self-study page and the Admin Exam Paper Studio fingerprint the complete 39-question combination and reject any exact paper used in the previous 50 generated papers on that browser. They share the same browser-local history key, so a paper generated in either path is counted by the other. The 117-question pool has at least three eligible candidates for every slot, giving the generator a very large space of full-paper combinations; individual questions may recur across different papers, but the complete combination will not repeat within the rolling 50-paper history. If the browser cannot persist that history, starting a new paper is blocked rather than silently weakening the repeat guarantee. History is browser-local and does not synchronise across devices. Imported pools and generated drafts remain in the current browser through the versioned C10Storage adapter; they are not written to GitHub automatically. JSON export is available. Student and teacher copies can be printed or saved as PDF through the browser print dialog. The existing MCQ practice engine remains untouched.
 
