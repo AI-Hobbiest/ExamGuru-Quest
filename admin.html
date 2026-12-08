@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#211b48">
+<meta name="theme-color" content="#F7F5ED">
 <meta name="description" content="ExamGuru LMS platform administration, learning content, assessments, people and institution operations.">
 <title>LMS Administration | ExamGuru Quest</title>
 <script>try{const s=JSON.parse(sessionStorage.getItem("examguru_mvp_admin_session_v1")||"null");if((!s||s.role!=="admin"||!["Jayaprakashganathe@gmail.com","demo.admin"].includes(s.username))&&!sessionStorage.getItem("c10playground_api_session")&&!location.hash.includes("auth_code="))location.replace("./index.html?admin=login-required");}catch(_){location.replace("./index.html?admin=login-required");}</script>
@@ -13,21 +13,21 @@
 <link rel="stylesheet" href="./css/question-media.css">
 <link rel="stylesheet" href="./css/theme-roles-v2.css?v=quest3">
 <style>
-.eg-lms-admin-hero{background:linear-gradient(118deg,#ece8fa 0%,#f7f6fc 54%,#e7f4ea 100%)!important;color:#252b46!important;border:1px solid #ddd8ee;box-shadow:0 13px 32px rgba(45,46,91,.09)!important}
-.eg-lms-admin-hero h1{color:#25285a!important}.eg-lms-admin-hero p{color:#626b84!important}.eg-lms-admin-hero .admin-kicker{color:#5a4f98!important}
-.eg-lms-admin-hero .admin-hero-actions{display:flex;flex-wrap:wrap;gap:10px}.eg-lms-admin-hero .admin-btn.secondary{background:#fff;color:#403b8c;border:1px solid #dcd7ee}
-.lms-admin-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.lms-admin-welcome h2{font-size:1.5rem;margin:4px 0 5px;color:#292e55}.lms-admin-welcome p{margin:0;max-width:700px}
-.lms-admin-status{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #d9e8dc;background:#f1faf3;color:#37664a;border-radius:999px;padding:8px 12px;font-size:.75rem;font-weight:800}
+.eg-lms-admin-hero{background:linear-gradient(118deg,#E9EBF5 0%,#F7F5ED 54%,#E9EFE5 100%)!important;color:#2D304F!important;border:1px solid #D8D9E7;box-shadow:0 13px 32px rgba(44,49,88,.08)!important}
+.eg-lms-admin-hero h1{color:#2C3158!important}.eg-lms-admin-hero p{color:#6F7184!important}.eg-lms-admin-hero .admin-kicker{color:#3C416F!important}
+.eg-lms-admin-hero .admin-hero-actions{display:flex;flex-wrap:wrap;gap:10px}.eg-lms-admin-hero .admin-btn.secondary{background:#fff;color:#3C416F;border:1px solid #D8D9E7}
+.lms-admin-welcome{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}.lms-admin-welcome h2{font-size:1.5rem;margin:4px 0 5px;color:#2C3158}.lms-admin-welcome p{margin:0;max-width:700px}
+.lms-admin-status{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1px solid #CED9CA;background:#EFF2EA;color:#5C725D;border-radius:999px;padding:8px 12px;font-size:.75rem;font-weight:800}
 .lms-status-dot{width:8px;height:8px;border-radius:50%;background:#69ad7c;box-shadow:0 0 0 4px #dff0e3}
-.lms-admin-metrics{margin:0 0 25px}.lms-admin-section-heading{display:flex;align-items:end;justify-content:space-between;margin:4px 0 13px}.lms-admin-section-heading h3{font-size:1.05rem;margin:0 0 3px;color:#292e55}.lms-admin-section-heading p{font-size:.78rem;margin:0;color:var(--c10-muted)}
+.lms-admin-metrics{margin:0 0 25px}.lms-admin-section-heading{display:flex;align-items:end;justify-content:space-between;margin:4px 0 13px}.lms-admin-section-heading h3{font-size:1.05rem;margin:0 0 3px;color:#2C3158}.lms-admin-section-heading p{font-size:.78rem;margin:0;color:var(--c10-muted)}
 .lms-admin-launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lms-admin-launch-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid #e0e4ef;border-radius:16px;background:linear-gradient(145deg,#fff,#faf9fe);text-decoration:none!important;color:#292e55!important;box-shadow:0 5px 16px rgba(39,45,82,.035);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
-.lms-admin-launch-card:hover{transform:translateY(-2px);border-color:#bdb4df;box-shadow:0 9px 22px rgba(39,45,82,.08)}
-.lms-admin-card-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#efecfa;font-size:1.3rem}
-.lms-admin-launch-card:nth-child(3n+2) .lms-admin-card-icon{background:#eaf6ee}.lms-admin-launch-card:nth-child(3n) .lms-admin-card-icon{background:#fff5df}
-.lms-admin-card-copy{display:grid;gap:4px;min-width:0}.lms-admin-card-copy strong{font-size:.87rem;line-height:1.25}.lms-admin-card-copy small{font-size:.72rem;line-height:1.4;color:#737b91}
-.lms-admin-arrow{margin-left:auto;align-self:center;color:#8177b5;font-size:1.05rem}
-.lms-admin-footnote{margin-top:18px;padding:13px 15px;border:1px solid #e4e3ee;border-radius:13px;background:#f8f7fc;color:#697188;font-size:.78rem;line-height:1.55}
+.lms-admin-launch-card{display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid #E4E0D4;border-radius:16px;background:linear-gradient(145deg,#fff,#FFFEFA);text-decoration:none!important;color:#2C3158!important;box-shadow:0 5px 16px rgba(44,49,88,.045);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.lms-admin-launch-card:hover{transform:translateY(-2px);border-color:#B8BDD7;box-shadow:0 9px 22px rgba(44,49,88,.08)}
+.lms-admin-card-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#E9EFE5;font-size:1.3rem}
+.lms-admin-launch-card:nth-child(3n+2) .lms-admin-card-icon{background:#E9EFE5}.lms-admin-launch-card:nth-child(3n) .lms-admin-card-icon{background:#F5F0E2}
+.lms-admin-card-copy{display:grid;gap:4px;min-width:0}.lms-admin-card-copy strong{font-size:.87rem;line-height:1.25}.lms-admin-card-copy small{font-size:.72rem;line-height:1.4;color:#6F7184}
+.lms-admin-arrow{margin-left:auto;align-self:center;color:#7B927C;font-size:1.05rem}
+.lms-admin-footnote{margin-top:18px;padding:13px 15px;border:1px solid #E4E0D4;border-radius:13px;background:#F7F5ED;color:#697188;font-size:.78rem;line-height:1.55}
 @media(max-width:850px){.lms-admin-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.lms-admin-welcome{display:grid}.lms-admin-launch-grid{grid-template-columns:1fr}.lms-admin-status{justify-self:start}.eg-lms-admin-hero .admin-hero-actions{align-items:stretch}.eg-lms-admin-hero .admin-btn{flex:1;justify-content:center}}
 </style>
