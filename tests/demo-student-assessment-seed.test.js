@@ -30,7 +30,9 @@ vm.runInContext(fs.readFileSync("js/demo-student-assessment-seed.js","utf8"),con
   assert.ok(rows.every(x=>x.attempts[0].status==="submitted"&&x.status==="completed"));
   assert.deepEqual(rows.map(x=>x.questionCount),[5,5,5]);
   assert.equal(events.length,1);
+  vm.runInContext(fs.readFileSync("js/demo-student-assessment-seed.js","utf8"),context);
   const rerun=await context.window.C10DemoAssessmentSeedReady;
-  assert.equal(rerun.seeded,3,"the seed promise is one-shot for a page load");
+  assert.equal(rerun.seeded,0,"a page reload must not duplicate seeded tests");
+  assert.equal(rows.length,3);
   console.log("Gaya demo assessment seed tests passed: three subject tests, submitted attempts and dashboard refresh event.");
 })().catch(error=>{console.error(error);process.exitCode=1;});
