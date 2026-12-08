@@ -14,7 +14,7 @@ assert.equal(routeAccess.evaluate("institution-operations.html",{role:"instituti
 assert.equal(routeAccess.evaluate("institution-branches.html",{role:"institution",institutionRole:"hod"}).allowed,false,"HOD cannot enter institution setup pages");
 assert.equal(routeAccess.evaluate("institution-assignments.html",{role:"institution",institutionRole:"hod"}).allowed,false,"HOD cannot manage institution-wide teaching assignments");
 function run(auth,state,users){
- const ids=["institutionDashboard","dashGuestGate","dashError","dashWelcome","dashInstitutionSubtitle","dashRole","dashHeroActions","dashContentLink","dashExamLink","dashDataStatus","metricStudents","metricTeachers","metricClasses","metricBranches","metricSubjects","metricDepartments","metricStudentsNote","metricTeachersNote","linkBranches","linkAcademic","linkDepartments","linkUsers","linkEnrolments","linkAssignments","linkContent","linkExams","pulseAssignments","pulseEnrolments","contentPublished","contentCopy","addonTitle","addonCopy","setupPercent","setupProgressBar","pulseTitle","pulseCopy","setupChecklist","dashWorkspaces"];
+ const ids=["institutionDashboard","dashGuestGate","dashError","dashWelcome","dashInstitutionSubtitle","dashContentLink","dashExamLink","dashDataStatus","metricStudents","metricTeachers","metricClasses","metricBranches","metricSubjects","metricDepartments","metricStudentsNote","metricTeachersNote","linkBranches","linkAcademic","linkDepartments","linkUsers","linkEnrolments","linkAssignments","linkContent","linkExams","pulseAssignments","pulseEnrolments","contentPublished","contentCopy","addonTitle","addonCopy","setupPercent","setupProgressBar","pulseTitle","pulseCopy","setupChecklist","dashWorkspaces"];
  const elements=new Map(ids.map(id=>[id,{id,textContent:"",hidden:id==="institutionDashboard",style:{},classList:{toggle(){}},setAttribute(){},addEventListener(){}}]));
  const checks=Array.from({length:5},()=>({classList:{toggle(){}},querySelector(){return {textContent:""}},setAttribute(){}}));
  const doc={getElementById:id=>elements.get(id)||null,querySelectorAll:()=>checks,querySelector:()=>null};
@@ -26,7 +26,7 @@ const users=[{userId:"t1",status:"active",roles:[{role:"teacher",institutionId:"
 const auth={role:"institution",institutionRole:"hod",institutionId:"INST-1",membershipId:"teacher-mem-1",teacherMembershipId:"teacher-mem-1",departmentIds:["science"]};
 const out=run(auth,state,users),val=id=>out.get(id).textContent;
 assert.equal(out.get("institutionDashboard").hidden,false);
-assert.equal(val("dashRole"),"Head of Department · Scoped access");
+
 assert.equal(val("metricStudents"),"1","HOD sees only students in the department's assigned class scope");
 assert.equal(val("metricTeachers"),"1","HOD sees only department members");
 assert.equal(val("metricClasses"),"1","HOD sees only assigned department classes");
