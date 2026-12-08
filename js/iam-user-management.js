@@ -10,22 +10,74 @@ function render(){
  const state=iam.getState(),host=$("iamUsers"),select=$("iamUserSelect"),instHost=$("iamInstitutionList"),a=actor(),institutionId=activeInstitution();
  if(instHost){instHost.replaceChildren();iam.institutions().forEach(i=>{const d=document.createElement("div");d.className="item";d.textContent=i.name+" · "+i.institutionType+" · "+i.institutionId;instHost.append(d);});$("iamInstitutionSetup").hidden=a!=="platform_admin";}
  host.replaceChildren();select.replaceChildren();
- const visibleUsers=state.users.filter(u=>a==="platform_admin"||(u.roles||[]).some(r=>r.institutionId===institutionId));
- const makeCell=(row,value)=>{const cell=document.createElement("td");cell.textContent=value;row.append(cell);return cell;};
- visibleUsers.forEach(u=>{
-   const roleRows=a==="platform_admin"?(u.roles||[]):(u.roles||[]).filter(r=>r.institutionId===institutionId);
-   const option=document.createElement("option");option.value=u.userId;option.textContent=u.displayName+" · "+u.username;if(u.status==="active")select.append(option);
-   const row=document.createElement("tr");
-   makeCell(row,u.displayName||"—");makeCell(row,u.username||"—");
-   makeCell(row,roleRows.map(r=>(labels[r.role]||r.role)+((r.classId||u.classId)?" · "+(r.classId||u.classId):"")+(r.branchId?" · "+r.branchId:"")).join(" | ")||"No roles");
-   makeCell(row,[...new Set(roleRows.map(r=>r.institutionId?(iam.findInstitution(r.institutionId)?.name||r.institutionId):"").filter(Boolean))].join(", ")||"—");
-   const statusCell=makeCell(row,""),badge=document.createElement("span");badge.className="people-status-badge "+(u.status==="active"?"is-active":"is-inactive");badge.textContent=u.status==="active"?"Active":"Inactive";statusCell.append(badge);
-   const actionCell=document.createElement("td"),action=document.createElement("button");action.type="button";action.className="people-row-action";action.textContent=u.status==="active"?"Deactivate":"Reactivate";
-   action.disabled=u.username.toLowerCase()==="jayaprakashganathe@gmail.com";
-   action.addEventListener("click",()=>{try{iam.setStatus(u.userId,u.status==="active"?"inactive":"active");render();status("Updated "+u.username+" status in this browser.");}catch(e){status(e.message,true);}});
-   actionCell.append(action);row.append(actionCell);host.append(row);
+ const scopedUsers=state.users.filter(u=>a==="platform_admin"||(u.roles||[]).some(r=>r.institutionId===institutionId));
+ const roleFilter=$("iamDirectoryRoleFilter").value||"all",statusFilter=$("iamDirectoryStatusFilter").value||"all",query=String($("iamDirectorySearch").value||"").trim().toLowerCase();
+ const detailsFor=u=>{
+  const roles=a==="platform_admin"?(u.roles||[]):(u.roles||[]).filter(r=>r.institutionId===institutionId);
+  const institutions=[...new Set(roles.map(r=>r.institutionId?(iam.findInstitution(r.institutionId)?.name||r.institutionId):"").filter(Boolean))];
+  const scope=roles.map(r=>[r.classId||u.classId,r.branchId].filter(Boolean).join(" · ")).filter(Boolean);
+  const searchable=[u.displayName,u.username,...roles.map(r=>labels[r.role]||r.role),...roles.map(r=>r.classId||u.classId||""),...roles.map(r=>r.branchId||""),...institutions].join(" ").toLowerCase();
+  return {roles,institutions,scope,searchable};
+ };
+ scopedUsers.filter(u=>{
+  const data=detailsFor(u);
+  return (roleFilter==="all"||data.roles.some(r=>r.role===roleFilter))
+   &&(statusFilter==="all"||u.status===statusFilter)
+   &&(!query||data.searchable.includes(query));
+ }).forEach(u=>{
+  const option=document.createElement("option");option.value=u.userId;option.textContent=u.displayName+" · "+u.username;if(u.status==="active")select.append(option);
  });
- if(!visibleUsers.length){const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=6;cell.className="people-table-empty";cell.textContent="No users found for this institution.";row.append(cell);host.append(row);}
+ const filteredUsers=scopedUsers.filter(u=>{
+  const data=detailsFor(u);
+  return (roleFilter==="all"||data.roles.some(r=>r.role===roleFilter))
+   &&(statusFilter==="all"||u.status===statusFilter)
+   &&(!query||data.searchable.includes(query));
+ });
+ const makeCell=(row,value,className)=>{const cell=document.createElement("td");if(className)cell.className=className;if(value!==undefined)cell.textContent=value;row.append(cell);return cell;};
+ filteredUsers.forEach(u=>{
+  const info=detailsFor(u),row=document.createElement("tr");
+  const personCell=document.createElement("td"),person=document.createElement("div");person.className="iam-directory-person";
+  const avatar=document.createElement("span");avatar.className="iam-user-avatar";
+  avatar.textContent=String(u.displayName||u.username||"U").trim().split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x.charAt(0).toUpperCase()).join("")||"U";
+  const personCopy=document.createElement("span");personCopy.className="iam-user-copy";
+  const name=document.createElement("strong");name.textContent=u.displayName||"Unnamed user";
+  const username=document.createElement("small");username.textContent=u.username||"No username";
+  personCopy.append(name,username);person.append(avatar,personCopy);personCell.append(person);row.append(personCell);
+
+  const accessCell=document.createElement("td"),accessWrap=document.createElement("div");accessWrap.className="iam-access-list";
+  if(info.roles.length){
+   info.roles.forEach(role=>{
+    const chip=document.createElement("span");chip.className="iam-role-chip role-"+role.role;chip.textContent=labels[role.role]||role.role;accessWrap.append(chip);
+   });
+  }else{const chip=document.createElement("span");chip.className="iam-role-chip role-none";chip.textContent="No role";accessWrap.append(chip);}
+  accessCell.append(accessWrap);
+  if(info.scope.length){const scope=document.createElement("small");scope.className="iam-access-scope";scope.textContent=[...new Set(info.scope)].join(" · ");accessCell.append(scope);}
+  row.append(accessCell);
+
+  const institutionCell=document.createElement("td");
+  if(info.institutions.length){const institutions=document.createElement("div");institutions.className="iam-institution-list";info.institutions.forEach(value=>{const name=document.createElement("span");name.textContent=value;institutions.append(name);});institutionCell.append(institutions);}
+  else{institutionCell.textContent="Platform";institutionCell.classList.add("iam-platform-access");}
+  row.append(institutionCell);
+
+  const statusCell=makeCell(row,undefined,"iam-directory-status-cell"),statusBadge=document.createElement("span");
+  statusBadge.className="iam-directory-status "+(u.status==="active"?"is-active":"is-inactive");
+  const dot=document.createElement("i");dot.setAttribute("aria-hidden","true");
+  const statusText=document.createElement("span");statusText.textContent=u.status==="active"?"Active":"Inactive";
+  statusBadge.append(dot,statusText);statusCell.append(statusBadge);
+
+  const actionCell=makeCell(row,undefined,"iam-directory-action-cell"),action=document.createElement("button");
+  action.type="button";action.className="iam-directory-action";
+  action.textContent=u.status==="active"?"Deactivate":"Reactivate";
+  action.setAttribute("aria-label",(u.status==="active"?"Deactivate ":"Reactivate ")+(u.displayName||u.username));
+  action.disabled=u.username.toLowerCase()==="jayaprakashganathe@gmail.com";
+  action.addEventListener("click",()=>{try{iam.setStatus(u.userId,u.status==="active"?"inactive":"active");render();status("Updated "+u.username+" status in this browser.");}catch(e){status(e.message,true);}});
+  actionCell.append(action);row.append(actionCell);host.append(row);
+ });
+ if(!filteredUsers.length){const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=5;cell.className="people-table-empty iam-directory-empty";cell.textContent=query||roleFilter!=="all"||statusFilter!=="all"?"No accounts match your search or filters.":"No accounts found for this institution.";row.append(cell);host.append(row);}
+ const total=scopedUsers.length,active=scopedUsers.filter(u=>u.status==="active").length;
+ $("iamDirectoryCount").textContent=String(total);
+ $("iamDirectoryActiveCount").textContent=String(active);
+ $("iamDirectoryResultCount").textContent="Showing "+filteredUsers.length+" of "+total+" account"+(total===1?"":"s");
  ["school_admin","platform_admin"].forEach(r=>{$("iamRoleSelect").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";$("iamInitialRole").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";$("iamTemplateRole").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";});
  if(a!=="platform_admin"){$("iamRoleSelect").value="teacher";$("iamInitialRole").value="teacher";$("iamInstitution").disabled=true;$("iamBulkDefaultInstitution").disabled=true;}else{$("iamInstitution").disabled=false;$("iamBulkDefaultInstitution").disabled=false;}
  roleVisibility();
@@ -43,5 +95,6 @@ $("iamImportBulk").addEventListener("click",async()=>{const file=$("iamBulkFile"
 $("iamDownloadResults").addEventListener("click",()=>{const rows=[["row","username","result","message"],...lastResults.map(x=>[x.row,x.username,x.result,x.message])];download("examguru-user-import-results.csv",rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n"),"text/csv;charset=utf-8");});
 $("iamCreateInstitution").addEventListener("click",()=>{try{const x=iam.createInstitution({name:$("iamNewInstitutionName").value,institutionType:$("iamNewInstitutionType").value});$("iamNewInstitutionName").value="";fillInstitutions();$("iamInstitution").value=x.institutionId;$("iamBulkDefaultInstitution").value=x.institutionId;data.setInstitution(x.institutionId);render();fillClasses();status("Created "+x.name+" as a local institution. You can now create its branches, grades and classes.");}catch(e){status(e.message,true);}});
 $("iamInitialRole").addEventListener("change",roleVisibility);$("iamInstitution").addEventListener("change",()=>{if(actor()==="platform_admin"&&$("iamInstitution").value)data.setInstitution($("iamInstitution").value);const inst=iam.findInstitution($("iamInstitution").value);if(inst&&$("iamLearnerCategory").options.length){const cat=({school:"school",direct:"direct",entrance:"entrance",coaching:"coaching"})[inst.institutionType];if(cat)$("iamLearnerCategory").value=cat;}fillClasses();});
+["iamDirectorySearch","iamDirectoryRoleFilter","iamDirectoryStatusFilter"].forEach(id=>$(id).addEventListener(id==="iamDirectorySearch"?"input":"change",render));
 fillInstitutions();if(actor()==="platform_admin"&&$("iamInstitution").value)data.setInstitution($("iamInstitution").value);fillClasses();render();status("Local directory ready · "+iam.getState().users.length+" existing user(s). Existing accounts have not been changed.");
 })();
