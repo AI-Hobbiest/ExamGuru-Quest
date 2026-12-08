@@ -198,7 +198,7 @@ assert.ok(css.includes(".c10-sidebar.open"));
 assert.ok(css.includes("Persistent ExamGuru top bar")&&css.includes("position:fixed;inset:0 0 auto var(--c10-sidebar-width)")&&css.includes(".c10-mobilebar{left:0"),"branded top bar remains fixed across desktop, tablet and mobile");
 assert.ok(nav.includes("c10-topbar-brand")&&nav.includes("c10HeaderSignout")&&nav.includes("mobileBar.appendChild(logout)"),"persistent top bar includes branding and role-aware sign-out");
 assert.ok(nav.includes('logo.src="./assets/examguru-saraswati.svg"')&&nav.includes('mobileLogo.src="./assets/examguru-saraswati.svg"')&&canonicalSignature.includes(".c10-mobilebar.has-workspace-switcher"),"approved Saraswathi artwork is restored and the header has separate responsive layouts with and without a workspace selector");
-assert.ok(canonicalSignature.includes("@media(max-width:700px)")&&canonicalSignature.includes("width:28px!important")&&!canonicalSignature.includes("body.c10-shell-ready .c10-topbar-brand{display:none!important}"),"original wisdom emblem stays visible on standard phone widths");
+assert.ok(canonicalSignature.includes("@media(max-width:700px)")&&canonicalSignature.includes("width:28px!important")&&canonicalSignature.includes("display:inline-flex!important"),"original wisdom emblem stays visible on standard phone widths");
 assert.ok(canonicalSignature.includes("@media(max-width:360px)")&&canonicalSignature.includes(".c10-topbar-brand{display:none!important}"),"only very narrow phone widths collapse the logo to preserve control alignment");
 
 assert.ok(css.includes(".c10-nav-scrim.visible"));
