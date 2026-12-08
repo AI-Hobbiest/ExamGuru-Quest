@@ -99,6 +99,8 @@ jobs:
       - name: Run quiz regression tests
         run: |
           node tests/demo-environment.test.js
+          node --check js/demo-student-assessment-seed.js
+          node tests/demo-student-assessment-seed.test.js
           node tests/browser-memory.test.js
           node tests/clat-engine.test.js
           node tests/clat-pdf.test.js
