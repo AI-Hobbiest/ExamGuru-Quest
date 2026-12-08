@@ -26,13 +26,16 @@ function render(auth){
    if(!classIds.size)throw Error("Your department has no class scope configured yet. Ask the Institution Admin to assign the HOD class scope.");
    const assignments=(state.assignments||[]).filter(a=>a.status!=="inactive"&&teacherIds.has(a.teacherMembershipId)&&classIds.has(a.classId)),subjectIds=new Set(assignments.map(a=>a.subjectId));
    const classes=(state.classes||[]).filter(c=>c.status!=="inactive"&&classIds.has(c.classId));
+   /* HOD branch visibility is derived only from active branches containing department-assigned classes. */
+   const scopedBranchIds=new Set(classes.map(c=>String(c.branchId||"")).filter(Boolean));
+   const scopedBranches=(state.branches||[]).filter(b=>b.status!=="inactive"&&scopedBranchIds.has(String(b.branchId||"")));
    const enrolments=(state.enrolments||[]).filter(e=>e.status!=="inactive"&&classIds.has(e.classId));
    const studentIds=new Set(enrolments.map(e=>e.studentMembershipId));
    const scopedStudents=(iam.allUsers()||[]).filter(u=>u.status!=="inactive"&&(u.roles||[]).some(r=>r.role==="student"&&r.institutionId===institutionId&&studentIds.has(r.membershipId))).length;
    set("dashWelcome","Department workspace");set("dashInstitutionSubtitle",departments.map(d=>d.name).join(" · "));set("dashRole","Head of Department · Scoped access");
-   [["metricStudents",scopedStudents],["metricTeachers",teacherIds.size],["metricClasses",classes.length],["metricBranches",0],["metricSubjects",subjectIds.size],["metricDepartments",departments.length],["pulseAssignments",assignments.length],["pulseEnrolments",enrolments.length],["contentPublished",0]].forEach(([id,v])=>metric(id,v));
-   set("metricStudentsNote","Students in department-assigned classes");set("metricTeachersNote","Department members only");set("linkBranches","Not available to HOD");set("linkAcademic",classes.length+" assigned classes");set("linkDepartments",departments.length+" department(s)");set("linkUsers",teacherIds.size+" department teachers");set("linkEnrolments",enrolments.length+" scoped enrolments");set("linkAssignments",assignments.length+" department assignments");set("linkContent","Not available to HOD");set("linkExams","Not available to HOD");
-   set("pulseTitle","Your department at a glance");set("pulseCopy","This view includes only your appointed department membership and its assigned classes. Institution-wide records and other departments are excluded.");
+   [["metricStudents",scopedStudents],["metricTeachers",teacherIds.size],["metricClasses",classes.length],["metricBranches",scopedBranches.length],["metricSubjects",subjectIds.size],["metricDepartments",departments.length],["pulseAssignments",assignments.length],["pulseEnrolments",enrolments.length],["contentPublished",0]].forEach(([id,v])=>metric(id,v));
+   set("metricStudentsNote","Students in department-assigned classes");set("metricTeachersNote","Department members only");set("metricBranchesNote","Branches with assigned classes");set("linkBranches",scopedBranches.length+" scoped locations");set("linkAcademic",classes.length+" assigned classes");set("linkDepartments",departments.length+" department(s)");set("linkUsers",teacherIds.size+" department teachers");set("linkEnrolments",enrolments.length+" scoped enrolments");set("linkAssignments",assignments.length+" department assignments");set("linkContent","Not available to HOD");set("linkExams","Not available to HOD");
+   set("pulseTitle","Your department at a glance");set("pulseCopy","This view includes only your appointed department membership, its assigned classes and the branches those classes belong to. Institution-wide records and other departments are excluded.");
    ["dashHeroActions","setupChecklist","dashWorkspaces","dashContentLink","dashExamLink"].forEach(id=>{if($(id))$(id).hidden=true;});
    if(guest)guest.hidden=true;if(main)main.hidden=false;if(error)error.hidden=true;set("dashDataStatus","Department scope · browser-local data");return;
   }
