@@ -62,7 +62,7 @@
   }
   async function restoreSession(){
     const current=readSession();if(!current)return null;
-    if(current.demoAccount===true){if(!Number.isFinite(Date.parse(current.expiresAt))||Date.now()>=Date.parse(current.expiresAt)){logout();return null;}return current;}
+    if(current.demoAccount===true){if(!Number.isFinite(Date.parse(current.expiresAt))||Date.now()>=Date.parse(current.expiresAt)){try{sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");}catch(_){}logout();return null;}return current;}
     try{
       if(current.role==="parent"){
         const family=await loadFamilyDatabase();
