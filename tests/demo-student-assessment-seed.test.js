@@ -27,6 +27,7 @@ vm.runInContext(fs.readFileSync("js/demo-student-assessment-seed.js","utf8"),con
   assert.equal(result.seeded,3);
   assert.equal(rows.length,3);
   assert.deepEqual(rows.map(x=>x.subjectId),["science","mathematics","english"]);
+  assert.ok(rows.every(x=>x.title.startsWith("DEMO · ")),"visible test titles must be labelled as demo data");
   assert.ok(rows.every(x=>x.attempts[0].status==="submitted"&&x.status==="completed"));
   assert.deepEqual(rows.map(x=>x.questionCount),[5,5,5]);
   assert.equal(events.length,1);
