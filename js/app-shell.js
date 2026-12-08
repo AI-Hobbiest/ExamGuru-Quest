@@ -67,7 +67,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     let link=document.getElementById(signatureSystemId);
     if(!link){
       link=document.createElement("link");link.id=signatureSystemId;link.rel="stylesheet";
-      link.href="./css/udbhava-signature-system.css?v=20261208-no-lavender-v1";
+      link.href="./css/udbhava-signature-system.css?v=20261208-ivory-sage-indigo-v1";
       document.head.appendChild(link);
     }
     return link;
@@ -88,7 +88,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     const dark=mode==="dark";
     document.documentElement.classList.toggle("eg-theme-dark",dark);
     if(document.body)document.body.classList.toggle("eg-theme-dark",dark);
-    if(themeColor)themeColor.setAttribute("content",dark?"#17231F":"#F4F7F4");
+    if(themeColor)themeColor.setAttribute("content",dark?"#202237":"#F7F5ED");
     if(persist){try{browserStorage.setItem(themeStorageKey,dark?"dark":"light");}catch(_){}}
     const button=document.getElementById("c10ThemeToggle");
     if(button)updateThemeButton(button,dark);
@@ -353,13 +353,13 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       const addCss=()=>{
         if(!document.querySelector('link[data-eg-knowledge-assistant-css]')){
           const css=document.createElement("link");css.rel="stylesheet";css.dataset.egKnowledgeAssistantCss="true";
-          css.href=new URL("./css/knowledge-assistant.css?v=20261122-m8-loader-v13",assistantAssetBase).href;document.head.appendChild(css);
+          css.href=new URL("./css/knowledge-assistant.css?v=20261208-role-aware-retrieval-v1",assistantAssetBase).href;document.head.appendChild(css);
         }
         /* Phase 4 assistant skin loads after its base component CSS. */
         if(!document.querySelector("[data-eg-knowledge-assistant-signature-css]")){
           const aiTheme=document.createElement("link");aiTheme.rel="stylesheet";
           aiTheme.dataset.egKnowledgeAssistantSignatureCss="true";
-          aiTheme.href=new URL("./css/udbhava-signature-ai.css?v=20261206-signature-polish-v1",assistantAssetBase).href;
+          aiTheme.href=new URL("./css/udbhava-signature-ai.css?v=20261208-indigo-ai-v1",assistantAssetBase).href;
           document.head.appendChild(aiTheme);
         }
         /* Keep the canonical system after the assistant skin, which loads later. */
@@ -380,9 +380,9 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       };
       try{
         addCss();
-        if(!window.ExamGuruKnowledgeAssistantModel){try{await loadScript("egKnowledgeAssistantModelScript","./js/knowledge-assistant-model.js?v=20261122-m8-loader-v13");}catch(error){fallback("model script loading",error);return;}}
+        if(!window.ExamGuruKnowledgeAssistantModel){try{await loadScript("egKnowledgeAssistantModelScript","./js/knowledge-assistant-model.js?v=20261208-role-aware-retrieval-v1");}catch(error){fallback("model script loading",error);return;}}
         if(!window.ExamGuruKnowledgeAssistantModel)throw new Error("model API missing after script load");
-        if(!window.ExamGuruKnowledgeAssistant){try{await loadScript("egKnowledgeAssistantScript","./js/knowledge-assistant.js?v=20261122-m8-loader-v13");}catch(error){fallback("assistant script loading",error);return;}}
+        if(!window.ExamGuruKnowledgeAssistant){try{await loadScript("egKnowledgeAssistantScript","./js/knowledge-assistant.js?v=20261208-role-aware-retrieval-v1");}catch(error){fallback("assistant script loading",error);return;}}
         if(!window.ExamGuruKnowledgeAssistant||typeof window.ExamGuruKnowledgeAssistant.mount!=="function")throw new Error("assistant mount API missing after script load");
         let mounted=false;
         try{mounted=window.ExamGuruKnowledgeAssistant.mount(auth);}catch(error){fallback("launcher initialisation",error);return;}
@@ -420,7 +420,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     const subjectConfig=auth.role==="student"?await configuredSubjects(auth.classId):null;
     const sidebar=node("aside","c10-sidebar");sidebar.id="c10Sidebar";sidebar.setAttribute("aria-label","Main navigation");
     const sidebarTop=node("div","c10-sidebar-top");
-    const brand=node("div","c10-brand");const mark=node("div","c10-brand-mark");const logo=node("img");logo.src="./assets/examguru-saraswati.svg";logo.alt="";logo.width=38;logo.height=38;mark.appendChild(logo);brand.appendChild(mark);
+    const brand=node("div","c10-brand");const mark=node("div","c10-brand-mark","U");brand.appendChild(mark);
     const brandCopy=node("div","c10-brand-copy");brandCopy.append(node("div","c10-brand-title","Udbhava"),node("div","c10-brand-sub",clatExperience?"AI-Enthusiast":"Learn · Grow · Evolve"));brand.appendChild(brandCopy);sidebarTop.appendChild(brand);
     const identity=node("div","c10-user-card");
     identity.append(node("div","c10-user-name",auth.localTestMode&&auth.role==="institution"?"Local preview · "+(auth.institutionRole==="hod"?"Head of Department":(auth.institutionRole||"Institution Admin").replace(/_/g," ")):auth.role==="guest"?"Welcome, learner":(auth.username||"Student")));
@@ -559,8 +559,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     const toggle=node("button","c10-menu-toggle","☰");
     toggle.type="button";toggle.setAttribute("aria-label","Open navigation menu");toggle.setAttribute("aria-controls","c10Sidebar");toggle.setAttribute("aria-expanded","false");
     toggle.addEventListener("click",()=>sidebar.classList.contains("open")?closeMenu():openMenu());
-    const mobileBrand=node("span","c10-topbar-brand"),mobileLogo=node("img");
-    mobileLogo.src="./assets/examguru-saraswati.svg";mobileLogo.alt="";mobileLogo.width=32;mobileLogo.height=32;mobileBrand.appendChild(mobileLogo);
+    const mobileBrand=node("span","c10-topbar-brand"),mobileMark=node("span","c10-topbar-mark","U");mobileBrand.appendChild(mobileMark);
     const mobileCopy=node("div","c10-topbar-copy");
     mobileCopy.append(node("div","c10-mobile-title","Udbhava"),node("div","c10-mobile-sub",auth.localTestMode?"Local role preview · "+(auth.role==="admin"?"Platform Admin":auth.role==="institution"?(auth.institutionRole||"Institution Admin").replace(/_/g," "):auth.role):clatExperience?"AI-Enthusiast · CLAT UG 2027":auth.role==="guest"?"Sign in to continue":(auth.username||"Student")+" · "+(auth.role==="admin"?"Administrator":auth.role==="parent"?"Parent":auth.role==="institution"?(auth.institutionRole||"Institution").replace(/_/g," "):"Class "+String(auth.classId||"not assigned"))));
     const localRoles=auth.localTestMode?(()=>{try{const directory=JSON.parse(browserStorage.getItem("examguru_iam_local_v1")||"null");const u=(directory?.users||[]).find(x=>String(x.username||"").toLowerCase()===String(auth.username||"").toLowerCase());const roles=[...new Set((u?.roles||[]).filter(x=>x.role!=="student"||x.classId).map(x=>x.role))];return roles.length?roles:["platform_admin","school_admin","teacher","parent","institution_viewer"];}catch(_){return ["platform_admin","school_admin","teacher","parent","student","institution_viewer"];}})():[];
