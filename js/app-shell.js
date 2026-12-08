@@ -59,7 +59,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     loadSignatureRouteStyle("udbhavaSignatureStudioTheme","./css/udbhava-signature-studio.css?v=20261206-signature-polish-v1");
   }
   if(adminSignatureRoutes.includes(signatureRouteFile)){
-    loadSignatureRouteStyle("udbhavaSignatureAdminTheme","./css/udbhava-signature-admin.css?v=20261206-signature-polish-v1");
+    loadSignatureRouteStyle("udbhavaSignatureAdminTheme","./css/udbhava-signature-admin.css?v=20261208-people-directory-v1");
   }
   if(learnerDashboardRoutes.includes(signatureRouteFile)){
     loadSignatureRouteStyle("udbhavaSignatureDashboardTheme","./css/udbhava-signature-dashboard.css?v=20261206-dashboard-signature-v1");
