@@ -57,7 +57,7 @@ async function answerQuestion(query,auth,previousIntent){
  if(intent==="help")return {...model.answer([],query,p),_intent:intent};
  if(intent!=="knowledge"){const operational=await answerOperational(intent,query,auth,ctx);if(operational)return {...operational,_intent:intent};}
  const index=await sourceIndex(auth,query,ctx),matches=model.search(index,query,5),result=model.answer(matches,query,p);
- if(!matches.length)return {text:"I couldn’t find a matching published source for that question in the content available to your role. Try naming the subject, class, chapter or exam. You can also open the Study Library or Help Centre.",sources:[],_intent:"knowledge"};
+ if(!matches.length)return {text:"I couldn’t find a matching published source for that question in the content available to your role. Try naming the subject, class, chapter or exam. You can also open the Study Library or Help Centre. I won’t guess.",sources:[],_intent:"knowledge"};
  return {...result,sources:result.sources.map(source=>({...source,path:source.path||""})),_intent:intent};
 }
 function addFallback(message){let a=document.getElementById("egKnowledgeAssistantFallback");if(!a){a=el("a","eg-ka-fallback");a.id="egKnowledgeAssistantFallback";document.body.appendChild(a);}a.href="./help.html";a.textContent="Ask Udbhava AI unavailable · help";a.setAttribute("aria-label","Udbhava AI could not load knowledge. Open Help.");if(message)a.title=message;}
