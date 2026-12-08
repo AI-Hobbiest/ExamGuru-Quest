@@ -214,7 +214,12 @@
   function currentSession() {
     try {
       const value = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
-      if (!value || value.demoAccount !== true || !Number.isFinite(Date.parse(value.expiresAt)) || Date.now() >= Date.parse(value.expiresAt)) return null;
+      if (!value || value.demoAccount !== true) return null;
+      if (!Number.isFinite(Date.parse(value.expiresAt)) || Date.now() >= Date.parse(value.expiresAt)) {
+        sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");
+        clearSession();
+        return null;
+      }
       return value;
     } catch (_) { return null; }
   }
