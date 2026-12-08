@@ -213,4 +213,5 @@
   }
   render();
   renderSubjectLaunches();
+  window.addEventListener("examguru-demo-assessment-data-ready", render);
 })();
