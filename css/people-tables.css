@@ -1,0 +1,23 @@
+/* Shared readable tables for institution people and enrolment records. */
+.people-table-wrap{width:100%;max-width:100%;overflow:auto;border:1px solid #e5e9f0;border-radius:14px;background:#fff;overscroll-behavior-inline:contain}
+.people-table{width:100%;min-width:820px;border-collapse:separate;border-spacing:0;background:#fff;color:#34445b;font-size:.8rem}
+.people-table thead th{position:sticky;top:0;z-index:1;padding:13px 14px;background:#f2f4fa;border-bottom:1px solid #e2e6ef;color:#58647c;text-align:left;font-size:.69rem;font-weight:850;letter-spacing:.045em;text-transform:uppercase;white-space:nowrap}
+.people-table tbody td{padding:12px 14px;border-bottom:1px solid #edf0f4;color:#48566c;vertical-align:middle;line-height:1.4}
+.people-table tbody tr:nth-child(even) td{background:#fbfcfe}
+.people-table tbody tr:hover td{background:#f5f7fc}
+.people-table tbody tr:last-child td{border-bottom:0}
+.people-table-empty{text-align:center!important;padding:22px!important;color:#8a94a7!important}
+.people-status-badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 9px;border-radius:999px;font-size:.68rem;font-weight:850;white-space:nowrap}
+.people-status-badge.is-active{background:#e9f6ed;color:#32764b}
+.people-status-badge.is-inactive{background:#f2f0f4;color:#767586}
+.people-row-action{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 11px;border:1px solid #dcd7ef;border-radius:9px;background:#f6f4fc;color:#413b83;font:inherit;font-size:.72rem;font-weight:800;white-space:nowrap;cursor:pointer}
+.people-row-action:hover{background:#ece8fa;border-color:#c9c0e8}
+.people-row-action:disabled{opacity:.45;cursor:not-allowed}
+.people-table-wrap:focus-visible{outline:3px solid rgba(94,83,166,.35);outline-offset:3px}
+@media(max-width:600px){.people-table{min-width:760px}.people-table thead th,.people-table tbody td{padding:11px 12px}}
+body.eg-theme-dark .people-table-wrap,body.eg-theme-dark .people-table{background:#303e4d;border-color:#526578;color:#e5edf4}
+body.eg-theme-dark .people-table thead th{background:#3a4a5b;border-color:#526578;color:#d7e1ea}
+body.eg-theme-dark .people-table tbody td{border-color:#46596a;color:#dce6ee}
+body.eg-theme-dark .people-table tbody tr:nth-child(even) td{background:#344555}
+body.eg-theme-dark .people-table tbody tr:hover td{background:#3b5062}
+body.eg-theme-dark .people-table-empty{color:#b7c4d0!important}

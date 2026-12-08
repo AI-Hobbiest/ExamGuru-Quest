@@ -148,13 +148,34 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Student enrolments",group:"People & enrolments",icon:"🎓",href:"./institution-enrolments.html",page:"institution-enrolments.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"User Management",group:"Institution",icon:"👥",href:"./user-management.html",page:"user-management.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Institution content",group:"Institution",icon:"📥",href:"./institution-content.html",page:"institution-content.html",auth:"institution",institutionRoles:["school_admin"]},
-    {label:"Competitive Exams",group:"Institution",icon:"⚖️",href:"./institution-competitive-exams.html",page:"institution-competitive-exams.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"My teaching workspace",group:"Teaching",icon:"🧑‍🏫",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher"]},
     {label:"Institution overview (read only)",group:"Institution",icon:"👁️",href:"./institution-operations.html",page:"institution-operations.html",auth:"institution",institutionRoles:["institution_viewer"]},
     {label:"Release & maintenance",group:"Platform operations",icon:"⚙️",href:"./admin.html#tab-operations",page:"admin.html",hash:"#tab-operations",auth:"admin"}
   ];
+
+  async function loadInstitutionCompetitiveExamLinks(auth){
+    const fallback=[
+      {examId:"CLAT",name:"CLAT UG",category:"law",status:"active"},
+      {examId:"JEE_MAIN",name:"JEE Main",category:"national",status:"planned"},
+      {examId:"JEE_ADVANCED",name:"JEE Advanced",category:"national",status:"planned"},
+      {examId:"NEET_UG",name:"NEET UG",category:"national",status:"planned"},
+      {examId:"CUET_UG",name:"CUET UG",category:"national",status:"planned"},
+      {examId:"NDA",name:"NDA (10+2)",category:"defence",status:"planned"},
+      {examId:"IPMAT",name:"IPMAT",category:"management",status:"planned"}
+    ];
+    let exams=fallback;
+    try{const response=await fetch("./data/competitive-exams/catalog.json",{cache:"no-store"});if(response.ok){const catalogue=await response.json();if(Array.isArray(catalogue.exams)&&catalogue.exams.length)exams=catalogue.exams;}}catch(_){}
+    let subscribed=new Set();
+    try{const grants=window.ExamGuruLocalIAM?.getEntitlements(auth.institutionId)?.competitiveExams;if(grants?.enabled&&Array.isArray(grants.examIds))subscribed=new Set(grants.examIds.map(x=>String(x).toUpperCase()));}catch(_){}
+    const icons={law:"⚖️",national:"🎓",defence:"🛡️",management:"📊"};
+    return exams.filter(exam=>exam&&exam.examId&&exam.name&&exam.status!=="inactive").map(exam=>{
+      const examId=String(exam.examId).toUpperCase(),hasSubscription=subscribed.has(examId),isLive=exam.status==="active";
+      return {label:exam.name,group:"Competitive Exams",icon:icons[exam.category]||"🏅",href:"./institution-competitive-exams.html?exam="+encodeURIComponent(examId),page:"institution-competitive-exams.html",examId,auth:"institution",institutionRoles:["school_admin","hod"],disabled:!hasSubscription||!isLive,status:!hasSubscription?"Not subscribed":!isLive?"Coming soon":"Subscribed"};
+    });
+  }
+
   function node(tag,className,text){const element=document.createElement(tag);if(className)element.className=className;if(text!==undefined)element.textContent=text;return element;}
-  function getLocation(){const last=location.pathname.split("/").filter(Boolean).pop()||"index.html";const file=last.includes(".")?last:"index.html";const params=new URLSearchParams(location.search);return {file,subject:params.get("subject")||"",hash:location.hash||""};}
+  function getLocation(){const last=location.pathname.split("/").filter(Boolean).pop()||"index.html";const file=last.includes(".")?last:"index.html";const params=new URLSearchParams(location.search);return {file,subject:params.get("subject")||"",exam:params.get("exam")||"",hash:location.hash||""};}
   function loadRouteAccess(){
     if(window.UdbhavaRouteAccess)return Promise.resolve(window.UdbhavaRouteAccess);
     return new Promise((resolve,reject)=>{
@@ -167,7 +188,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       document.head.appendChild(script);
     });
   }
-  function isActive(item,current){if(item.page!==current.file)return false;if(item.subject)return item.subject===current.subject;if(item.hash)return current.hash===item.hash||(current.file==="profile.html"&&!current.hash&&item.hash==="#profile");if(item.page==="dashboard.html")return current.hash!=="#rewards"&&current.hash!=="#subjects";if(item.page==="profile.html")return !["#profile","#history","#rewards","#backup"].includes(current.hash);return item.page!=="practice.html"&&!item.hash;}
+  function isActive(item,current){if(item.page!==current.file)return false;if(item.examId)return item.examId===current.exam;if(item.subject)return item.subject===current.subject;if(item.hash)return current.hash===item.hash||(current.file==="profile.html"&&!current.hash&&item.hash==="#profile");if(item.page==="dashboard.html")return current.hash!=="#rewards"&&current.hash!=="#subjects";if(item.page==="profile.html")return !["#profile","#history","#rewards","#backup"].includes(current.hash);return item.page!=="practice.html"&&!item.hash;}
   function readStaticStudent(){
     try{
       if(window.C10StudentAuth&&window.C10StudentAuth.currentUser)return window.C10StudentAuth.currentUser();
@@ -378,7 +399,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     if(!auth.localTestMode&&auth.role==="admin"){try{sessionStorage.setItem("examguru_active_role_v1","platform_admin");}catch(_){}}
     if(auth.localTestMode&&current.file==="admin.html"&&auth.role!=="admin"){location.replace(auth.role==="institution"?"./institution-operations.html":auth.role==="parent"?"./parent.html":"./dashboard.html");return;}
     if(auth.role==="student_pending"){try{sessionStorage.setItem("examguru_student_access_notice_v1","Student access is not ready: this account has no class or learning cohort assigned. Ask the Institution Admin to assign an existing class/cohort, then sign in again.");sessionStorage.setItem("examguru_rbac_test_role_v1","platform_admin");}catch(_){}location.replace("./admin.html#tab-overview");return;}
-    if(current.file.startsWith("institution-")&&current.file!=="institution-operations.html"&&!(auth.role==="admin"||(auth.role==="institution"&&auth.institutionRole==="school_admin")||(current.file==="institution-learning.html"&&auth.role==="student"))){location.replace(routeAccess.landingFor(auth));return;}
+    if(current.file.startsWith("institution-")&&current.file!=="institution-operations.html"&&!(auth.role==="admin"||(auth.role==="institution"&&auth.institutionRole==="school_admin")||(current.file==="institution-competitive-exams.html"&&auth.role==="institution"&&auth.institutionRole==="hod")||(current.file==="institution-learning.html"&&auth.role==="student"))){location.replace(routeAccess.landingFor(auth));return;}
     if(current.file==="user-management.html"&&!(auth.role==="admin"||(auth.role==="institution"&&auth.institutionRole==="school_admin"))){location.replace(auth.role==="institution"?"./assigned-test.html":auth.role==="parent"?"./parent.html":"./dashboard.html");return;}
     const isClatStudent=auth.role==="student"&&String(auth.classId||"").toUpperCase()==="CLAT";
     const clatExperience=current.file==="clat.html"||current.file==="clat-login.html"||isClatStudent;
@@ -394,6 +415,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     identity.append(node("div","c10-user-class",auth.role==="admin"?"Administrator":auth.role==="student"?(String(auth.classId||"").toUpperCase()==="CLAT"?"CLAT UG 2027":"Class "+String(auth.classId||"not assigned")):auth.role==="parent"?"Parent / Guardian":auth.role==="institution"?(auth.institutionRole==="hod"?"Head of Department":(auth.institutionRole||"Institution member").replace(/_/g," ")):"Sign in to begin"));
     sidebarTop.appendChild(identity);sidebar.appendChild(sidebarTop);
     const list=node("nav","c10-nav-list");list.setAttribute("aria-label","Learning and account");
+    const institutionExamLinks=auth.role==="institution"&&["school_admin","hod"].includes(auth.institutionRole)?await loadInstitutionCompetitiveExamLinks(auth):[];
     const visibleLinks=links.filter(item=>{
       if(item.auth!==auth.role)return false;
       if(item.institutionOnly&&!auth.institutionId)return false;
@@ -405,6 +427,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       if(item.classIds&&!item.classIds.includes(String(auth.classId||"")))return false;
       return true;
     });
+    visibleLinks.push(...institutionExamLinks);
     if(!["guest","student_pending"].includes(auth.role))visibleLinks.push({label:"Ask Udbhava AI",icon:"✦",action:"open-ai"});
     const moduleDefinitions={
       learn:{name:"Udbhava Learn",description:"Learning & practice",icon:"🎓"},
