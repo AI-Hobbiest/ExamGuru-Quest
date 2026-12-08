@@ -9,8 +9,14 @@
   const DEFAULT_ITERATIONS = 600000;
   const text = value => String(value == null ? "" : value).trim();
   const normalize = value => text(value).toLowerCase();
-  const safeRead = key => { try { return JSON.parse(localStorage.getItem(key) || "null"); } catch (_) { return null; } };
-  const safeWrite = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (_) { return false; } };
+  const nativeStorage = (() => { try { return window.localStorage || localStorage; } catch (_) { return null; } })();
+  const browserStorage = window.ExamGuruBrowserMemory || {
+    getItem(key) { try { return nativeStorage ? nativeStorage.getItem(key) : null; } catch (_) { return null; } },
+    setItem(key,value) { try { if (!nativeStorage) return false; nativeStorage.setItem(key,value); return true; } catch (_) { return false; } },
+    removeItem(key) { try { nativeStorage && nativeStorage.removeItem(key); } catch (_) {} }
+  };
+  const safeRead = key => { try { return JSON.parse(browserStorage.getItem(key) || "null"); } catch (_) { return null; } };
+  const safeWrite = (key, value) => { try { return browserStorage.setItem(key, JSON.stringify(value)) === true; } catch (_) { return false; } };
   const decode = value => Uint8Array.from(atob(String(value || "")), c => c.charCodeAt(0));
   const encode = bytes => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
   function equal(a, b) {
@@ -171,7 +177,7 @@
   }
   async function login(usernameInput, password) {
     const username = normalize(usernameInput);
-    if (!username) return null;
+    if (!["bhanu","bhanuprof","bhanustudent"].includes(username)) return null;
     const db = await loadAccounts();
     const account = db.accounts.find(row => normalize(row.username) === username && row.active !== false);
     if (!account) return null;
