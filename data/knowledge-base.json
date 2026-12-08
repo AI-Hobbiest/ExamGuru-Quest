@@ -1,5 +1,154 @@
 {
   "schemaVersion": 1,
   "kind": "knowledge-base-manifest",
-  "resources": []
+  "resources": [
+    {
+      "resourceId": "udbhava-assistant-intro",
+      "title": "What is Udbhava AI?",
+      "summary": "Udbhava AI is a role-aware learning assistant. It searches published learning resources, enabled question banks and content that the active institution has published for the signed-in role. It does not combine private content across institutions and does not invent answers when no published source matches.",
+      "content": "Ask about a school subject, chapter, concept, published question bank, enabled exam package or platform workspace. Udbhava AI uses retrieved sources and links to them. Some operational answers are restricted to roles allowed to see those records. It is a retrieval assistant, not a general-purpose live internet or cloud LLM service.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "help.html"
+    },
+    {
+      "resourceId": "science-photosynthesis-basics",
+      "title": "Photosynthesis",
+      "subject": "Science",
+      "chapter": "Nutrition in Plants",
+      "summary": "Photosynthesis is the process by which green plants make food using sunlight. Chlorophyll in leaves absorbs light energy. Plants use carbon dioxide from the air and water from the soil to make glucose, and oxygen is released.",
+      "content": "Word equation: carbon dioxide + water —(light energy and chlorophyll)→ glucose + oxygen. Roots absorb water, leaves take in carbon dioxide through tiny openings called stomata, and chlorophyll captures light energy. Glucose is used by the plant or stored as starch.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "study.html"
+    },
+    {
+      "resourceId": "science-force-motion-gravity",
+      "title": "Force, motion and gravity",
+      "subject": "Science",
+      "chapter": "Motion and Forces",
+      "summary": "A force is a push or a pull. A force can change an object's speed, direction or shape. Gravity is the attractive force between objects with mass; near Earth it pulls objects toward Earth's centre.",
+      "content": "Balanced forces do not change an object's motion. Unbalanced forces can make an object start moving, stop, speed up, slow down or change direction. Friction is a force that opposes motion between surfaces in contact.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "study.html"
+    },
+    {
+      "resourceId": "science-water-cycle",
+      "title": "The water cycle",
+      "subject": "Science",
+      "chapter": "Water",
+      "summary": "The water cycle is the continuous movement of water between Earth's surface and the atmosphere. Its main processes include evaporation, condensation and precipitation.",
+      "content": "Heat from the Sun causes water to evaporate. Water vapour cools and condenses into tiny droplets that form clouds. When droplets become heavy enough, water falls as precipitation such as rain. Water collects in rivers, lakes, oceans and the ground, and the cycle continues.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "study.html"
+    },
+    {
+      "resourceId": "mathematics-fractions-basics",
+      "title": "Understanding fractions",
+      "subject": "Mathematics",
+      "chapter": "Fractions",
+      "summary": "A fraction represents equal parts of a whole. The numerator is the top number and tells how many parts are considered. The denominator is the bottom number and tells how many equal parts make the whole.",
+      "content": "For example, 3/4 means three of four equal parts. Equivalent fractions have the same value, such as 1/2 and 2/4. To add or subtract fractions, use a common denominator. To multiply fractions, multiply the numerators and denominators, then simplify when possible.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "study.html"
+    },
+    {
+      "resourceId": "english-nouns-verbs-basics",
+      "title": "Nouns and verbs",
+      "subject": "English",
+      "chapter": "Parts of Speech",
+      "summary": "A noun names a person, place, thing or idea. A verb expresses an action or a state of being. In the sentence “The student reads a book”, student and book are nouns, while reads is the verb.",
+      "content": "Common nouns name general people, places or things; proper nouns name specific ones and begin with a capital letter. Action verbs include run, write and think. Forms of the verb be (am, is, are, was, were) can express a state of being.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "study.html"
+    },
+    {
+      "resourceId": "social-democracy-basics",
+      "title": "What is democracy?",
+      "subject": "Social Science",
+      "chapter": "Democracy",
+      "summary": "Democracy is a form of government in which people have the power to choose their representatives and influence public decisions. Elections are one important way citizens participate.",
+      "content": "In a representative democracy, citizens elect representatives for a fixed term. Key ideas include political equality, participation, rule of law, accountability and protection of rights.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "study.html"
+    },
+    {
+      "resourceId": "platform-how-to-practice-mcqs",
+      "title": "How to start MCQ practice",
+      "summary": "Students open MCQ Practice from the Learn navigation, choose a subject and chapter available for their assigned class, select a practice mode and answer questions. Availability depends on the assigned class and curriculum content enabled for the institution.",
+      "content": "The dashboard and practice page show the subjects available to the active student profile. If a subject or chapter is missing, check the assigned class and the institution's curriculum entitlement. An administrator or teacher can confirm the published question bank and assignment.",
+      "status": "published",
+      "audienceRoles": [
+        "student",
+        "parent",
+        "teacher",
+        "hod",
+        "school_admin",
+        "institution_viewer",
+        "platform_admin"
+      ],
+      "path": "practice.html"
+    }
+  ]
 }
