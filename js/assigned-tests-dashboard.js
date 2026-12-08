@@ -30,5 +30,7 @@
       card.append(title,meta,state,link);root.appendChild(card);
     });
   }
-  render().catch(()=>{root.textContent="Assigned tests could not be loaded. Please refresh the page.";});
+  const renderSafely=()=>render().catch(()=>{root.textContent="Assigned tests could not be loaded. Please refresh the page.";});
+  renderSafely();
+  window.addEventListener("examguru-demo-assessment-data-ready", renderSafely);
 })();
