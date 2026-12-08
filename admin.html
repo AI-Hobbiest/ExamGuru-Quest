@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="./css/app-shell.css?v=20261106-persistent-topbar-v1">
 <link rel="stylesheet" href="./css/admin.css">
 <link rel="stylesheet" href="./css/question-media.css">
-<link rel="stylesheet" href="./css/theme-roles-v2.css?v=quest3">
+
 <style>
 .eg-lms-admin-hero{background:linear-gradient(118deg,#E9EBF5 0%,#F7F5ED 54%,#E9EFE5 100%)!important;color:#2D304F!important;border:1px solid #D8D9E7;box-shadow:0 13px 32px rgba(44,49,88,.08)!important}
 .eg-lms-admin-hero h1{color:#2C3158!important}.eg-lms-admin-hero p{color:#6F7184!important}.eg-lms-admin-hero .admin-kicker{color:#3C416F!important}
@@ -102,7 +102,7 @@
           <a class="lms-admin-launch-card" href="#tab-leaderboard"><span class="lms-admin-card-icon">🏆</span><span class="lms-admin-card-copy"><strong>Performance insights</strong><small>Leaderboards and imported learning analytics</small></span><span class="lms-admin-arrow">↗</span></a>
           <a class="lms-admin-launch-card" href="#tab-operations"><span class="lms-admin-card-icon">⚙️</span><span class="lms-admin-card-copy"><strong>Platform operations</strong><small>Release checks, maintenance and publishing workflow</small></span><span class="lms-admin-arrow">↗</span></a>
         </div>
-        <div class="lms-admin-footnote"><strong>Current architecture:</strong> ExamGuru is still using local/browser storage for several workflows. Cloud database and centralised services remain a later stage; this administration hub is designed to grow with that migration.</div>
+        <div class="lms-admin-footnote"><strong>Current architecture:</strong> Udbhava currently uses local/browser storage for several workflows. Cloud database and centralised services remain a later stage; this administration hub is designed to grow with that migration.</div>
         <div id="overviewStatus" class="admin-status" role="status">Loading curriculum catalogue and resource manifest…</div>
       </section>
 
@@ -301,7 +301,7 @@
         <div id="paperPreviewStatus" class="admin-muted">No paper generated in this session.</div>
         <div id="paperPreview" class="admin-feature-list"></div>
         <div id="paperResultActions" class="admin-actions" hidden><button class="admin-btn secondary" type="button" id="downloadPaperJsonBtn">Download paper JSON</button><button class="admin-btn secondary" type="button" id="openPaperOnlineBtn">Open online exam</button><button class="admin-btn secondary" type="button" id="printStudentPaperBtn">Print / Save question paper PDF</button><button class="admin-btn secondary" type="button" id="printAnswerBookletBtn">Print / Save answer booklet PDF</button><button class="admin-btn secondary" type="button" id="printTeacherPaperBtn">Print evaluator copy / Save PDF</button></div>
-        <div class="admin-footnote">Imported question pools and generated drafts are stored in this browser using ExamGuru’s versioned local storage adapter. They are not committed to GitHub automatically. Do not import confidential examination content into this public-repository MVP.</div>
+        <div class="admin-footnote">Imported question pools and generated drafts are stored in this browser using Udbhava’s versioned local storage adapter. They are not committed to GitHub automatically. Do not import confidential examination content into this public-repository MVP.</div>
       </section>
       <section class="admin-panel eg-surface" id="tab-knowledge">
         <h2>Knowledge base and source files</h2>
@@ -368,7 +368,7 @@
 
         <section class="admin-content" id="familyAccessPanel" style="border:1px solid var(--c10-line);border-radius:14px;padding:14px;margin:18px 0">
           <h3>Family access · parent accounts and child links</h3>
-          <p class="admin-muted">Create parent logins and map each parent to one or more student accounts. A student may be linked to more than one parent. After publishing the exported file, parents sign in from the main ExamGuru home page using this username/password form; their account opens the Family Dashboard.</p>
+          <p class="admin-muted">Create parent logins and map each parent to one or more student accounts. A student may be linked to more than one parent. After publishing the exported file, parents sign in from the main Udbhava home page using this username/password form; their account opens the Family Dashboard.</p>
           <div class="admin-notice"><strong>Local MVP privacy limit:</strong> <code>family-access.json</code> is public in this repository. Use aliases rather than full legal names, and classroom-only passwords. This is not production-grade authentication or confidential family data storage.</div>
           <h4>Create parent account</h4>
           <div class="admin-form-grid">

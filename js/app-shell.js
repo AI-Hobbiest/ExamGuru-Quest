@@ -67,7 +67,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     let link=document.getElementById(signatureSystemId);
     if(!link){
       link=document.createElement("link");link.id=signatureSystemId;link.rel="stylesheet";
-      link.href="./css/udbhava-signature-system.css?v=20261208-ivory-sage-indigo-v1";
+      link.href="./css/udbhava-signature-system.css?v=20261208-ivory-sage-indigo-v2";
       document.head.appendChild(link);
     }
     return link;
@@ -583,7 +583,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     themeToggle.id="c10ThemeToggle";themeToggle.type="button";
     updateThemeButton(themeToggle,document.body.classList.contains("eg-theme-dark"));
     themeToggle.addEventListener("click",()=>applyTheme(document.body.classList.contains("eg-theme-dark")?"light":"dark"));
-    mobileBar.append(toggle,mobileBrand,mobileCopy);if(mobileBar._workspaceSwitcher)mobileBar.appendChild(mobileBar._workspaceSwitcher);mobileBar.append(themeToggle);
+    mobileBar.append(toggle,mobileBrand,mobileCopy);if(mobileBar._workspaceSwitcher){mobileBar.appendChild(mobileBar._workspaceSwitcher);mobileBar.classList.add("has-workspace-switcher");}mobileBar.append(themeToggle);
     if(auth.role!=="guest"){
       const isPreviewSession=auth.localTestMode&&auth.role!=="admin";
       const logout=node("button","c10-header-signout",isPreviewSession?"↩ Exit preview":"↪ Sign out");

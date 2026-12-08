@@ -1,121 +1,121 @@
 /* Udbhava Signature — Phase 6: Platform governance and administration.
    Presentation-only layer; account, role, institution, demo and release workflows stay intact. */
 body.udbhava-admin-page .admin-hero{
-  padding:clamp(28px,4vw,46px)!important;border:1px solid #e5dfd1!important;
+  padding:clamp(28px,4vw,46px)!important;border:1px solid #E4E0D4!important;
   border-radius:0 0 27px 27px!important;
-  background:linear-gradient(118deg,#f1efe6 0%,#edf2e9 55%,#f5efe3 100%)!important;
+  background:linear-gradient(118deg,#F5F0E2 0%,#E9EFE5 55%,#F5F0E2 100%)!important;
   box-shadow:0 12px 32px rgba(45,40,76,.065)!important;
 }
-body.udbhava-admin-page .admin-hero h1{color:#302a59!important;font-size:clamp(2rem,4vw,2.8rem)!important;letter-spacing:-.045em!important;font-weight:840!important}
-body.udbhava-admin-page .admin-hero p{color:#716d87!important;line-height:1.65!important}
-body.udbhava-admin-page .admin-kicker{color:#6d8b72!important;letter-spacing:.14em!important}
-body.udbhava-admin-page .brand-signature{color:#777387!important}
+body.udbhava-admin-page .admin-hero h1{color:#2C3158!important;font-size:clamp(2rem,4vw,2.8rem)!important;letter-spacing:-.045em!important;font-weight:840!important}
+body.udbhava-admin-page .admin-hero p{color:#6F7184!important;line-height:1.65!important}
+body.udbhava-admin-page .admin-kicker{color:#7B927C!important;letter-spacing:.14em!important}
+body.udbhava-admin-page .brand-signature{color:#6F7184!important}
 body.udbhava-admin-page .admin-wrap{max-width:1320px!important;margin:24px auto!important;padding:0 clamp(15px,2.4vw,30px) 64px!important;gap:19px!important}
 body.udbhava-admin-page .admin-notice{
   border:1px solid #e8d8b6!important;border-left:4px solid #c5a25f!important;border-radius:14px!important;
   background:#fbf6e9!important;color:#68542e!important;padding:15px 17px!important;line-height:1.6!important;
 }
 body.udbhava-admin-page #adminAuthBanner{
-  border:1px solid #dfe4d7!important;border-radius:18px!important;background:#fffefa!important;
+  border:1px solid #dfe4d7!important;border-radius:18px!important;background:#FFFEFA!important;
   box-shadow:0 7px 22px rgba(45,40,76,.045)!important;padding:19px!important;
 }
-body.udbhava-admin-page #adminAuthBanner h2{color:#302a59!important;font-size:1.1rem!important}
-body.udbhava-admin-page #adminAuthBanner .admin-muted{color:#716d87!important;line-height:1.6!important}
-body.udbhava-admin-page .admin-status{border:1px solid #e2e0d4!important;border-radius:12px!important;background:#f7f5ed!important;color:#5d596c!important}
+body.udbhava-admin-page #adminAuthBanner h2{color:#2C3158!important;font-size:1.1rem!important}
+body.udbhava-admin-page #adminAuthBanner .admin-muted{color:#6F7184!important;line-height:1.6!important}
+body.udbhava-admin-page .admin-status{border:1px solid #E4E0D4!important;border-radius:12px!important;background:#F7F5ED!important;color:#5d596c!important}
 body.udbhava-admin-page .admin-status.success{background:#edf3e9!important;border-color:#d7e3d4!important;color:#3e5b45!important}
 body.udbhava-admin-page .admin-status.error{background:#fbefed!important;border-color:#ebd0cd!important;color:#93464b!important}
 body.udbhava-admin-page .lms-admin-welcome h2,
-body.udbhava-admin-page #tab-overview h2{color:#302a59!important}
-body.udbhava-admin-page .lms-admin-status{border:1px solid #dce5d8!important;background:#edf2e9!important;color:#47624d!important}
-body.udbhava-admin-page .lms-status-dot{background:#6d8b72!important;box-shadow:0 0 0 4px #e3ecdf!important}
-body.udbhava-admin-page .lms-admin-section-heading h3{color:#40386f!important;font-weight:790!important}
+body.udbhava-admin-page #tab-overview h2{color:#2C3158!important}
+body.udbhava-admin-page .lms-admin-status{border:1px solid #CED9CA!important;background:#E9EFE5!important;color:#47624d!important}
+body.udbhava-admin-page .lms-status-dot{background:#7B927C!important;box-shadow:0 0 0 4px #E9EFE5!important}
+body.udbhava-admin-page .lms-admin-section-heading h3{color:#3C416F!important;font-weight:790!important}
 body.udbhava-admin-page .admin-stat{
-  border:1px solid #e5dfd1!important;border-radius:17px!important;background:#fffefa!important;
+  border:1px solid #E4E0D4!important;border-radius:17px!important;background:#FFFEFA!important;
   box-shadow:0 6px 18px rgba(45,40,76,.04)!important;padding:18px!important;
 }
-body.udbhava-admin-page .admin-stat strong{color:#302a59!important;font-variant-numeric:tabular-nums}
-body.udbhava-admin-page .admin-stat span{color:#716d87!important}
+body.udbhava-admin-page .admin-stat strong{color:#2C3158!important;font-variant-numeric:tabular-nums}
+body.udbhava-admin-page .admin-stat span{color:#6F7184!important}
 body.udbhava-admin-page .lms-admin-launch-card{
-  border:1px solid #e5dfd1!important;border-radius:16px!important;
-  background:linear-gradient(145deg,#fffefa,#f7f5ed)!important;color:#37334e!important;
+  border:1px solid #E4E0D4!important;border-radius:16px!important;
+  background:linear-gradient(145deg,#FFFEFA,#F7F5ED)!important;color:#37334e!important;
   box-shadow:0 6px 17px rgba(45,40,76,.04)!important;
 }
 body.udbhava-admin-page .lms-admin-launch-card:hover{border-color:#cbdac8!important;box-shadow:0 10px 24px rgba(45,40,76,.08)!important}
-body.udbhava-admin-page .lms-admin-card-icon{background:#edf2e9!important;color:#40386f!important;border-radius:13px!important}
-body.udbhava-admin-page .lms-admin-launch-card:nth-child(3n+2) .lms-admin-card-icon{background:#f1efe6!important}
-body.udbhava-admin-page .lms-admin-launch-card:nth-child(3n) .lms-admin-card-icon{background:#f7f0df!important}
-body.udbhava-admin-page .lms-admin-card-copy strong{color:#302a59!important}
-body.udbhava-admin-page .lms-admin-card-copy small{color:#777387!important;line-height:1.5!important}
-body.udbhava-admin-page .lms-admin-footnote{border-color:#e5dfd1!important;border-radius:13px!important;background:#f7f5ed!important;color:#716d87!important}
+body.udbhava-admin-page .lms-admin-card-icon{background:#E9EFE5!important;color:#3C416F!important;border-radius:13px!important}
+body.udbhava-admin-page .lms-admin-launch-card:nth-child(3n+2) .lms-admin-card-icon{background:#F5F0E2!important}
+body.udbhava-admin-page .lms-admin-launch-card:nth-child(3n) .lms-admin-card-icon{background:#F5F0E2!important}
+body.udbhava-admin-page .lms-admin-card-copy strong{color:#2C3158!important}
+body.udbhava-admin-page .lms-admin-card-copy small{color:#6F7184!important;line-height:1.5!important}
+body.udbhava-admin-page .lms-admin-footnote{border-color:#E4E0D4!important;border-radius:13px!important;background:#F7F5ED!important;color:#6F7184!important}
 body.udbhava-admin-page .admin-panel[id^="tab-"]{
-  border:1px solid #e5dfd1!important;border-radius:21px!important;background:#fffefa!important;
+  border:1px solid #E4E0D4!important;border-radius:21px!important;background:#FFFEFA!important;
   box-shadow:0 8px 23px rgba(45,40,76,.045)!important;padding:clamp(20px,2.6vw,29px)!important;
 }
-body.udbhava-admin-page .admin-panel[id^="tab-"]>h2{color:#302a59!important;font-size:1.16rem!important;font-weight:800!important}
+body.udbhava-admin-page .admin-panel[id^="tab-"]>h2{color:#2C3158!important;font-size:1.16rem!important;font-weight:800!important}
 body.udbhava-admin-page .admin-panel[id^="tab-"] .admin-muted,
-body.udbhava-admin-page .admin-panel[id^="tab-"] .admin-footnote{color:#716d87!important;line-height:1.58!important}
+body.udbhava-admin-page .admin-panel[id^="tab-"] .admin-footnote{color:#6F7184!important;line-height:1.58!important}
 body.udbhava-admin-page .admin-btn{
   min-height:43px!important;padding:10px 15px!important;border-radius:12px!important;
-  background:linear-gradient(112deg,#302a59,#40386f)!important;color:#fffefa!important;
+  background:linear-gradient(112deg,#2C3158,#3C416F)!important;color:#FFFEFA!important;
   font-weight:790!important;box-shadow:0 6px 16px rgba(64,56,111,.13)!important;
 }
-body.udbhava-admin-page .admin-btn.secondary{background:#edf2e9!important;color:#40386f!important;border:1px solid #dce5d8!important;box-shadow:none!important}
+body.udbhava-admin-page .admin-btn.secondary{background:#E9EFE5!important;color:#3C416F!important;border:1px solid #CED9CA!important;box-shadow:none!important}
 body.udbhava-admin-page .admin-btn.danger{background:#fbefed!important;color:#93464b!important;border:1px solid #ebd0cd!important;box-shadow:none!important}
 body.udbhava-admin-page .admin-btn:focus-visible{outline:3px solid rgba(197,162,95,.45)!important;outline-offset:3px!important}
-body.udbhava-admin-page .admin-chip{background:#edf2e9!important;color:#405c46!important}
-body.udbhava-admin-page .admin-chip.warning{background:#f7f0df!important;color:#795c2b!important}
+body.udbhava-admin-page .admin-chip{background:#E9EFE5!important;color:#405c46!important}
+body.udbhava-admin-page .admin-chip.warning{background:#F5F0E2!important;color:#795c2b!important}
 body.udbhava-admin-page .admin-chip.good{background:#e8f1e5!important;color:#3e6648!important}
 body.udbhava-admin-page .io-wrap{
   max-width:1320px!important;margin:24px auto!important;padding:0 clamp(15px,2.4vw,30px) 64px!important;gap:20px!important;
 }
 body.udbhava-admin-page .io-hero{
-  padding:clamp(25px,3.5vw,40px)!important;border:1px solid #e5dfd1!important;border-radius:25px!important;
-  background:linear-gradient(120deg,#f1efe6,#edf2e9 58%,#f5efe3)!important;
+  padding:clamp(25px,3.5vw,40px)!important;border:1px solid #E4E0D4!important;border-radius:25px!important;
+  background:linear-gradient(120deg,#F5F0E2,#E9EFE5 58%,#F5F0E2)!important;
   box-shadow:0 12px 30px rgba(45,40,76,.06)!important;
 }
-body.udbhava-admin-page .io-hero h1{color:#302a59!important;font-size:clamp(1.9rem,3.5vw,2.55rem)!important;letter-spacing:-.04em!important}
-body.udbhava-admin-page .io-hero-copy{color:#716d87!important;line-height:1.65!important}
-body.udbhava-admin-page .io-eyebrow{color:#6d8b72!important}
+body.udbhava-admin-page .io-hero h1{color:#2C3158!important;font-size:clamp(1.9rem,3.5vw,2.55rem)!important;letter-spacing:-.04em!important}
+body.udbhava-admin-page .io-hero-copy{color:#6F7184!important;line-height:1.65!important}
+body.udbhava-admin-page .io-eyebrow{color:#7B927C!important}
 body.udbhava-admin-page .io-wrap .panel{
-  padding:clamp(20px,2.5vw,27px)!important;border:1px solid #e5dfd1!important;border-radius:20px!important;
-  background:#fffefa!important;box-shadow:0 8px 22px rgba(45,40,76,.05)!important;
+  padding:clamp(20px,2.5vw,27px)!important;border:1px solid #E4E0D4!important;border-radius:20px!important;
+  background:#FFFEFA!important;box-shadow:0 8px 22px rgba(45,40,76,.05)!important;
 }
 body.udbhava-admin-page .io-panel-heading h2,
-body.udbhava-admin-page .io-wrap .panel>h2{color:#302a59!important;font-size:1.12rem!important;font-weight:790!important}
+body.udbhava-admin-page .io-wrap .panel>h2{color:#2C3158!important;font-size:1.12rem!important;font-weight:790!important}
 body.udbhava-admin-page .io-panel-heading p,
-body.udbhava-admin-page .io-inline-note{color:#716d87!important;line-height:1.6!important}
-body.udbhava-admin-page .io-panel-icon{background:#edf2e9!important;color:#40386f!important;border-radius:13px!important}
+body.udbhava-admin-page .io-inline-note{color:#6F7184!important;line-height:1.6!important}
+body.udbhava-admin-page .io-panel-icon{background:#E9EFE5!important;color:#3C416F!important;border-radius:13px!important}
 body.udbhava-admin-page .io-wrap .field label{color:#292744!important;font-weight:760!important}
 body.udbhava-admin-page .io-wrap .field :is(input,select,textarea){
   min-height:46px!important;padding:11px 13px!important;border:1px solid #ded9ca!important;border-radius:12px!important;
-  background:#fffefa!important;color:#292744!important;
+  background:#FFFEFA!important;color:#292744!important;
 }
 body.udbhava-admin-page .io-wrap .field :is(input,select,textarea):focus{outline:none!important;border-color:#8b9f88!important;box-shadow:0 0 0 3px rgba(109,139,114,.16)!important}
 body.udbhava-admin-page .io-wrap .btn{
-  min-height:44px!important;padding:10px 15px!important;border-radius:12px!important;background:#40386f!important;
-  color:#fffefa!important;font-weight:780!important;box-shadow:0 6px 15px rgba(64,56,111,.13)!important;
+  min-height:44px!important;padding:10px 15px!important;border-radius:12px!important;background:#3C416F!important;
+  color:#FFFEFA!important;font-weight:780!important;box-shadow:0 6px 15px rgba(64,56,111,.13)!important;
 }
-body.udbhava-admin-page .io-wrap .status{border:1px solid #dce5d8!important;background:#edf2e9!important;color:#47624d!important;border-radius:12px!important;padding:13px 15px!important}
-body.udbhava-admin-page .io-wrap .item{border-color:#e5dfd1!important;background:#f7f5ed!important;border-radius:12px!important;color:#514c61!important}
+body.udbhava-admin-page .io-wrap .status{border:1px solid #CED9CA!important;background:#E9EFE5!important;color:#47624d!important;border-radius:12px!important;padding:13px 15px!important}
+body.udbhava-admin-page .io-wrap .item{border-color:#E4E0D4!important;background:#F7F5ED!important;border-radius:12px!important;color:#514c61!important}
 body.udbhava-admin-page .wrap:not(.io-wrap){max-width:1240px!important;margin:25px auto!important;padding:0 clamp(15px,2.4vw,30px) 60px!important}
 body.udbhava-admin-page .wrap:not(.io-wrap) .hero,
 body.udbhava-admin-page .wrap:not(.io-wrap) .panel{
-  padding:clamp(20px,2.6vw,29px)!important;border:1px solid #e5dfd1!important;border-radius:21px!important;
-  background:#fffefa!important;box-shadow:0 8px 23px rgba(45,40,76,.05)!important;
+  padding:clamp(20px,2.6vw,29px)!important;border:1px solid #E4E0D4!important;border-radius:21px!important;
+  background:#FFFEFA!important;box-shadow:0 8px 23px rgba(45,40,76,.05)!important;
 }
 body.udbhava-admin-page .wrap:not(.io-wrap) .hero{
-  background:linear-gradient(120deg,#f1efe6,#edf2e9 58%,#f5efe3)!important;
+  background:linear-gradient(120deg,#F5F0E2,#E9EFE5 58%,#F5F0E2)!important;
 }
-body.udbhava-admin-page .wrap:not(.io-wrap) .hero h1{color:#302a59!important;font-size:clamp(1.8rem,3.4vw,2.45rem)!important;letter-spacing:-.04em!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) .panel h2{color:#302a59!important;font-weight:790!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) .muted{color:#716d87!important;line-height:1.6!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .hero h1{color:#2C3158!important;font-size:clamp(1.8rem,3.4vw,2.45rem)!important;letter-spacing:-.04em!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .panel h2{color:#2C3158!important;font-weight:790!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .muted{color:#6F7184!important;line-height:1.6!important}
 body.udbhava-admin-page .wrap:not(.io-wrap) .field label{color:#292744!important;font-weight:760!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) .field :is(input,select,textarea){min-height:45px!important;padding:11px 13px!important;border:1px solid #ded9ca!important;border-radius:11px!important;background:#fffefa!important;color:#292744!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) .btn{min-height:43px!important;padding:10px 15px!important;border-radius:11px!important;background:#40386f!important;color:#fffefa!important;font-weight:780!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) .btn.secondary{background:#edf2e9!important;border:1px solid #dce5d8!important;color:#40386f!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .field :is(input,select,textarea){min-height:45px!important;padding:11px 13px!important;border:1px solid #ded9ca!important;border-radius:11px!important;background:#FFFEFA!important;color:#292744!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .btn{min-height:43px!important;padding:10px 15px!important;border-radius:11px!important;background:#3C416F!important;color:#FFFEFA!important;font-weight:780!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .btn.secondary{background:#E9EFE5!important;border:1px solid #CED9CA!important;color:#3C416F!important}
 body.udbhava-admin-page .wrap:not(.io-wrap) .btn.danger{background:#fbefed!important;border:1px solid #ebd0cd!important;color:#93464b!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) .table-wrap{border:1px solid #e5dfd1!important;border-radius:14px!important;background:#fffefa!important}
-body.udbhava-admin-page .wrap:not(.io-wrap) table th{background:#f1efe6!important;color:#514b65!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) .table-wrap{border:1px solid #E4E0D4!important;border-radius:14px!important;background:#FFFEFA!important}
+body.udbhava-admin-page .wrap:not(.io-wrap) table th{background:#F5F0E2!important;color:#514b65!important}
 body.udbhava-admin-page .wrap:not(.io-wrap) table td{border-color:#eee9dd!important;color:#454157!important}
 body.eg-theme-dark.udbhava-admin-page .admin-hero,
 body.eg-theme-dark.udbhava-admin-page .io-hero,
@@ -172,7 +172,7 @@ body.eg-theme-dark.udbhava-admin-page .wrap:not(.io-wrap) table td{color:#ece9f4
 /* Phase 6 — refined Udbhava people directory. */
 body.udbhava-admin-page .iam-directory-panel{
   display:block!important;overflow:hidden!important;padding:0!important;gap:0!important;
-  border:1px solid #e4dfd2!important;border-radius:24px!important;background:#fffefa!important;
+  border:1px solid #e4dfd2!important;border-radius:24px!important;background:#FFFEFA!important;
   box-shadow:0 14px 36px rgba(45,40,76,.065)!important;
 }
 body.udbhava-admin-page .iam-directory-header{
@@ -181,54 +181,54 @@ body.udbhava-admin-page .iam-directory-header{
   background:linear-gradient(115deg,#f2f0e7 0%,#eef3ea 58%,#f6f0e4 100%);
 }
 body.udbhava-admin-page .iam-directory-title{min-width:0}
-body.udbhava-admin-page .iam-directory-kicker{margin:0 0 7px;color:#6d8b72;font-size:.66rem;font-weight:850;letter-spacing:.16em}
-body.udbhava-admin-page .iam-directory-title h2{margin:0;color:#302a59;font-size:clamp(1.28rem,2.3vw,1.72rem);font-weight:830;letter-spacing:-.04em;line-height:1.14}
-body.udbhava-admin-page .iam-directory-title>p:last-child{margin:7px 0 0;color:#777387;font-size:.84rem;line-height:1.5}
+body.udbhava-admin-page .iam-directory-kicker{margin:0 0 7px;color:#7B927C;font-size:.66rem;font-weight:850;letter-spacing:.16em}
+body.udbhava-admin-page .iam-directory-title h2{margin:0;color:#2C3158;font-size:clamp(1.28rem,2.3vw,1.72rem);font-weight:830;letter-spacing:-.04em;line-height:1.14}
+body.udbhava-admin-page .iam-directory-title>p:last-child{margin:7px 0 0;color:#6F7184;font-size:.84rem;line-height:1.5}
 body.udbhava-admin-page .iam-directory-counts{display:flex;align-items:center;gap:16px;flex:none;padding:11px 15px;border:1px solid rgba(216,213,199,.8);border-radius:15px;background:rgba(255,254,250,.8)}
 body.udbhava-admin-page .iam-directory-counts>div{display:grid;gap:1px}
-body.udbhava-admin-page .iam-directory-counts strong{color:#302a59;font-size:1.18rem;line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums}
-body.udbhava-admin-page .iam-directory-counts span{color:#777387;font-size:.65rem;font-weight:760;letter-spacing:.06em;text-transform:uppercase}
+body.udbhava-admin-page .iam-directory-counts strong{color:#2C3158;font-size:1.18rem;line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums}
+body.udbhava-admin-page .iam-directory-counts span{color:#6F7184;font-size:.65rem;font-weight:760;letter-spacing:.06em;text-transform:uppercase}
 body.udbhava-admin-page .iam-directory-counts>i{width:1px;height:30px;background:#e2dfd5}
 body.udbhava-admin-page .iam-directory-active-count strong{color:#54785b}
 body.udbhava-admin-page .iam-directory-toolbar{
   display:grid;grid-template-columns:minmax(240px,1fr) minmax(155px,190px) minmax(145px,170px);
-  gap:10px;padding:17px clamp(18px,2.6vw,28px);border-bottom:1px solid #eeeae0;background:#fffefa;
+  gap:10px;padding:17px clamp(18px,2.6vw,28px);border-bottom:1px solid #eeeae0;background:#FFFEFA;
 }
-body.udbhava-admin-page .iam-directory-search{display:flex;align-items:center;gap:10px;min-width:0;min-height:45px;padding:0 13px;border:1px solid #e1dfd5;border-radius:12px;background:#fbfaf5;color:#777387}
+body.udbhava-admin-page .iam-directory-search{display:flex;align-items:center;gap:10px;min-width:0;min-height:45px;padding:0 13px;border:1px solid #e1dfd5;border-radius:12px;background:#fbfaf5;color:#6F7184}
 body.udbhava-admin-page .iam-directory-search>span{font-size:1.45rem;line-height:1;transform:translateY(-1px)}
 body.udbhava-admin-page .iam-directory-search input{width:100%;min-width:0;height:43px;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:#292744!important;font:inherit;font-size:.82rem!important}
 body.udbhava-admin-page .iam-directory-search input::placeholder{color:#9b98a4}
 body.udbhava-admin-page .iam-directory-filter{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;padding:0 11px;border:1px solid #e1dfd5;border-radius:12px;background:#fbfaf5}
 body.udbhava-admin-page .iam-directory-filter>span{color:#858194;font-size:.68rem;font-weight:800}
 body.udbhava-admin-page .iam-directory-filter select{width:100%;min-width:0;height:43px;padding:0 20px 0 0;border:0!important;background:transparent!important;color:#393552!important;box-shadow:none!important;font:inherit;font-size:.78rem!important;font-weight:760}
-body.udbhava-admin-page .iam-directory-table-wrap{overflow:auto;border:0!important;border-radius:0!important;background:#fffefa!important;box-shadow:none!important}
-body.udbhava-admin-page .iam-directory-table{width:100%;min-width:830px;border-collapse:separate;border-spacing:0;background:transparent!important;color:#302a59!important;font-size:.8rem}
-body.udbhava-admin-page .iam-directory-table thead th{padding:13px 17px;background:#f8f7f1!important;border-top:0;border-bottom:1px solid #eae6dc!important;color:#777387!important;text-align:left;font-size:.63rem!important;font-weight:850!important;letter-spacing:.105em!important;text-transform:uppercase;white-space:nowrap}
-body.udbhava-admin-page .iam-directory-table tbody td{padding:14px 17px;border-bottom:1px solid #f0ede5!important;background:#fffefa!important;color:#4c4960!important;vertical-align:middle}
+body.udbhava-admin-page .iam-directory-table-wrap{overflow:auto;border:0!important;border-radius:0!important;background:#FFFEFA!important;box-shadow:none!important}
+body.udbhava-admin-page .iam-directory-table{width:100%;min-width:830px;border-collapse:separate;border-spacing:0;background:transparent!important;color:#2C3158!important;font-size:.8rem}
+body.udbhava-admin-page .iam-directory-table thead th{padding:13px 17px;background:#f8f7f1!important;border-top:0;border-bottom:1px solid #eae6dc!important;color:#6F7184!important;text-align:left;font-size:.63rem!important;font-weight:850!important;letter-spacing:.105em!important;text-transform:uppercase;white-space:nowrap}
+body.udbhava-admin-page .iam-directory-table tbody td{padding:14px 17px;border-bottom:1px solid #f0ede5!important;background:#FFFEFA!important;color:#4c4960!important;vertical-align:middle}
 body.udbhava-admin-page .iam-directory-table tbody tr:nth-child(even) td{background:#fdfcf8!important}
 body.udbhava-admin-page .iam-directory-table tbody tr:hover td{background:#f6f7f0!important}
 body.udbhava-admin-page .iam-directory-table tbody tr:last-child td{border-bottom:0!important}
 body.udbhava-admin-page .iam-directory-person{display:flex;align-items:center;gap:11px;min-width:190px}
-body.udbhava-admin-page .iam-user-avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e2e7dc;border-radius:13px;background:linear-gradient(145deg,#edf2e9,#f6f0e4);color:#40386f;font-size:.72rem;font-weight:900;letter-spacing:.025em}
+body.udbhava-admin-page .iam-user-avatar{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid #e2e7dc;border-radius:13px;background:linear-gradient(145deg,#E9EFE5,#f6f0e4);color:#3C416F;font-size:.72rem;font-weight:900;letter-spacing:.025em}
 body.udbhava-admin-page .iam-user-copy{display:grid;gap:3px;min-width:0}
-body.udbhava-admin-page .iam-user-copy strong{overflow:hidden;color:#302a59;font-size:.81rem;font-weight:820;text-overflow:ellipsis;white-space:nowrap}
+body.udbhava-admin-page .iam-user-copy strong{overflow:hidden;color:#2C3158;font-size:.81rem;font-weight:820;text-overflow:ellipsis;white-space:nowrap}
 body.udbhava-admin-page .iam-user-copy small{overflow:hidden;color:#8a8796;font-size:.7rem;text-overflow:ellipsis;white-space:nowrap}
 body.udbhava-admin-page .iam-access-list{display:flex;flex-wrap:wrap;gap:5px}
 body.udbhava-admin-page .iam-role-chip{display:inline-flex;align-items:center;max-width:190px;padding:5px 8px;border:1px solid #e4e0f0;border-radius:8px;background:#f3f0fa;color:#4d447c;font-size:.66rem;font-weight:820;line-height:1.2}
 body.udbhava-admin-page .iam-role-chip.role-student{border-color:#dce8d9;background:#edf3e9;color:#4c6c50}
-body.udbhava-admin-page .iam-role-chip.role-teacher{border-color:#e5dfd1;background:#f6f2e7;color:#756038}
+body.udbhava-admin-page .iam-role-chip.role-teacher{border-color:#E4E0D4;background:#f6f2e7;color:#756038}
 body.udbhava-admin-page .iam-role-chip.role-parent{border-color:#eadfdb;background:#f8f0ed;color:#8b6254}
-body.udbhava-admin-page .iam-role-chip.role-none{border-color:#e5e2df;background:#f4f2ef;color:#777387}
+body.udbhava-admin-page .iam-role-chip.role-none{border-color:#e5e2df;background:#f4f2ef;color:#6F7184}
 body.udbhava-admin-page .iam-access-scope{display:block;margin-top:5px;color:#858194;font-size:.67rem;line-height:1.4}
 body.udbhava-admin-page .iam-institution-list{display:grid;gap:4px}
 body.udbhava-admin-page .iam-institution-list span{color:#615d72;font-size:.75rem;font-weight:700;line-height:1.4}
-body.udbhava-admin-page .iam-platform-access{color:#777387!important;font-size:.75rem;font-weight:700}
+body.udbhava-admin-page .iam-platform-access{color:#6F7184!important;font-size:.75rem;font-weight:700}
 body.udbhava-admin-page .iam-directory-status{display:inline-flex;align-items:center;gap:7px;color:#4d6852;font-size:.72rem;font-weight:820;white-space:nowrap}
 body.udbhava-admin-page .iam-directory-status i{width:7px;height:7px;border-radius:50%;background:#6e9b73;box-shadow:0 0 0 3px #edf3e9}
 body.udbhava-admin-page .iam-directory-status.is-inactive{color:#827d88}
 body.udbhava-admin-page .iam-directory-status.is-inactive i{background:#aaa5ae;box-shadow:0 0 0 3px #f1eff0}
 body.udbhava-admin-page .iam-directory-action-heading,body.udbhava-admin-page .iam-directory-action-cell{text-align:right!important}
-body.udbhava-admin-page .iam-directory-action{min-height:34px;padding:7px 10px;border:1px solid #e5dfd1;border-radius:9px;background:#fffefa;color:#6a5c5b;font:inherit;font-size:.68rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+body.udbhava-admin-page .iam-directory-action{min-height:34px;padding:7px 10px;border:1px solid #E4E0D4;border-radius:9px;background:#FFFEFA;color:#6a5c5b;font:inherit;font-size:.68rem;font-weight:800;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
 body.udbhava-admin-page .iam-directory-action:hover{border-color:#d7c3b8;background:#fbf3ef;color:#925b4e}
 body.udbhava-admin-page .iam-directory-action:disabled{opacity:.42;cursor:not-allowed}
 body.udbhava-admin-page .iam-directory-empty{text-align:center!important;padding:35px 18px!important;color:#898597!important}
@@ -263,3 +263,20 @@ body.eg-theme-dark.udbhava-admin-page .iam-directory-action:hover{background:#4a
  body.udbhava-admin-page .iam-directory-footer{align-items:flex-start;flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){body.udbhava-admin-page .iam-directory-action{transition:none}}
+
+/* Admin home: clearer hierarchy and consistent indigo/sage/ivory states. */
+body.udbhava-admin-page .admin-hero{border-left:5px solid #3C416F!important}
+body.udbhava-admin-page .admin-hero .admin-kicker{color:#3C416F!important}
+body.udbhava-admin-page .lms-admin-section-heading h3,
+body.udbhava-admin-page .admin-panel[id^="tab-"]>h2{color:#2C3158!important}
+body.udbhava-admin-page .lms-admin-launch-grid{gap:13px!important}
+body.udbhava-admin-page .lms-admin-launch-card{min-height:78px!important;padding:15px 16px!important}
+body.udbhava-admin-page .lms-admin-card-copy strong{font-size:.9rem!important;line-height:1.3!important}
+body.udbhava-admin-page .lms-admin-card-copy small{font-size:.75rem!important;line-height:1.45!important}
+body.udbhava-admin-page .lms-admin-card-icon{background:#E9EFE5!important;color:#3C416F!important}
+body.udbhava-admin-page .lms-admin-launch-card:nth-child(3n+2) .lms-admin-card-icon{background:#ECECF7!important}
+body.udbhava-admin-page .lms-admin-launch-card:nth-child(3n) .lms-admin-card-icon{background:#F5F0E2!important}
+body.udbhava-admin-page .admin-btn{background:linear-gradient(112deg,#2C3158,#3C416F)!important}
+body.udbhava-admin-page .admin-btn.secondary{background:#E9EFE5!important;color:#3C416F!important;border-color:#CED9CA!important}
+@media(max-width:850px){body.udbhava-admin-page .lms-admin-launch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){body.udbhava-admin-page .lms-admin-launch-grid{grid-template-columns:minmax(0,1fr)!important}}
