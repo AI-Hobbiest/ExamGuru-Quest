@@ -25,7 +25,7 @@ function teacherUser(membershipId){for(const u of iam()?.allUsers()||[]){const r
 function timeMinutes(value){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(value||"")))return -1;const p=String(value).split(":").map(Number);return p[0]*60+p[1];}
 function dateOverlap(aStart,aEnd,bStart,bEnd){const a0=aStart||"0000-01-01",a1=aEnd||"9999-12-31",b0=bStart||"0000-01-01",b1=bEnd||"9999-12-31";return a0<=b1&&b0<=a1;}
 function timeOverlap(a,b){return timeMinutes(a.startTime)<timeMinutes(b.endTime)&&timeMinutes(b.startTime)<timeMinutes(a.endTime);}
-function validIsoDate(value){return /^\d{4}-\d{2}-\d{2}$/.test(String(value||""))&&!Number.isNaN(Date.parse(String(value)+"T00:00:00Z"));}
+function validIsoDate(value){const text=String(value||"");if(!/^\d{4}-\d{2}-\d{2}$/.test(text))return false;const date=new Date(text+"T00:00:00Z");return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===text;}
 function leaveOccurrences(request,ops){const from=new Date(request.fromDate+"T00:00:00Z"),to=new Date(request.toDate+"T00:00:00Z");const output=[];for(let cursor=new Date(from);cursor<=to;cursor.setUTCDate(cursor.getUTCDate()+1)){const day=((cursor.getUTCDay()+6)%7)+1,date=cursor.toISOString().slice(0,10);(ops.timetable||[]).filter(s=>s.status==="active"&&s.teacherMembershipId===request.teacherMembershipId&&Number(s.dayOfWeek)===day&&(!s.effectiveFrom||date>=s.effectiveFrom)&&(!s.effectiveTo||date<=s.effectiveTo)).forEach(slot=>output.push({sessionDate:date,slot:{...slot}}));}return output;}
 const api={key:KEY,currentInstitutionId:currentId,
  setInstitution(id){if(!iam()?.findInstitution(id))throw Error("Choose an existing institution.");try{sessionStorage.setItem("examguru_active_institution_v1",id);}catch(_){}return id;},
