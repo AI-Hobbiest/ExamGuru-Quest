@@ -269,13 +269,6 @@ const fixtures = [
 
 for (const fixture of fixtures) {
   const tenant = createFixture(fixture);
-  if (fixture.institutionId === "INST-OAKRIDGE-01") {
-    tenant.iam.createUser({
-      username: fixture.activeAdminUsername,
-      displayName: "Active Platform Owner",
-      roles: [{ role: "platform_admin", institutionId: null }]
-    });
-  }
   activeAdminSession = {
     username: fixture.activeAdminUsername,
     role: "admin",
@@ -318,7 +311,7 @@ for (const fixture of fixtures) {
   if (fixture.institutionId === "INST-OAKRIDGE-01") {
     assert.equal(tenant.iam.findUser("platform.owner@example.com").roles.some(row =>
       row.role === "principal" && row.institutionId === fixture.institutionId
-    ), false, "the generic seeder must not assign Principal to an unrelated first admin when the active login is known");
+    ), false, "the generic seeder must not mistake a lone stale admin record for the currently authenticated login");
   }
 
   const before = {
