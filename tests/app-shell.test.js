@@ -91,6 +91,7 @@ assert.ok(workloadPage.includes("Faculty workload matrix")&&workloadPage.include
 assert.ok(leavePage.includes("Configure leave categories & approval rules")&&leavePage.includes("Approval inbox")&&leavePage.includes("Substitution planner"),"Leave page supports configurable approval workflow and substitutions");
 assert.ok(nav.includes('label:"Timetable & structure"')&&nav.includes('label:"Workload & norms"')&&nav.includes('label:"Leave & substitution"'),"Institution Admin receives separate timetable, workload and leave navigation entries");
 assert.ok(nav.includes('institutionRoles:["principal"]')&&nav.includes('label:"Leave approvals"')&&nav.includes('institutionRoles:["hod","teacher"]'),"Principal and teaching roles receive their distinct academic operations navigation");
+assert.ok(nav.includes('label:"Institution overview"')&&nav.includes('label:"Student & Staff Directory"')&&nav.includes('institutionRoles:["principal"]'),"Principal has read-only institution overview and directory navigation");
 assert.ok(institutionCss.includes('box-sizing:border-box')&&institutionCss.includes('min-width:0')&&institutionCss.includes('@media(max-width:700px)'),"Institution Operations styles prevent input overflow and adapt to mobile widths");
 assert.ok(nav.includes('auth:"parent"')&&nav.includes('href:"./parent.html"')&&nav.includes('group:"Family"'),"parent navigation is isolated to the Family submenu");
 assert.ok(nav.includes('label:"Exam Paper Practice"')&&nav.includes('href:"./exam-practice.html"'),"Class 10 students can open full-paper self-study practice");
