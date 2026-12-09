@@ -124,8 +124,33 @@
       }
       selected = user;
     }
-    // Only use a sole stored admin when there is no active platform-admin session.
-    if (!selected && !session && admins.length === 1) selected = admins[0];
+
+    // Demo-account sign-in deliberately clears the admin auth session. In that
+    // flow use the configured Platform Admin identity owned by the IAM store.
+    const configuredAdminUsername = clean(iam.platformAdminUsername);
+    if (!selected && configuredAdminUsername) {
+      selected = admins.find(user =>
+        normalized(user.username) === normalized(configuredAdminUsername)
+      );
+      if (!selected) {
+        let user = iam.findUser(configuredAdminUsername);
+        if (!user) {
+          user = iam.createUser({
+            username: configuredAdminUsername,
+            displayName: "Platform Administrator",
+            roles: [{ role: "platform_admin", institutionId: null }]
+          });
+        } else if (!(user.roles || []).some(item =>
+          item.role === "platform_admin" && !item.institutionId
+        )) {
+          iam.assignRole(user.userId, "platform_admin", null, {});
+          user = iam.findUser(user.userId) || user;
+        }
+        selected = user;
+      }
+    }
+    // Only use a sole stored admin when neither an active nor configured identity exists.
+    if (!selected && !session && !configuredAdminUsername && admins.length === 1) selected = admins[0];
 
     if (selected) {
       const assigned = ensureRole(iam, selected, "principal", institutionId, {});
