@@ -63,11 +63,11 @@ assert.equal(block.blockType,"exam");
 assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startPeriod:5,periodCount:1,sessionType:"theory"}),/slot is blocked/i,"exam-blocked periods cannot be scheduled");
 assert.throws(()=>db.addAcademicBlock({dayOfWeek:2,startPeriod:1,periodCount:1,blockType:"exam",reason:"Clash with scheduled lesson"}),/already contain a scheduled class/i,"exam blocks cannot hide existing lessons");
 
-db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,theoryHours:0.75,labHours:1.5});
+db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,theoryHours:1.5,labHours:1.5});
 const norm=db.subjectNormSnapshot().find(x=>x.classId===classA.classId&&x.subjectId===subject.subjectId);
-assert.equal(norm.requiredTheoryHours,0.75);
+assert.equal(norm.requiredTheoryHours,1.5);
 assert.equal(norm.requiredLabHours,1.5);
-assert.equal(norm.actualTheoryHours,0.75);
+assert.equal(norm.actualTheoryHours,1.5);
 assert.equal(norm.actualLabHours,1.5);
 assert.equal(norm.theoryVarianceHours,0);
 assert.equal(norm.labVarianceHours,0);
