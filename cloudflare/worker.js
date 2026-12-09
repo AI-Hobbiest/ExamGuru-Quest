@@ -314,7 +314,7 @@ async function v2CreateInvitation(request,env,who) {
   if(role==="school_admin"&&!isPlatformAdmin)return fail(request,env,403,"Only Platform Admin can appoint another Institution Admin.");
   let branchIds=Array.isArray(body.branchIds)?[...new Set(body.branchIds.map(String))]:[];
   const allBranches=body.allBranches===true;
-  if(allBranches&&role!=="school_admin")return fail(request,env,400,"All-branch scope is reserved for School Admin memberships.");
+  if(allBranches&&role!=="school_admin"&&role!=="principal")return fail(request,env,400,"All-branch scope is reserved for Institution Admin and Principal memberships.");
   if(allBranches&&branchIds.length)return fail(request,env,400,"Choose all branches or specific branches, not both.");
   if(allBranches&&!isPlatformAdmin)return fail(request,env,403,"Only Platform Admin can grant all-branch scope.");
   if(branchIds.length>100||branchIds.some(id=>!/^[A-Za-z0-9_-]{1,80}$/.test(id)))return fail(request,env,400,"Invalid branch scope.");
