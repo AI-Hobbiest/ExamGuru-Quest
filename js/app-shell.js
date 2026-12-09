@@ -155,6 +155,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Departments & HOD",group:"Academic administration",icon:"🏛️",href:"./institution-departments.html",page:"institution-departments.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Teaching assignments",group:"Academic administration",icon:"🧑‍🏫",href:"./institution-assignments.html",page:"institution-assignments.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Student enrolments",group:"People & enrolments",icon:"🎓",href:"./institution-enrolments.html",page:"institution-enrolments.html",auth:"institution",institutionRoles:["school_admin"]},
+    {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"User Management",group:"Institution",icon:"👥",href:"./user-management.html",page:"user-management.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Institution content",group:"Institution",icon:"📥",href:"./institution-content.html",page:"institution-content.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"My teaching workspace",group:"Teaching",icon:"🧑‍🏫",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher"]},
