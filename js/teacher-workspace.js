@@ -38,7 +38,7 @@
     return history;
   }
   function renderSubstitutions(teacherMembershipId){
-    const host=$("mySpaceSubstitutionList"),rows=db.listSubstitutions({teacherMembershipId});
+    const host=$("mySpaceSubstitutionList"),rows=db.listSubstitutions({teacherMembershipId}).filter(x=>x.substituteMembershipId===teacherMembershipId);
     show(host,rows,"No cover duties have been assigned to you.",x=>{const card=el("div","academic-metric");card.append(el("strong","",x.sessionDate+" · "+x.startTime+"–"+x.endTime),el("span","",(x.classId||"Class")+" · "+(x.subjectId||"Subject")+" · Cover for "+(x.absentTeacherMembershipId||"colleague")));return card;});
   }
   function render(authState){
@@ -56,7 +56,7 @@
       [["Timetable sessions",timetable.length],["Teaching hours / week",workload?Number(workload.weeklyHours).toFixed(2)+" h":"—"],["Pending leave requests",pending],["Cover duties",db.listSubstitutions({teacherMembershipId}).length]].forEach(([label,value])=>{const card=el("div","academic-metric");card.append(el("strong","",value),el("span","",label));summary.append(card);});
       context.textContent=(inst?.name||institutionId)+" · "+teacherMembershipId+" · "+(auth.institutionRole==="hod"?"HOD + Teacher membership":"Teacher membership");
       status.textContent="Welcome to My Space · your personal information is scoped to your staff membership.";
-      $("mySpaceSubmitLeave").addEventListener("click",()=>{try{const request=db.submitFacultyLeave({fromDate:$("mySpaceLeaveFrom").value,toDate:$("mySpaceLeaveTo").value,leaveType:$("mySpaceLeaveType").value,reason:$("mySpaceLeaveReason").value});$("mySpaceLeaveReason").value="";rendered=false;render(auth);window.UdbhavaFeedback?.success("Your leave request has been submitted.");}catch(e){status.textContent=e.message;status.style.color="#a54e4b";}});
+      $("mySpaceSubmitLeave").addEventListener("click",()=>{try{const request=db.submitFacultyLeave({fromDate:$("mySpaceLeaveFrom").value,toDate:$("mySpaceLeaveTo").value,leaveType:$("mySpaceLeaveType").value,reason:$("mySpaceLeaveReason").value});$("mySpaceLeaveReason").value="";const updatedState=db.getStateFor(institutionId),updatedTimetable=renderTimetable(updatedState,teacherMembershipId),updatedWorkload=renderWorkload(teacherMembershipId),updatedLeaves=renderLeave(updatedState,teacherMembershipId);renderSubstitutions(teacherMembershipId);const updatedSummary=$("mySpaceSummary");updatedSummary.replaceChildren();[["Timetable sessions",updatedTimetable.length],["Teaching hours / week",updatedWorkload?Number(updatedWorkload.weeklyHours).toFixed(2)+" h":"—"],["Pending leave requests",updatedLeaves.filter(x=>x.status==="pending").length],["Cover duties",db.listSubstitutions({teacherMembershipId}).filter(x=>x.substituteMembershipId===teacherMembershipId).length]].forEach(([label,value])=>{const card=el("div","academic-metric");card.append(el("strong","",value),el("span","",label));updatedSummary.append(card);});window.UdbhavaFeedback?.success("Your leave request has been submitted.");}catch(e){status.textContent=e.message;status.style.color="#a54e4b";}});
     }catch(e){rendered=false;status.textContent=e.message||"Unable to load My Space.";status.style.color="#a54e4b";}
   }
   window.addEventListener("examguru-auth-state-ready",event=>render(event.detail),{once:true});
