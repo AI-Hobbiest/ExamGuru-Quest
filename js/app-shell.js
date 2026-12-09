@@ -17,8 +17,8 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     :new URL("./",location.href);
   /* Cache-bust shared shell CSS so workspace-switcher styles reach every portal page. */
   const shellCss=document.querySelector('link[href*="css/app-shell.css"]');
-  if(shellCss)shellCss.href="./css/app-shell.css?v=20261203-udbhava-signature-v1";
-  else{const shellLink=document.createElement("link");shellLink.rel="stylesheet";shellLink.href="./css/app-shell.css?v=20261119-iam-v1";document.head.appendChild(shellLink);}
+  if(shellCss)shellCss.href="./css/app-shell.css?v=20261209-approval-inbox-v1";
+  else{const shellLink=document.createElement("link");shellLink.rel="stylesheet";shellLink.href="./css/app-shell.css?v=20261209-approval-inbox-v1";document.head.appendChild(shellLink);}
   /* Retire the old lavender theme layers from static page heads. */
   document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>{
     const href=link.getAttribute("href")||"";
