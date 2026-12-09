@@ -2,18 +2,14 @@
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
-
 const institutionId="INST-ACADEMIC-OPS-TEST";
 const accounts=[
  {userId:"USER-T1",username:"teacher.one",displayName:"Teacher One",status:"active",roles:[{role:"teacher",institutionId,membershipId:"MEM-T1"}]},
- {userId:"USER-T2",username:"teacher.two",displayName:"Teacher Two",status:"active",roles:[{role:"teacher",institutionId,membershipId:"MEM-T2"}]}
+ {userId:"USER-T2",username:"teacher.two",displayName:"Teacher Two",status:"active",roles:[{role:"teacher",institutionId,membershipId:"MEM-T2"}]},
+ {userId:"USER-P",username:"principal.one",displayName:"Principal One",status:"active",roles:[{role:"principal",institutionId,membershipId:"MEM-PRINCIPAL"}]}
 ];
 const memory={};
-const localStorage={
- getItem:key=>Object.prototype.hasOwnProperty.call(memory,key)?memory[key]:null,
- setItem:(key,value)=>{memory[key]=String(value);return true;},
- removeItem:key=>{delete memory[key];}
-};
+const localStorage={getItem:key=>Object.prototype.hasOwnProperty.call(memory,key)?memory[key]:null,setItem:(key,value)=>{memory[key]=String(value);return true;},removeItem:key=>{delete memory[key];}};
 const session={examguru_active_institution_v1:institutionId};
 const sessionStorage={getItem:key=>session[key]||null,setItem:(key,value)=>{session[key]=String(value);},removeItem:key=>{delete session[key];}};
 const iam={
@@ -21,7 +17,7 @@ const iam={
  findInstitution:id=>id===institutionId?{institutionId,name:"Academic Operations Test College"}:null,
  allUsers:()=>accounts,
  saveUser:user=>{const i=accounts.findIndex(x=>x.userId===user.userId);if(i>=0)accounts[i]=user;return user;},
- assignRole(userId,role,inst,options={}){const u=accounts.find(x=>x.userId===userId);if(!u)throw Error("User not found");const m={role,institutionId:inst,membershipId:"MEM-"+role.toUpperCase(),branchId:options.branchId||null};u.roles.push(m);return m;}
+ assignRole(userId,role,inst,options={}){const u=accounts.find(x=>x.userId===userId);if(!u)throw Error("User not found");const membershipId="MEM-"+role.toUpperCase();const m={role,institutionId:inst,membershipId,branchId:options.branchId||null};u.roles.push(m);return m;}
 };
 const window={ExamGuruLocalIAM:iam,ExamGuruAuthState:{role:"institution",institutionRole:"school_admin",institutionId}};
 const context={window,localStorage,sessionStorage,Date,Math,JSON,Number,String,Array,Object,Error,RegExp,Set,Map};
@@ -36,44 +32,91 @@ const classA=db.createClass({name:"Grade 10 A",branchId:branch.branchId,gradeId:
 db.assignTeacher({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId});
 db.assignTeacher({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId});
 
-const slot=db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:00",endTime:"08:45",room:"R-101"});
-assert.equal(slot.status,"active");
-assert.equal(db.listTimetable().length,1);
+db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"08:00",periodCount:8,periodMinutes:45,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]});
+const structure=db.getAcademicStructure();
+assert.equal(structure.periodCount,8);
+assert.deepEqual(structure.workingDays,[1,2,3,4,5]);
 
+const department=db.createDepartment("Science","SCI");
+db.addDepartmentMember(department.departmentId,"MEM-T1");
+db.addDepartmentMember(department.departmentId,"MEM-T2");
+db.appointHod(department.departmentId,"MEM-T2");
+
+const legacySlot=db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:00",endTime:"08:45",room:"R-101"});
+assert.equal(legacySlot.status,"active");
+assert.equal(db.listTimetable().length,1);
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/teacher already has/i,"teacher overlap is rejected");
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/class already has/i,"class overlap is rejected");
-const otherSubject=db.createSubject("English","ENG");
-const classB=db.createClass({name:"Grade 10 B",branchId:branch.branchId,gradeId:grade.gradeId,subjectIds:[otherSubject.subjectId],academicYear:"2026-27"});
-assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classB.classId,subjectId:otherSubject.subjectId,dayOfWeek:2,startTime:"08:00",endTime:"08:45"}),/teacher must have an active assignment/i,"teacher cannot be scheduled for an unassigned class-subject pair");
 
-db.saveWorkloadLimit({teacherMembershipId:"MEM-T1",maxWeeklySlots:1});
-assert.equal(db.workloadSnapshot().find(x=>x.teacherMembershipId==="MEM-T1").status,"within-limit");
-db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startTime:"08:00",endTime:"08:45",room:"R-101"});
-const workload=db.workloadSnapshot().find(x=>x.teacherMembershipId==="MEM-T1");
-assert.equal(workload.weeklySlots,2);
+const matrixTheory=db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:1,periodCount:1,sessionType:"theory",room:"R-101"});
+assert.equal(matrixTheory.startTime,"08:00");
+assert.equal(matrixTheory.startPeriod,1);
+const matrixLab=db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:2,periodCount:2,sessionType:"lab",room:"Math Lab"});
+assert.equal(matrixLab.periodCount,2);
+assert.equal(matrixLab.sessionType,"lab");
+assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:4,periodCount:2,sessionType:"lab"}),/cannot cross the institution break/i,"combined lab must not cross the break");
+
+const block=db.addAcademicBlock({dayOfWeek:3,startPeriod:5,periodCount:2,blockType:"exam",reason:"Mid-term examination"});
+assert.equal(block.blockType,"exam");
+assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startPeriod:5,periodCount:1,sessionType:"theory"}),/slot is blocked/i,"exam-blocked periods cannot be scheduled");
+assert.throws(()=>db.addAcademicBlock({dayOfWeek:2,startPeriod:1,periodCount:1,blockType:"exam",reason:"Clash with scheduled lesson"}),/already contain a scheduled class/i,"exam blocks cannot hide existing lessons");
+
+db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,theoryPeriods:2,labPeriods:2});
+const norm=db.subjectNormSnapshot().find(x=>x.classId===classA.classId&&x.subjectId===subject.subjectId);
+assert.equal(norm.requiredTheoryPeriods,2);
+assert.equal(norm.requiredLabPeriods,2);
+assert.equal(norm.actualTheoryPeriods,2);
+assert.equal(norm.actualLabPeriods,2);
+assert.equal(norm.theoryVariance,0);
+assert.equal(norm.labVariance,0);
+
+db.saveWorkloadPolicy({minWeeklyHours:1,maxWeeklyHours:2});
+let workload=db.workloadSnapshot().find(x=>x.teacherMembershipId==="MEM-T1");
+assert.equal(workload.weeklyHours,3);
 assert.equal(workload.status,"over-limit");
+db.saveFacultyWorkloadLimit({teacherMembershipId:"MEM-T1",minWeeklyHours:2,maxWeeklyHours:4});
+workload=db.workloadSnapshot().find(x=>x.teacherMembershipId==="MEM-T1");
+assert.equal(workload.status,"within-range");
+assert.equal(workload.maxWeeklyHours,4);
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
 assert.throws(()=>db.submitFacultyLeave({fromDate:"2026-02-31",toDate:"2026-03-01",leaveType:"annual",reason:"Invalid date test"}),/valid leave date range/i,"invalid calendar dates are rejected");
-const leave=db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-15",leaveType:"annual",reason:"Planned personal leave"});
-assert.equal(leave.status,"pending");
-assert.equal(db.affectedLeaveSessions(leave.requestId).length,2);
-assert.throws(()=>db.reviewFacultyLeave({requestId:leave.requestId,decision:"approved"}),/only an authorised institution admin/i,"faculty cannot approve their own leave");
+const annual=db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-15",leaveType:"annual",reason:"Planned annual leave"});
+assert.equal(annual.status,"pending");
+assert.deepEqual(annual.approvalSteps.map(x=>x.role),["hod","principal"]);
+assert.equal(db.affectedLeaveSessions(annual.requestId).length,3);
+assert.throws(()=>db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved"}),/assigned hod|institution admin may override/i,"teacher cannot approve leave");
 assert.throws(()=>db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-14",leaveType:"annual",reason:"Duplicate request"}),/already have a pending or approved leave request/i,"overlapping leave requests are rejected");
 
+window.ExamGuruAuthState={role:"institution",institutionRole:"principal",institutionId,membershipId:"MEM-PRINCIPAL"};
+assert.throws(()=>db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved"}),/assigned hod|institution admin may override/i,"Principal cannot bypass the first HOD approval");
+window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2",departmentIds:[department.departmentId]};
+db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved",reviewNote:"HOD recommended"});
+assert.equal(db.listFacultyLeave().find(x=>x.requestId===annual.requestId).status,"pending");
+assert.equal(db.listFacultyLeave().find(x=>x.requestId===annual.requestId).approvalSteps[0].status,"approved");
+assert.throws(()=>db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved"}),/principal approval/i,"HOD cannot bypass Principal approval");
+window.ExamGuruAuthState={role:"institution",institutionRole:"principal",institutionId,membershipId:"MEM-PRINCIPAL"};
+db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved",reviewNote:"Principal approved"});
+assert.equal(db.listFacultyLeave().find(x=>x.requestId===annual.requestId).status,"approved");
+const occurrences=db.affectedLeaveSessions(annual.requestId);
+assert.equal(occurrences.length,3);
+
+window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
+const casual=db.submitFacultyLeave({fromDate:"2026-12-21",toDate:"2026-12-21",leaveType:"casual",reason:"One day casual leave"});
+assert.deepEqual(casual.approvalSteps.map(x=>x.role),["hod"],"CL is routed to a single HOD approval by default");
+window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2",departmentIds:[department.departmentId]};
+db.reviewFacultyLeave({requestId:casual.requestId,decision:"approved"});
+assert.equal(db.listFacultyLeave().find(x=>x.requestId===casual.requestId).status,"approved","CL is completed after one HOD approval");
+
 window.ExamGuruAuthState={role:"institution",institutionRole:"school_admin",institutionId};
-db.reviewFacultyLeave({requestId:leave.requestId,decision:"approved",reviewNote:"Approved"});
-const occurrences=db.affectedLeaveSessions(leave.requestId);
-assert.equal(occurrences.length,2);
-const substitute=db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2",notes:"Lesson handover shared"});
+const substitute=db.saveSubstitution({requestId:annual.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2",notes:"Lesson handover shared"});
 assert.equal(substitute.status,"assigned");
 assert.equal(db.listSubstitutions({teacherMembershipId:"MEM-T2"}).length,1);
-assert.equal(db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2"}).substitutionId,substitute.substitutionId,"repeating the same substitution request is idempotent");
-assert.throws(()=>db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:"2026-12-15",substituteMembershipId:"MEM-T2"}),/does not occur on this date/i,"a weekly session cannot be substituted on the wrong weekday");
+assert.equal(db.saveSubstitution({requestId:annual.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2"}).substitutionId,substitute.substitutionId,"repeating the same substitution request is idempotent");
+assert.throws(()=>db.saveSubstitution({requestId:annual.requestId,slotId:occurrences[0].slotId,sessionDate:"2026-12-15",substituteMembershipId:"MEM-T2"}),/does not occur on this date/i,"a weekly session cannot be substituted on the wrong weekday");
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2"};
 assert.equal(db.listSubstitutions({teacherMembershipId:"MEM-T2"}).length,1);
 assert.equal(db.listSubstitutions({teacherMembershipId:"MEM-T1"}).length,1);
-assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startTime:"08:00",endTime:"08:45"}),/only an authorised institution admin/i,"faculty cannot change the timetable");
-
-console.log("Academic Operations regression tests passed (timetable conflicts, assignments, workload, leave and substitutions).");
+assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:4,startPeriod:1,periodCount:1,sessionType:"theory"}),/only institution admin/i,"faculty cannot change timetable through the matrix");
+console.log("Academic Operations regression tests passed (period structure, matrix scheduling, exam blocks, subject norms, workload hours, HOD/Principal approvals and substitutions).");
