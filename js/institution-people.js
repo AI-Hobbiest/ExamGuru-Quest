@@ -63,7 +63,6 @@ function init(auth){
  if(!allowed){status("This directory is available to institution staff and administrators only.",true);return;}
  state.auth=auth;state.canEdit=auth.role==="institution"&&auth.institutionRole==="school_admin";
  const isPlatform=auth.role==="admin";$("peopleInstitutionField").hidden=!isPlatform;$("peopleImportPanel").hidden=!state.canEdit;$("addStudentProfile").hidden=!state.canEdit;$("addStaffProfile").hidden=!state.canEdit;
- $("studentProfileDialog").hidden=!state.canEdit;$("staffProfileDialog").hidden=!state.canEdit;
  const institutions=iam().institutions();
  if(isPlatform){const options=institutions.map(x=>({value:x.institutionId,label:x.name+" · "+x.institutionType}));fillSelect($("peopleInstitution"),options,"Choose institution");const preferred=institutions.some(x=>x.institutionId===db().currentInstitutionId())?db().currentInstitutionId():options[0]?.value;if(preferred){$("peopleInstitution").value=preferred;state.institutionId=preferred;db().setInstitution(preferred);}}
  else{state.institutionId=String(auth.institutionId||"");const institution=iam().findInstitution(state.institutionId);if(!institution){status("Your institution membership could not be resolved.",true);return;}db().setInstitution(state.institutionId);}
