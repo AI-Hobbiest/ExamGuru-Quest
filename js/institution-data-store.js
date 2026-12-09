@@ -20,7 +20,7 @@ function unique(list,field,value,message){if(list.some(x=>String(x[field]).toLow
 function academicOpsData(){const r=record();for(const key of ["timetable","workloadLimits","leaveRequests","substitutions"])if(!Array.isArray(r[key]))r[key]=[];return r;}
 function academicAuth(){return window.ExamGuruAuthState||{};}
 function academicCanManage(){const a=academicAuth();return a.role==="admin"||(a.role==="institution"&&a.institutionRole==="school_admin"&&String(a.institutionId)===String(currentId()));}
-function isTeacherMembership(membershipId){return !!membershipId&&!!iam()?.allUsers().some(u=>(u.roles||[]).some(x=>x.role==="teacher"&&x.institutionId===currentId()&&x.membershipId===membershipId));}
+function isTeacherMembership(membershipId){return !!membershipId&&!!iam()?.allUsers().some(u=>u.status==="active"&&(u.roles||[]).some(x=>x.role==="teacher"&&x.institutionId===currentId()&&x.membershipId===membershipId&&x.status!=="inactive"));}
 function teacherUser(membershipId){for(const u of iam()?.allUsers()||[]){const role=(u.roles||[]).find(x=>x.role==="teacher"&&x.institutionId===currentId()&&x.membershipId===membershipId);if(role)return {user:u,role};}return null;}
 function timeMinutes(value){if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(String(value||"")))return -1;const p=String(value).split(":").map(Number);return p[0]*60+p[1];}
 function dateOverlap(aStart,aEnd,bStart,bEnd){const a0=aStart||"0000-01-01",a1=aEnd||"9999-12-31",b0=bStart||"0000-01-01",b1=bEnd||"9999-12-31";return a0<=b1&&b0<=a1;}
