@@ -1,0 +1,23 @@
+"use strict";
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const htmlFiles=["institution-timetable.html","institution-workload.html","institution-leave.html","institution-academic-operations.html"];
+const controllers=["js/timetable-management.js","js/workload-management.js","js/leave-management.js"];
+const pages=htmlFiles.map(file=>fs.readFileSync(file,"utf8"));
+controllers.forEach((file,i)=>{
+ const source=fs.readFileSync(file,"utf8");
+ new Function(source);
+ const ids=new Set(Array.from(pages[i].matchAll(/\bid="([^"]+)"/g),m=>m[1]));
+ const references=new Set(Array.from(source.matchAll(/\$\("([^"]+)"\)/g),m=>m[1]));
+ const missing=[...references].filter(id=>!ids.has(id));
+ assert.deepEqual(missing,[],file+" references only elements that exist on its page");
+});
+const timetable=pages[0],workload=pages[1],leave=pages[2],hub=pages[3];
+for(const required of ["id=\"timetableMatrix\"","id=\"timetableView\"","id=\"matrixClass\"","id=\"matrixTeacher\"","id=\"structurePanel\"","id=\"sessionSpan\"","id=\"saveSession\""])assert.ok(timetable.includes(required),"Timetable matrix includes "+required);
+for(const required of ["id=\"facultyWorkloadCards\"","id=\"limitPeriods\"","id=\"normTheory\"","id=\"normLab\"","id=\"normComplianceRows\""])assert.ok(workload.includes(required),"Workload workspace includes "+required);
+for(const required of ["id=\"leaveRules\"","id=\"leaveApprovalInbox\"","id=\"submitLeave\"","id=\"substitutionPlannerPanel\""])assert.ok(leave.includes(required),"Leave workspace includes "+required);
+for(const href of ["./institution-timetable.html","./institution-workload.html","./institution-leave.html"])assert.ok(hub.includes(href),"Academic Operations hub links to "+href);
+assert.ok(timetable.includes("day-period matrix")&&timetable.includes("Faculty-wise")&&timetable.includes("Class-wise"),"Timetable explains the class-wise and faculty-wise matrix model");
+assert.ok(timetable.includes("Examination")&&timetable.includes("lab")&&timetable.includes("working days"),"Timetable supports blocks, lab spans and institution-wide working days");
+assert.ok(leave.includes("Principal")&&leave.includes("HOD"),"Leave page explains multi-level HOD/Principal approvals");
+console.log("Academic Operations UI regression passed: matrix markup, controller bindings, workload/norms and leave workflow pages.");
