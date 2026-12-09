@@ -22,8 +22,9 @@
   `;
   function show(auth) {
     if (mounted || !auth || auth.demoAccountSession !== true || auth.role !== "institution" || auth.institutionRole !== "school_admin") return;
-    if (sessionStorage.getItem(dismissedKey) === "true") return;
     const meta = window.C10DemoAccountAuth?.meta?.();
+    const needsAcademicUpgrade=!!meta?.sampleDataCreated&&!meta?.phase2DemoDataSeeded;
+    if (sessionStorage.getItem(dismissedKey) === "true" && !needsAcademicUpgrade) return;
     if (meta?.sampleDataCreated && meta?.phase2DemoDataSeeded) return;
     mounted = true;
     const css = document.createElement("style"); css.textContent = style; document.head.append(css);
