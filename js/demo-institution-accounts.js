@@ -250,9 +250,9 @@
     if (!session || session.role !== "institution" || session.institutionRole !== "school_admin") throw new Error("Sign in as the Gaya College Institution Admin to create its demo data.");
     const tenant = ensureTenant(), {iam,data} = tenant, metaValue = tenant.meta;
     if (metaValue.sampleDataCreated) {
-      const phase2=metaValue.phase2DemoDataSeedVersion>=2
-        ?{timetableSessions:(data.getStateFor(tenant.institution.institutionId).timetable||[]).filter(x=>x.status==="active").length,facultyWithWorkload:data.workloadSnapshot().length,leaveRequests:data.listFacultyLeave().length,principalUserId:metaValue.ids?.principalUserId||"",principalMembershipId:metaValue.ids?.principalMembershipId||""}
-        :seedPhase2DemoData(tenant);
+      // Always run the shared idempotent engine. A stale v2 marker must not
+      // hide missing or browser-cleared academic demo records.
+      const phase2=seedPhase2DemoData(tenant);
       const summary={...(metaValue.summary||{}),...phase2};
       writeMeta({...metaValue,phase2DemoDataSeeded:true,phase2DemoDataSeedVersion:2,phase2DemoDataSeededAt:new Date().toISOString(),summary,ids:{...metaValue.ids,principalUserId:phase2.principalUserId||metaValue.ids?.principalUserId,principalMembershipId:phase2.principalMembershipId||metaValue.ids?.principalMembershipId}});
       return summary;

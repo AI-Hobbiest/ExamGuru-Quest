@@ -16,7 +16,25 @@ function read(){try{const v=JSON.parse(browserStorage.getItem(KEY)||"null");if(v
 let state=read()||seed();
 function persist(){try{return browserStorage.setItem(KEY,JSON.stringify(state))===true;}catch(_){return false;}}
 if(!browserStorage.getItem(KEY))persist();
-const api={
+function ensurePlatformAdminIdentity(){
+ let changed=false;
+ if(!Array.isArray(state.users)){state.users=[];changed=true;}
+ let user=state.users.find(item=>String(item.username||"").toLowerCase()===ADMIN.toLowerCase());
+ if(!user){
+  let userId="USR-PLATFORM-001";
+  while(state.users.some(item=>item.userId===userId))userId+="-ROOT";
+  user={userId,username:ADMIN,displayName:"Platform Administrator",status:"active",roles:[]};
+  state.users.push(user);changed=true;
+ }
+ if(!Array.isArray(user.roles)){user.roles=[];changed=true;}
+ if(!user.roles.some(item=>item.role==="platform_admin"&&!item.institutionId)){
+  user.roles.unshift({role:"platform_admin",institutionId:null,membershipId:null});changed=true;
+ }
+ if(!user.displayName){user.displayName="Platform Administrator";changed=true;}
+ if(changed)persist();
+}
+ensurePlatformAdminIdentity();
+const api={platformAdminUsername:ADMIN,
  key:KEY,institutionId:INST,directInstitutionId:DIRECT,
  getState(){return JSON.parse(JSON.stringify(state));},
  institutions(){return state.institutions.filter(i=>i.status==="active").map(i=>({...i}));},
