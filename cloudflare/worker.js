@@ -316,7 +316,7 @@ async function v2CreateInvitation(request,env,who) {
   const allBranches=body.allBranches===true;
   if(allBranches&&role!=="school_admin"&&role!=="principal")return fail(request,env,400,"All-branch scope is reserved for Institution Admin and Principal memberships.");
   if(allBranches&&branchIds.length)return fail(request,env,400,"Choose all branches or specific branches, not both.");
-  if(allBranches&&!isPlatformAdmin)return fail(request,env,403,"Only Platform Admin can grant all-branch scope.");
+  if(allBranches&&!isPlatformAdmin&&!(role==="principal"&&isInstitutionAdmin))return fail(request,env,403,"Only Platform Admin can grant all-branch scope, except an Institution Admin may grant it to the Principal of their own institution.");
   if(branchIds.length>100||branchIds.some(id=>!/^[A-Za-z0-9_-]{1,80}$/.test(id)))return fail(request,env,400,"Invalid branch scope.");
   const adminScopes=active&&Number(active.all_branches)===1?null:await env.DB.prepare("SELECT branch_id FROM membership_branch_scopes WHERE membership_id=? AND institution_id=?").bind(active?.membership_id||"",institutionId).all();
   const allowedBranchIds=new Set((adminScopes?.results||[]).map(x=>x.branch_id));
