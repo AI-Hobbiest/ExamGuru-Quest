@@ -46,6 +46,7 @@ function createIam(teacherUsername, institutionId, includeDefaultPlatformAdmin =
   });
 
   return {
+    platformAdminUsername: "platform.owner@example.com",
     allUsers: () => users,
     findUser: value => users.find(user =>
       user.userId === value || user.username.toLowerCase() === String(value || "").toLowerCase()
@@ -255,7 +256,8 @@ const fixtures = [
     institutionId: "INST-HARBOUR-02",
     name: "Harbour Technical Institute",
     includeDefaultPlatformAdmin: false,
-    activeAdminUsername: "bootstrap.owner@example.com",
+    activeAdminUsername: "platform.owner@example.com",
+    useConfiguredAdminWithoutSession: true,
     teacherUsername: "harbour.lecturer",
     existingAssignmentSubjectId: "SUB-DESIGN",
     subjects: [
@@ -269,7 +271,7 @@ const fixtures = [
 
 for (const fixture of fixtures) {
   const tenant = createFixture(fixture);
-  activeAdminSession = {
+  activeAdminSession = fixture.useConfiguredAdminWithoutSession ? null : {
     username: fixture.activeAdminUsername,
     role: "admin",
     rbacTestMode: "local-platform-admin"
@@ -304,7 +306,7 @@ for (const fixture of fixtures) {
   const principal = tenant.iam.findUser(fixture.activeAdminUsername);
   assert.ok(principal && principal.roles.some(row =>
     row.role === "platform_admin" && !row.institutionId
-  ), fixture.name + " resolves the currently authenticated Platform Admin identity");
+  ), fixture.name + " resolves the active or configured Platform Admin identity");
   assert.ok(principal.roles.some(row =>
     row.role === "principal" && row.institutionId === fixture.institutionId && row.membershipId
   ), fixture.name + " assigns institution-scoped Principal to the active Platform Admin login");
