@@ -637,7 +637,8 @@ jobs:
             if (!peoplePage.includes(required)) throw new Error('Student & Staff Directory page is missing: '+required);
           }
           const peopleController=fs.readFileSync('_site/js/institution-people.js','utf8');
-          if (!peopleController.includes('saveStudentProfile') || !peopleController.includes('saveStaffProfile') || !peopleController.includes('Import student CSV')) throw new Error('Student & Staff Directory controller is incomplete.');
+          if (!peopleController.includes('saveStudentProfile') || !peopleController.includes('saveStaffProfile') || !peopleController.includes('importCsv("student")') || !peopleController.includes('importCsv("staff")')) throw new Error('Student & Staff Directory controller is incomplete.');
+          if (!peoplePage.includes('Import student CSV') || !peoplePage.includes('Import staff CSV') || !peoplePage.includes('Export profiles')) throw new Error('Student & Staff Directory import/export controls are missing.');
 
           const institutionModules=[
             ['institution-branches.html','Branches & campuses'],
