@@ -5,7 +5,7 @@ const auth=role=>role==="platform_admin"?{role:"admin"}:role==="school_admin"||r
 const can=(page,role,search="")=>access.evaluate(page,auth(role),search).allowed;
 const pages=Object.keys(access.routeRules);
 assert.equal(pages.length,36,"every integrated Udbhava route is explicitly classified");
-assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin"],"Student & Staff Directory is limited to Platform Admin and Institution Admin");
+assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Student & Staff Directory is available to institution staff roles except Student and Parent");
 for(const [page,roles] of Object.entries(access.routeRules)){
   for(const role of ["guest","platform_admin","school_admin","hod","teacher","parent","student","institution_viewer"])
     assert.equal(can(page,role,page==="study.html"?"?childId=CHILD-1":""),roles.includes(role),page+" access for "+role);
@@ -31,5 +31,12 @@ assert.ok(previewGuard.includes("C10ParentPreviewMode")&&previewGuard.includes("
 const roleMatrix=require("node:fs").readFileSync("js/rbac-role-experience.js","utf8");
 assert.ok(roleMatrix.includes("hod:{label:\"Head of Department\"")&&roleMatrix.includes("./teacher-workspace.html"),"role matrix includes HOD and the actual Teacher workspace route");
 const nav= shell;
+const peopleController=require("node:fs").readFileSync("js/institution-people.js","utf8");
+const peopleStore=require("node:fs").readFileSync("js/institution-data-store.js","utf8");
+assert.ok(shell.includes('institutionRoles:["hod","teacher","institution_viewer"]')&&shell.includes('current.file==="institution-people.html"'),"directory navigation and legacy route gate include read-only institution roles");
+assert.ok(peopleController.includes('state.canEdit=auth.role==="institution"&&auth.institutionRole==="school_admin"'),"only the Institution Admin receives directory edit controls");
+assert.ok(peopleController.includes('function canViewStaffPII(profile)')&&peopleController.includes('return myDepartmentIds().has(String(profile.departmentId))'),"staff PII is revealed only to teachers/HODs in the matching department");
+assert.ok(peopleStore.includes('enrolStaff(input={})')&&peopleStore.includes('Only the Institution Admin can enrol staff'),"staff enrolment and role assignment are institution-admin controlled");
+assert.ok(peopleController.includes('showDialog("studentProfileDialog")')&&peopleController.includes('showDialog("staffProfileDialog")'),"Complete Profile opens modal dialogs");
 assert.ok(!nav.includes('label:"Assigned exam papers",group:"Teaching"'),"Teacher navigation does not link to the student-only assigned-paper page");
 console.log("Role access matrix and navigation regression tests passed ("+pages.length+" routes).");

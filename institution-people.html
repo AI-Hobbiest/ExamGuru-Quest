@@ -7,7 +7,7 @@
 <title>Student & Staff Directory | Udbhava</title>
 <link rel="stylesheet" href="./css/branding.css">
 <link rel="stylesheet" href="./css/app-shell.css">
-<link rel="stylesheet" href="./css/institution-operations.css?v=20261120-modules-v1">
+<link rel="stylesheet" href="./css/institution-operations.css?v=20261209-feedback-modal-v2">
 <style>
 .people-page{gap:16px}.people-hero-tools{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,.7fr);gap:14px;max-width:850px}.people-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.people-metric{padding:15px 17px;border:1px solid var(--io-line);border-radius:16px;background:#fff;box-shadow:var(--io-shadow)}.people-metric strong{display:block;font-size:1.55rem;line-height:1.2;color:var(--io-ink)}.people-metric span{font-size:.78rem;color:var(--io-muted)}
 .people-tabs{display:flex;gap:8px;flex-wrap:wrap}.people-tab{border:1px solid var(--io-line);border-radius:11px;background:#fff;color:var(--io-ink);padding:10px 15px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer}.people-tab[aria-selected=true]{background:#eae8f8;border-color:#bcb6e3;color:#3d347f}
@@ -21,6 +21,19 @@ body.eg-theme-dark .people-table th{background:#293846;color:#cbd6e0}body.eg-the
 body.eg-theme-dark .person-primary{color:#f0f4f7}body.eg-theme-dark .person-secondary{color:#b9c7d4}
 body.eg-theme-dark .people-tab[aria-selected=true]{background:#46506d;border-color:#7f8bae}
 body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f1e6bb}
+
+.people-panel-tools{display:flex;justify-content:flex-end;gap:10px;margin:10px 0 14px;flex-wrap:wrap}
+.people-dialog{width:min(1020px,94vw);max-width:1020px;max-height:88vh;overflow:auto;border:0;border-radius:18px;padding:0;background:#fbfbfe;box-shadow:0 24px 80px rgba(20,27,44,.32)}
+.people-dialog::backdrop{background:rgba(18,25,37,.54);backdrop-filter:blur(3px)}
+.people-dialog .people-form{border:0;border-radius:18px;padding:22px;background:#fbfbfe}
+.people-dialog .people-form-body{padding-top:12px}
+.people-dialog h2{margin:0;color:var(--io-ink);font-size:1.15rem}
+.people-dialog .people-form-actions{position:sticky;bottom:0;background:#fbfbfe;padding:12px 0 0}
+.people-dialog input:disabled,.people-dialog select:disabled,.people-dialog textarea:disabled{opacity:1;color:var(--io-ink);background:#f1f2f4}
+.people-hidden{display:none!important}
+@media(max-width:620px){.people-dialog{width:96vw;max-width:96vw;max-height:92vh}.people-dialog .people-form{padding:14px}}
+body.eg-theme-dark .people-dialog,body.eg-theme-dark .people-dialog .people-form,body.eg-theme-dark .people-dialog .people-form-actions{background:#2d3c4a}
+body.eg-theme-dark .people-dialog input:disabled,body.eg-theme-dark .people-dialog select:disabled,body.eg-theme-dark .people-dialog textarea:disabled{background:#354656;color:#e8eef4}
 </style>
 <script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script>
 </head>
@@ -47,7 +60,7 @@ body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f
 <button class="people-tab" id="tabStudents" type="button" role="tab" aria-selected="true" aria-controls="studentPanel">🎓 Students</button>
 <button class="people-tab" id="tabStaff" type="button" role="tab" aria-selected="false" aria-controls="staffPanel">🧑‍🏫 Faculty & Staff</button>
 </div>
-<section id="studentPanel" role="tabpanel" aria-labelledby="tabStudents">
+<section id="studentPanel" role="tabpanel" aria-labelledby="tabStudents">\n<div class="people-panel-tools"><button class="btn" id="addStudentProfile" type="button">＋ Add student profile</button></div>
 <div class="io-panel-heading"><div class="io-panel-icon">🎓</div><div><h2>Student master</h2><p>Profiles attach to existing student memberships and current class/cohort enrolments.</p></div></div>
 <div class="people-toolbar">
 <div class="field"><label for="studentSearch">Search students</label><input id="studentSearch" type="search" placeholder="Name, username, admission ID or programme"></div>
@@ -56,8 +69,8 @@ body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f
 <div class="people-table-wrap" role="region" aria-label="Student directory table" tabindex="0">
 <table class="people-table"><thead><tr><th>Student</th><th>Admission ID</th><th>Class / cohort</th><th>Programme / department</th><th>Profile status</th><th>Action</th></tr></thead><tbody id="studentRows"><tr><td colspan="6" class="people-table-empty">Loading student directory…</td></tr></tbody></table>
 </div>
-<details class="people-form" id="studentFormPanel">
-<summary id="studentFormTitle">＋ Add student profile</summary>
+<dialog class="people-form people-dialog" id="studentProfileDialog" aria-labelledby="studentFormTitle">
+<div class="people-form-heading"><h2 id="studentFormTitle">＋ Add student profile</h2></div>
 <form class="people-form-body" id="studentForm">
 <div class="people-form-grid">
 <div class="field"><label for="studentMembership">Existing student account *</label><select id="studentMembership" required></select></div>
@@ -76,12 +89,12 @@ body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f
 <div class="field"><label for="studentRecordStatus">Student record status</label><select id="studentRecordStatus"><option value="active">Active</option><option value="graduated">Graduated</option><option value="transferred">Transferred</option><option value="inactive">Inactive</option></select></div>
 <div class="field" style="grid-column:1/-1"><label for="studentAddress">Address</label><textarea id="studentAddress" maxlength="500"></textarea></div>
 </div>
-<div class="people-form-actions"><button class="btn" type="submit">Save student profile</button><button class="person-edit" id="studentFormCancel" type="button">Cancel</button></div>
+<div class="people-form-actions"><button class="btn" id="studentFormSubmit" type="submit">Save student profile</button><button class="person-edit" id="studentFormCancel" type="button">Cancel</button></div>
 <p class="people-help">The student account and class/cohort remain managed through User Management and Student Enrolments. This form only adds or updates the institution profile.</p>
 </form>
-</details>
+</dialog>
 </section>
-<section id="staffPanel" role="tabpanel" aria-labelledby="tabStaff" class="people-hidden">
+<section id="staffPanel" role="tabpanel" aria-labelledby="tabStaff" class="people-hidden">\n<div class="people-panel-tools"><button class="btn" id="addStaffProfile" type="button">＋ Add faculty / staff</button></div>
 <div class="io-panel-heading"><div class="io-panel-icon">🧑‍🏫</div><div><h2>Faculty & staff master</h2><p>Maintain employee identifiers, department, designation, qualifications and employment information.</p></div></div>
 <div class="people-toolbar">
 <div class="field"><label for="staffSearch">Search faculty & staff</label><input id="staffSearch" type="search" placeholder="Name, employee ID, designation or department"></div>
@@ -90,8 +103,8 @@ body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f
 <div class="people-table-wrap" role="region" aria-label="Staff directory table" tabindex="0">
 <table class="people-table"><thead><tr><th>Employee</th><th>Category</th><th>Department / branch</th><th>Designation</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"><tr><td colspan="6" class="people-table-empty">Loading staff directory…</td></tr></tbody></table>
 </div>
-<details class="people-form" id="staffFormPanel">
-<summary id="staffFormTitle">＋ Add faculty / staff profile</summary>
+<dialog class="people-form people-dialog" id="staffProfileDialog" aria-labelledby="staffFormTitle">
+<div class="people-form-heading"><h2 id="staffFormTitle">＋ Add faculty / staff profile</h2></div>
 <form class="people-form-body" id="staffForm">
 <div class="people-form-grid">
 <div class="field"><label for="staffEmployeeCode">Employee ID *</label><input id="staffEmployeeCode" required maxlength="60" placeholder="e.g. EMP-014"></div>
@@ -108,10 +121,10 @@ body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f
 <div class="field"><label for="staffWorkPhone">Work phone</label><input id="staffWorkPhone" type="tel" maxlength="40"></div>
 <div class="field"><label for="staffRecordStatus">Employment status</label><select id="staffRecordStatus"><option value="active">Active</option><option value="on_leave">On leave</option><option value="resigned">Resigned</option><option value="inactive">Inactive</option></select></div>
 </div>
-<div class="people-form-actions"><button class="btn" type="submit">Save staff profile</button><button class="person-edit" id="staffFormCancel" type="button">Cancel</button></div>
+<div class="people-form-actions"><button class="btn" id="staffFormSubmit" type="submit">Save staff profile</button><button class="person-edit" id="staffFormCancel" type="button">Cancel</button></div>
 <p class="people-help">Teaching staff must link to an existing Teacher membership. Non-teaching staff can be a directory-only employee or link to an Institution Viewer account. Create portal accounts separately in User Management.</p>
 </form>
-</details>
+</dialog>
 </section>
 </section>
 <section class="panel io-panel">
@@ -125,7 +138,8 @@ body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f
 <section class="people-note"><strong>Storage & access note:</strong> This release uses the existing browser-local institution store. Records do not sync across browsers/devices and are not protected by server-side authorization. Use staging/demo records only; do not enter sensitive student documents or confidential personal data. Production use requires trusted backend storage and server-side tenant/role enforcement.</section>
 </main>
 <script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
-<script src="./js/institution-data-store.js?v=20261209-people-master-v1"></script>
-<script src="./js/institution-people.js?v=20261209-phase1-v1"></script>
+<script src="./js/institution-data-store.js?v=20261209-staff-enrolment-rbac-v2"></script>
+<script src="./js/institution-feedback.js?v=20261209-success-dialog-v1"></script>
+<script src="./js/institution-people.js?v=20261209-directory-rbac-v2"></script>
 <script src="./js/app-shell.js?v=20261209-modules-adaptive-v1"></script>
 </body></html>
