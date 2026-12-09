@@ -11,6 +11,7 @@ Status: Architecture baseline / M0 audit deliverable. Compatibility baseline: `a
 - Parents may be linked to multiple children and institutions.
 - Shared platform question banks and institution-owned question banks are both supported.
 - Existing Parent, Teacher, Student and Platform Admin journeys remain compatible during phased migration.
+- Principal is a distinct institution-scoped oversight and approval role; it does not grant institution-structure or platform-role administration.
 - Cloud DB adoption is deferred, but all new contracts and application boundaries are provider-neutral.
 
 ## Architectural invariants
@@ -51,7 +52,7 @@ Status: Architecture baseline / M0 audit deliverable. Compatibility baseline: `a
 - `users`: canonical login/person identity.
 - `platform_roles`: global grants such as `platform_admin`.
 - `institutions`: tenant/customer organisation.
-- `institution_memberships`: user + institution + role (`school_admin`, `teacher`, `parent`, `student`, later `institution_viewer`).
+- `institution_memberships`: user + institution + role (`school_admin`, `principal`, `teacher`, `parent`, `student`, `institution_viewer`).
 - `membership_branch_scopes`: explicit branch grants; all-branch access is explicit.
 - `branches`: campus belonging to exactly one institution.
 
@@ -124,7 +125,7 @@ Add classes, assignments, enrolments and parent links; shared/institution bank o
 - Protected API routes authenticate server-side and default-deny.
 - Tenant and branch scope is enforced in queries, exports, analytics, search, jobs and file URLs.
 - ID/query/body/context tampering cannot cross tenants.
-- School Admin only manages assigned institutions; Teachers only assigned classes/subjects/students; Parents only linked children; Students only own records.
+- Institution Admin only manages assigned institutions; Principal receives institution-wide read/approval scope but cannot alter institutional configuration; Teachers only assigned classes/subjects/students; Parents only linked children; Students only own records.
 - Institution users cannot mutate platform banks; institution edits never mutate shared source.
 - Audit role changes, lifecycle, enrolment/transfer, assignments, results/marks changes, bank publication and exports.
 - Backup/restore, deletion/retention, consent/privacy and recovery procedures are defined.
