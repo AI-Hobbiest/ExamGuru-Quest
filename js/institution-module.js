@@ -18,6 +18,9 @@ function refresh(){
  fill("linkedStudentSelect",members("student"),"Choose student membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
  fill("parentSelect",members("parent"),"Choose parent membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
  fill("branchAdminSelect",[...members("teacher"),...members("institution_viewer")],"Choose membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
+ fill("staffUserSelect",iam.allUsers().filter(x=>x.status==="active"),"Choose an existing user account",x=>x.userId,x=>(x.displayName||x.username)+" · "+x.username);
+ fill("staffBranchSelect",branches.filter(x=>x.status==="active"),"Choose branch",x=>x.branchId,x=>x.name+" · "+x.code);
+ fill("staffDepartmentSelect",s.departments.filter(x=>x.status==="active"),"Choose department",x=>x.departmentId,x=>x.name);
  fill("classSelect",classes.filter(x=>x.status==="active"),"Choose class / cohort",x=>x.classId,x=>x.name+" · "+x.classId);
  fill("subjectSelect",subjects,"Choose subject",x=>x.subjectId,x=>x.name+" · "+x.code);
  showList("branchList",s.branches,x=>x.name+" · "+x.code+" · "+x.branchId);
@@ -44,7 +47,7 @@ function refresh(){
  showList("guardianList",s.guardianLinks,x=>x.parentMembershipId+" → "+x.studentMembershipId+" · "+x.relationship);
  showList("branchAdminList",s.branchAdmins,x=>x.membershipId+" · "+x.branchId);
 }
-function act(fn){try{fn();refresh();status("Saved in this browser for "+(db.getInstitution()?.name||"the active institution")+".");}catch(e){status(e.message||"Operation failed.",true);}}
+function act(fn){try{fn();refresh();status("Saved in this browser for "+(db.getInstitution()?.name||"the active institution")+".");window.UdbhavaFeedback?.success("Your changes have been saved for "+(db.getInstitution()?.name||"the active institution")+".");}catch(e){status(e.message||"Operation failed.",true);}}
 if(moduleName==="branches"){
  $("createBranch").addEventListener("click",()=>act(()=>db.createBranch($("branchName").value,$("branchCode").value)));
 }
@@ -65,6 +68,8 @@ if(moduleName==="assignments"){
  $("assignTeacher").addEventListener("click",()=>act(()=>db.assignTeacher({teacherMembershipId:$("teacherSelect").value,classId:$("classSelect").value,subjectId:$("subjectSelect").value})));
 }
 if(moduleName==="enrolments"){
+ $("enrolStaff").addEventListener("click",()=>act(()=>db.enrolStaff({userId:$("staffUserSelect").value,role:$("staffRoleSelect").value,employeeCode:$("staffEmployeeCode").value,branchId:$("staffBranchSelect").value,departmentId:$("staffDepartmentSelect").value,designation:$("staffDesignation").value,employmentType:$("staffEmploymentType").value,qualification:$("staffQualification").value,expertise:$("staffExpertise").value,joinedDate:$("staffJoinedDate").value,workEmail:$("staffWorkEmail").value,workPhone:$("staffWorkPhone").value,status:"active"})));
+
  $("enrolStudent").addEventListener("click",()=>act(()=>db.enrolStudent({studentMembershipId:$("studentSelect").value,classId:$("classSelect").value,academicYear:$("enrolmentYear").value})));
  $("linkGuardian").addEventListener("click",()=>act(()=>db.linkGuardian({parentMembershipId:$("parentSelect").value,studentMembershipId:$("linkedStudentSelect").value,relationship:$("relationship").value})));
  $("appointBranchAdmin").addEventListener("click",()=>act(()=>db.appointBranchAdmin($("branchSelect")?.value||$("classBranch")?.value,$("branchAdminSelect").value)));
