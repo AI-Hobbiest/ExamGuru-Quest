@@ -82,16 +82,52 @@
     return ensureRole(iam, user, "teacher", institutionId, { branchId: branchId || null });
   }
 
+  function activePlatformAdminSession() {
+    try {
+      const raw = window.sessionStorage && window.sessionStorage.getItem("examguru_mvp_admin_session_v1");
+      const session = raw ? JSON.parse(raw) : null;
+      return session && session.role === "admin" &&
+        session.rbacTestMode === "local-platform-admin" && clean(session.username)
+        ? session : null;
+    } catch (_) { return null; }
+  }
+
   function ensurePrincipal(iam, institutionId, authState, suffix) {
     const admins = iam.allUsers().filter(user =>
       active(user) && (user.roles || []).some(item => item.role === "platform_admin" && !item.institutionId)
     );
-    const preferred = admins.find(user =>
-      (authState && authState.userId && user.userId === authState.userId) ||
-      (authState && authState.username && normalized(user.username) === normalized(authState.username))
+    const session = activePlatformAdminSession();
+    let selected = session && admins.find(user =>
+      normalized(user.username) === normalized(session.username)
     );
-    if (admins.length) {
-      const selected = preferred || admins[0];
+    if (!selected && authState && authState.role === "admin") {
+      selected = admins.find(user =>
+        (authState.userId && user.userId === authState.userId) ||
+        (authState.username && normalized(user.username) === normalized(authState.username))
+      );
+    }
+    if (!selected && admins.length === 1) selected = admins[0];
+
+    // A valid active admin session is authoritative even when this browser's
+    // older local IAM snapshot does not yet contain that login identity.
+    if (!selected && session) {
+      let user = iam.findUser(session.username);
+      if (!user) {
+        user = iam.createUser({
+          username: session.username,
+          displayName: session.displayName || session.username,
+          roles: [{ role: "platform_admin", institutionId: null }]
+        });
+      } else if (!(user.roles || []).some(item =>
+        item.role === "platform_admin" && !item.institutionId
+      )) {
+        iam.assignRole(user.userId, "platform_admin", null, {});
+        user = iam.findUser(user.userId) || user;
+      }
+      selected = user;
+    }
+
+    if (selected) {
       const assigned = ensureRole(iam, selected, "principal", institutionId, {});
       return { user: assigned.user, membership: assigned.membership, platformAdmin: true };
     }
@@ -495,6 +531,12 @@
 
     state = data.getStateFor(institutionId);
     const activeTimetable = (state.timetable || []).filter(active);
+    const missingTimetablePairs = pairs.filter(pair => !activeTimetable.some(row =>
+      row.classId === pair.classRow.classId && row.subjectId === pair.subject.subjectId
+    ));
+    if (!activeTimetable.length || missingTimetablePairs.length) {
+      throw new Error("The sample timetable could not cover every active class and assigned subject. Check the institution's working days, available periods, teacher assignments and blocked hours, then retry demo setup.");
+    }
     const leaveRequests = data.listFacultyLeave();
     return {
       timetableSessions: activeTimetable.length,
