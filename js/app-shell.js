@@ -145,6 +145,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"User Management",group:"Institutions",icon:"👥",href:"./user-management.html",page:"user-management.html",auth:"admin"},
     {label:"Admin access",group:"System",icon:"🔐",href:"./admin.html#tab-access",page:"admin.html",hash:"#tab-access",auth:"admin"},
     {label:"Institution Operations",group:"Institutions",icon:"🏢",href:"./institution-operations.html",page:"institution-operations.html",auth:"admin"},
+    {label:"Student & Staff Directory",group:"Institutions",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"admin"},
     {label:"Demo Management",group:"Platform operations",icon:"🧪",href:"./platform-demo-management.html",page:"platform-demo-management.html",auth:"admin"},
     {label:"Competitive Exams",group:"Workspace",icon:"⚖️",href:"./competitive-exams-admin.html",page:"competitive-exams-admin.html",auth:"admin"},
     {label:"Institution entitlements",group:"Institutions",icon:"🎟️",href:"./platform-entitlements.html",page:"platform-entitlements.html",auth:"admin"},
