@@ -123,6 +123,7 @@ jobs:
           node tests/assessment-analytics.test.js
           node --check js/institution-academic-demo-seeder.js
           node tests/institution-academic-demo-seeder.test.js
+          node tests/iam-local-store.test.js
           node --check js/demo-institution-accounts.js
           node --check js/demo-institution-onboarding.js
           node --check js/institution-people.js
