@@ -124,6 +124,7 @@ jobs:
           node --check js/demo-institution-accounts.js
           node --check js/demo-institution-onboarding.js
           node --check js/institution-people.js
+          node --check js/iam-user-management.js
           node --check js/institution-data-store.js
           node --check js/institution-module.js
           node --check js/institution-feedback.js
@@ -644,6 +645,12 @@ jobs:
           const peopleController=fs.readFileSync('_site/js/institution-people.js','utf8');
           if (!peopleController.includes('saveStudentProfile') || !peopleController.includes('saveStaffProfile') || !peopleController.includes('importCsv("student")') || !peopleController.includes('importCsv("staff")') || !peopleController.includes('showDialog("studentProfileDialog")') || !peopleController.includes('showDialog("staffProfileDialog")')) throw new Error('Student & Staff Directory controller is incomplete.');
           if (!peoplePage.includes('Import student CSV') || !peoplePage.includes('Import staff CSV') || !peoplePage.includes('Export profiles')) throw new Error('Student & Staff Directory import/export controls are missing.');
+          if (!peoplePage.includes('id="peopleImportPanel"') || !peopleController.includes('if(importPanel)importPanel.hidden=!state.canEdit')) throw new Error('Student & Staff Directory import panel visibility is not wired safely.');
+          const userManagementPage=fs.readFileSync('_site/user-management.html','utf8');
+          const userManagementController=fs.readFileSync('_site/js/iam-user-management.js','utf8');
+          if (!userManagementPage.includes('id="iamStudentEnrollmentPanel"') || !userManagementPage.includes('id="iamStudentExistingAccount"') || !userManagementController.includes('function enrollStudentFromManagement()') || !userManagementController.includes('saveStudentProfile')) throw new Error('User Management is missing its consolidated Student Enrolment workflow.');
+          const staffFamilyPage=fs.readFileSync('_site/institution-enrolments.html','utf8');
+          if (staffFamilyPage.includes('id="enrolStudent"') || staffFamilyPage.includes('id="studentSelect"') || !staffFamilyPage.includes('id="enrolStaff"') || !staffFamilyPage.includes('id="linkGuardian"')) throw new Error('Staff & Family Administration still contains duplicate student enrolment controls or is missing staff/family controls.');
           const enrolmentsPage=fs.readFileSync('_site/institution-enrolments.html','utf8');
           if (!enrolmentsPage.includes('id="staffUserSelect"') || !enrolmentsPage.includes('id="enrolStaff"') || enrolmentsPage.includes('id="enrolmentList"')) throw new Error('Staff enrolment controls are missing or the student list was not removed from Student Enrolments.');
           const institutionModule=fs.readFileSync('_site/js/institution-module.js','utf8');
@@ -654,7 +661,7 @@ jobs:
             ['institution-academics.html','Class sections & learning cohorts'],
             ['institution-departments.html','Departments & HOD'],
             ['institution-assignments.html','Teaching assignments'],
-            ['institution-enrolments.html','Student enrolments']
+            ['institution-enrolments.html','Staff & family administration']
           ];
           for (const [file,heading] of institutionModules) {
             const page=fs.readFileSync('_site/'+file,'utf8');
