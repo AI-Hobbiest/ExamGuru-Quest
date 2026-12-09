@@ -187,7 +187,7 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261208-ivory-sage-indigo-v3|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261209-header-controls-v1|g' _site/*.html
           # Load the storage adapter before page scripts so localStorage restrictions can fall back to same-tab sessionStorage.
           for file in _site/*.html; do
             if ! grep -q 'js/browser-memory.js' "$file"; then
