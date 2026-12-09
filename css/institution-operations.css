@@ -82,3 +82,14 @@ body.eg-theme-dark .io-wrap .field :is(input,select,textarea){background:#344454
 body.eg-theme-dark .io-wrap .item{background:#344454;border-color:#526578;color:#E8EEF4}
 body.eg-theme-dark .io-wrap .status{background:#354657;border-color:#526578;color:#DCE7F0}
 body.eg-theme-dark .io-wrap .status.error{background:#523F43;border-color:#94666A;color:#FFD9D6}
+
+/* Udbhava action confirmation dialog */
+.udbhava-feedback-dialog{width:min(92vw,430px);max-width:430px;border:0;border-radius:22px;padding:0;background:transparent;box-shadow:0 24px 80px rgba(20,27,44,.28)}
+.udbhava-feedback-dialog::backdrop{background:rgba(18,25,37,.48);backdrop-filter:blur(3px)}
+.udbhava-feedback-card{display:grid;justify-items:center;gap:10px;padding:30px 28px 25px;background:#fff;border:1px solid #e6e7e5;border-radius:22px;text-align:center;color:#27323b}
+.udbhava-feedback-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:#e6f4eb;color:#28754c;font-size:1.8rem;font-weight:900}
+.udbhava-feedback-title{margin:3px 0 0;font-size:1.2rem;font-weight:850}
+.udbhava-feedback-message{margin:0;color:#64717a;line-height:1.55;font-size:.92rem}
+.udbhava-feedback-close{min-width:132px;margin-top:8px}
+body.eg-theme-dark .udbhava-feedback-card{background:#2d3c4a;border-color:#526578;color:#f2f5f7}
+body.eg-theme-dark .udbhava-feedback-message{color:#c2cdd6}
