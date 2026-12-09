@@ -31,6 +31,8 @@ assert.ok(html.includes('id="institutionDashboard" hidden')&&html.includes('id="
 assert.doesNotMatch(html,/id="dashRole"|id="dashHeroActions"/,"welcome panel must not repeat the role badge or onboarding shortcuts");
 assert.ok(html.includes("./institution-enrolments.html"),"student enrolment remains reachable from institution navigation");
 assert.match(html,/\.\/js\/institution-dashboard\.js\?v=[A-Za-z0-9._-]+/,"institution dashboard script uses an explicit cache version");
-assert.ok(html.includes("./js/institution-dashboard.js?v=20261208-clean-institution-hero-v1"),"clean institution hero dashboard asset is loaded");assert.ok(css.includes(".io-dash-guest"));
+assert.ok(html.includes("./js/institution-dashboard.js?v=20261209-student-enrolment-consolidation-v1"),"institution dashboard uses the refreshed people-operations summary asset");assert.ok(css.includes(".io-dash-guest"));
 assert.ok(css.includes("@media(max-width:600px)")&&css.includes("eg-theme-dark"));
+const dashboardSource=source;
+assert.ok(dashboardSource.includes('staffProfiles+" staff · "+guardianLinks+" guardians · "+branchAdmins+" delegates"'),"Institution Admin workspace summary reports staff, guardian links and delegated branch admins instead of implying student admission is handled on the staff/family page.");
 console.log("Institution dashboard regression passed: guest denied, tenant membership enforced, viewer/admin gating preserved, and HOD branch counts derived from department-assigned classes.");
