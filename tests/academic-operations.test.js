@@ -51,20 +51,20 @@ assert.equal(workload.weeklySlots,2);
 assert.equal(workload.status,"over-limit");
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
-const leave=db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-14",leaveType:"annual",reason:"Planned personal leave"});
+const leave=db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-15",leaveType:"annual",reason:"Planned personal leave"});
 assert.equal(leave.status,"pending");
-assert.equal(db.affectedLeaveSessions(leave.requestId).length,1);
+assert.equal(db.affectedLeaveSessions(leave.requestId).length,2);
 assert.throws(()=>db.reviewFacultyLeave({requestId:leave.requestId,decision:"approved"}),/only an authorised institution admin/i,"faculty cannot approve their own leave");
 assert.throws(()=>db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-14",leaveType:"annual",reason:"Duplicate request"}),/already have a pending or approved leave request/i,"overlapping leave requests are rejected");
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"school_admin",institutionId};
 db.reviewFacultyLeave({requestId:leave.requestId,decision:"approved",reviewNote:"Approved"});
 const occurrences=db.affectedLeaveSessions(leave.requestId);
-assert.equal(occurrences.length,1);
+assert.equal(occurrences.length,2);
 const substitute=db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2",notes:"Lesson handover shared"});
 assert.equal(substitute.status,"assigned");
 assert.equal(db.listSubstitutions({teacherMembershipId:"MEM-T2"}).length,1);
-assert.throws(()=>db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2"}),/already assigned to this session/i,"duplicate substitution is rejected");
+assert.equal(db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2"}).substitutionId,substitute.substitutionId,"repeating the same substitution request is idempotent");
 assert.throws(()=>db.saveSubstitution({requestId:leave.requestId,slotId:occurrences[0].slotId,sessionDate:"2026-12-15",substituteMembershipId:"MEM-T2"}),/does not occur on this date/i,"a weekly session cannot be substituted on the wrong weekday");
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2"};
