@@ -89,9 +89,7 @@ body.c10-shell-ready .c10-module-tab-icon{
 body.c10-shell-ready .c10-module-tab-name{
  display:block!important;min-width:0!important;overflow-wrap:anywhere!important;
 }
-@container (max-width:239px){
- body.c10-shell-ready .c10-module-tabs{grid-template-columns:minmax(0,1fr)!important}
-}
+/* Two columns remain active at every supported sidebar width. */
 body.c10-shell-ready .c10-module-switcher{background:#F8FAF8!important;border:1px solid var(--ud-line)!important;border-radius:16px!important}
 body.c10-shell-ready .c10-module-switcher-title{color:#7B8B84!important}
 body.c10-shell-ready .c10-module-tab{color:#535873!important;background:#FFFFFF!important;border:1px solid #E4E0D4!important}
