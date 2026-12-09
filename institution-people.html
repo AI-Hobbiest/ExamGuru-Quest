@@ -60,7 +60,8 @@ body.eg-theme-dark .people-dialog input:disabled,body.eg-theme-dark .people-dial
 <button class="people-tab" id="tabStudents" type="button" role="tab" aria-selected="true" aria-controls="studentPanel">🎓 Students</button>
 <button class="people-tab" id="tabStaff" type="button" role="tab" aria-selected="false" aria-controls="staffPanel">🧑‍🏫 Faculty & Staff</button>
 </div>
-<section id="studentPanel" role="tabpanel" aria-labelledby="tabStudents">\n<div class="people-panel-tools"><button class="btn" id="addStudentProfile" type="button">＋ Add student profile</button></div>
+<section id="studentPanel" role="tabpanel" aria-labelledby="tabStudents">
+<div class="people-panel-tools"><button class="btn" id="addStudentProfile" type="button">＋ Add student profile</button></div>
 <div class="io-panel-heading"><div class="io-panel-icon">🎓</div><div><h2>Student master</h2><p>Profiles attach to existing student memberships and current class/cohort enrolments.</p></div></div>
 <div class="people-toolbar">
 <div class="field"><label for="studentSearch">Search students</label><input id="studentSearch" type="search" placeholder="Name, username, admission ID or programme"></div>
@@ -94,7 +95,8 @@ body.eg-theme-dark .people-dialog input:disabled,body.eg-theme-dark .people-dial
 </form>
 </dialog>
 </section>
-<section id="staffPanel" role="tabpanel" aria-labelledby="tabStaff" class="people-hidden">\n<div class="people-panel-tools"><button class="btn" id="addStaffProfile" type="button">＋ Add faculty / staff</button></div>
+<section id="staffPanel" role="tabpanel" aria-labelledby="tabStaff" class="people-hidden">
+<div class="people-panel-tools"><button class="btn" id="addStaffProfile" type="button">＋ Add faculty / staff</button></div>
 <div class="io-panel-heading"><div class="io-panel-icon">🧑‍🏫</div><div><h2>Faculty & staff master</h2><p>Maintain employee identifiers, department, designation, qualifications and employment information.</p></div></div>
 <div class="people-toolbar">
 <div class="field"><label for="staffSearch">Search faculty & staff</label><input id="staffSearch" type="search" placeholder="Name, employee ID, designation or department"></div>
@@ -127,7 +129,7 @@ body.eg-theme-dark .people-dialog input:disabled,body.eg-theme-dark .people-dial
 </dialog>
 </section>
 </section>
-<section class="panel io-panel">
+<section class="panel io-panel" id="peopleImportPanel">
 <div class="io-panel-heading"><div class="io-panel-icon">📤</div><div><h2>Import & export</h2><p>Download directory extracts or import profile details against existing institution memberships.</p></div></div>
 <div class="people-import-grid">
 <div class="people-import-card"><strong>Student profiles (CSV)</strong><p class="people-help">Use the template and provide the exact membership ID from User Management. One row per student.</p><div class="io-actions"><button class="person-edit" id="studentCsvTemplate" type="button">Download template</button><button class="person-edit" id="studentCsvExport" type="button">Export profiles</button></div><input id="studentCsvImport" type="file" accept=".csv,text/csv"><button class="btn" id="studentCsvImportButton" type="button">Import student CSV</button></div>
