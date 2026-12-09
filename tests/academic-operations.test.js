@@ -37,7 +37,7 @@ assert.equal(db.getLeaveWorkflow().find(x=>x.code==="casual").secondApprover,"",
 assert.equal(db.getLeaveWorkflow().find(x=>x.code==="personal").secondApprover,"","Personal leave defaults to HOD approval only");
 const structure=db.getAcademicStructure();
 assert.equal(structure.periodCount,8);
-assert.deepEqual(structure.workingDays,[1,2,3,4,5]);
+assert.deepEqual(Array.from(structure.workingDays),[1,2,3,4,5]);
 assert.throws(()=>db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"08:00",periodCount:14,periodMinutes:120,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]}),/cannot extend beyond midnight/i,"institution day cannot be configured beyond 24 hours");
 
 const department=db.createDepartment("Science","SCI");
@@ -89,7 +89,7 @@ window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",instituti
 assert.throws(()=>db.submitFacultyLeave({fromDate:"2026-02-31",toDate:"2026-03-01",leaveType:"annual",reason:"Invalid date test"}),/valid leave date range/i,"invalid calendar dates are rejected");
 const annual=db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-15",leaveType:"annual",reason:"Planned annual leave"});
 assert.equal(annual.status,"pending");
-assert.deepEqual(annual.approvalSteps.map(x=>x.role),["hod","principal"]);
+assert.deepEqual(Array.from(annual.approvalSteps,x=>x.role),["hod","principal"]);
 assert.equal(db.affectedLeaveSessions(annual.requestId).length,3);
 assert.throws(()=>db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved"}),/assigned hod|institution admin may override/i,"teacher cannot approve leave");
 assert.throws(()=>db.submitFacultyLeave({fromDate:"2026-12-14",toDate:"2026-12-14",leaveType:"annual",reason:"Duplicate request"}),/already have a pending or approved leave request/i,"overlapping leave requests are rejected");
@@ -109,7 +109,7 @@ assert.equal(occurrences.length,3);
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
 const casual=db.submitFacultyLeave({fromDate:"2026-12-21",toDate:"2026-12-21",leaveType:"casual",reason:"One day casual leave"});
-assert.deepEqual(casual.approvalSteps.map(x=>x.role),["hod"],"CL is routed to a single HOD approval by default");
+assert.deepEqual(Array.from(casual.approvalSteps,x=>x.role),["hod"],"CL is routed to a single HOD approval by default");
 window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2",departmentIds:[department.departmentId]};
 db.reviewFacultyLeave({requestId:casual.requestId,decision:"approved"});
 assert.equal(db.listFacultyLeave().find(x=>x.requestId===casual.requestId).status,"approved","CL is completed after one HOD approval");
