@@ -17,10 +17,12 @@ let state=read()||seed();
 function persist(){try{return browserStorage.setItem(KEY,JSON.stringify(state))===true;}catch(_){return false;}}
 if(!browserStorage.getItem(KEY))persist();
 function ensurePlatformAdminIdentity(){
- let user=state.users.find(item=>String(item.username||"").toLowerCase()===ADMIN.toLowerCase()),changed=false;
+ let changed=false;
+ if(!Array.isArray(state.users)){state.users=[];changed=true;}
+ let user=state.users.find(item=>String(item.username||"").toLowerCase()===ADMIN.toLowerCase());
  if(!user){
   let userId="USR-PLATFORM-001";
-  if(state.users.some(item=>item.userId===userId))userId="USR-PLATFORM-ROOT";
+  while(state.users.some(item=>item.userId===userId))userId+="-ROOT";
   user={userId,username:ADMIN,displayName:"Platform Administrator",status:"active",roles:[]};
   state.users.push(user);changed=true;
  }
