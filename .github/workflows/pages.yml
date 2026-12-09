@@ -121,6 +121,8 @@ jobs:
           node tests/exam-paper-renderer.test.js
           node tests/assessment-manager.test.js
           node tests/assessment-analytics.test.js
+          node --check js/institution-academic-demo-seeder.js
+          node tests/institution-academic-demo-seeder.test.js
           node --check js/demo-institution-accounts.js
           node --check js/demo-institution-onboarding.js
           node --check js/institution-people.js
@@ -273,6 +275,8 @@ jobs:
           cp js/profile-model.js _site/js/profile-model.js
           cp js/student-auth.js _site/js/student-auth.js
           cp js/login-page.js _site/js/login-page.js
+          cp js/institution-academic-demo-seeder.js _site/js/institution-academic-demo-seeder.js
+          test -s _site/js/institution-academic-demo-seeder.js
           cp js/demo-institution-accounts.js _site/js/demo-institution-accounts.js
           cp js/demo-institution-onboarding.js _site/js/demo-institution-onboarding.js
           cp js/page-access.js _site/js/page-access.js
