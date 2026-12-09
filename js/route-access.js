@@ -26,6 +26,7 @@
     "institution-departments.html":["platform_admin","school_admin"],
     "institution-assignments.html":["platform_admin","school_admin"],
     "institution-enrolments.html":["platform_admin","school_admin"],
+    "institution-people.html":["platform_admin","school_admin"],
     "institution-content.html":["platform_admin","school_admin"],
     "institution-competitive-exams.html":["platform_admin","school_admin","hod"],
     "teacher-workspace.html":["teacher","hod"],
