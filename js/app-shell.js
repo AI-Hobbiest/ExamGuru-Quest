@@ -239,7 +239,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
           sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");
         }else if(demo.role==="student"){
           return {role:"student",username:demo.username,displayName:demo.displayName,studentId:demo.studentId||"GAYA-DEMO-STUDENT-001",classId:"10",institutionId:demo.institutionId,curriculumEnabled:true,localTestMode:true,demoAccountSession:true,demoExpiresAt:demo.expiresAt};
-        }else if(demo.role==="institution"&&["school_admin","hod"].includes(demo.institutionRole)){
+        }else if(demo.role==="institution"&&["school_admin","principal","hod"].includes(demo.institutionRole)){
           return {role:"institution",institutionRole:demo.institutionRole,institutionId:demo.institutionId,membershipId:demo.membershipId,departmentIds:demo.departmentIds||[],teacherMembershipId:demo.teacherMembershipId||null,username:demo.username,displayName:demo.displayName,localTestMode:true,demoAccountSession:true,demoExpiresAt:demo.expiresAt};
         }
       }
