@@ -8,7 +8,7 @@ const el=(tag,cls,text)=>{const x=document.createElement(tag);if(cls)x.className
 const status=(msg,bad=false)=>{const e=$("leaveStatus");if(e){e.textContent=msg;e.style.color=bad?"#ffd9d6":"#e1e9f1";}};
 const teachers=()=>iam.allUsers().filter(u=>u.status==="active").flatMap(u=>(u.roles||[]).filter(r=>r.role==="teacher"&&r.institutionId===db.currentInstitutionId()).map(r=>({u,r})));
 const teacherName=id=>{const x=teachers().find(t=>t.r.membershipId===id);return x?(x.u.displayName||x.u.username):id;};
-function fill(id,rows,placeholder,value,label){const s=$(id);if(!s)return;const old=s.value;s.replaceChildren();const p=el("option","",placeholder);p.value="";s.append(p);rows.forEach(x=>{const o=el("option","",label(x));o.value=value(x);s.append(o);});if(rows.some(x=>String(value(x))===old))s.value=old;}
+function fill(id,rows,placeholder,value,label){const s=$(id);if(!s)return;const old=s.value;s.replaceChildren();const p=el("option","",placeholder);p.value="";s.append(p);rows.forEach(x=>{const o=el("option","",label(x));o.value=value(x);s.append(o);});if(rows.some(x=>String(value(x))===old))s.value=old;else if(rows.length)s.value=String(value(rows[0]));}
 function button(label,handler,kind=""){const b=el("button","academic-btn "+kind,label);b.type="button";b.addEventListener("click",handler);return b;}
 function showRows(host,items,empty){host.replaceChildren();if(!items.length){host.append(el("p","academic-muted",empty));return;}}
 function approverRole(){return role();}
