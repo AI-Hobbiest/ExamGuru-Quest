@@ -23,10 +23,10 @@ This matrix documents the active static-site navigation and page-entry policy. I
 Legend: **A** = allowed; **—** = denied and redirected to the role's landing page. Parent access to Study also requires a child ID that the existing child-access check validates.
 
 | Page / route | Platform Admin | Institution Admin | Principal | HOD | Teacher | Parent | Student | Institution Viewer | Guest |
-|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `index.html`, `help.html`, `clat-login.html` | A | A | A | A | A | A | A | A |
-| `rbac-role-matrix.html`, deferred demo notices, `science.html` redirect | A | A | A | A | A | A | A | A |
-| `admin.html`, `competitive-exams-admin.html`, `platform-entitlements.html`, `platform-demo-management.html`, `demo-local-preview.html` | A | — | — | — | — | — | — | — |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| `index.html`, `help.html`, `clat-login.html` | A | A | A | A | A | A | A | A | A |
+| `rbac-role-matrix.html`, deferred demo notices, `science.html` redirect | A | A | A | A | A | A | A | A | A |
+| `admin.html`, `competitive-exams-admin.html`, `platform-entitlements.html`, `platform-demo-management.html`, `demo-local-preview.html` | A | — | — | — | — | — | — | — | — |
 | `user-management.html` | A | A | — | — | — | — | — | — | — |
 | `institution-operations.html` | A | A | A | A | — | — | — | A | — |
 | `institution-branches.html`, `institution-academics.html`, `institution-departments.html`, `institution-assignments.html`, `institution-enrolments.html`, `institution-content.html`, `institution-competitive-exams.html` | A | A | — | — | — | — | — | — | — |
@@ -39,7 +39,7 @@ Legend: **A** = allowed; **—** = denied and redirected to the role's landing p
 | `institution-workload.html` | A | A | A | A | — | — | — | A | — |
 | `institution-leave.html` | A | A | A | A | A | — | — | — | — |
 | `institution-people.html` | A | A | A | A | A | — | — | A | — |
-| `institution-academic-operations.html` | A | A | A | A | A | — | — | A | — |
+| `institution-academic-operations.html` | A | A | A | A | A | — | — | A | —
 
 * Parent Study access requires a `childId` and is revalidated by the existing parent-to-child access logic before study content is loaded.
 
