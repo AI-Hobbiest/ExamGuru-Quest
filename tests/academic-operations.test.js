@@ -47,6 +47,8 @@ db.appointHod(department.departmentId,"MEM-T2");
 const legacySlot=db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:00",endTime:"08:45",room:"R-101"});
 assert.equal(legacySlot.status,"active");
 assert.equal(db.listTimetable().length,1);
+assert.throws(()=>db.addAcademicBlock({dayOfWeek:1,startPeriod:1,periodCount:1,blockType:"exam",reason:"Legacy session collision"}),/already contain a scheduled class/i,"exam blocking detects legacy timetable sessions");
+assert.throws(()=>db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"07:45",periodCount:8,periodMinutes:45,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]}),/does not align with the new period structure/i,"changing the institution bell time cannot silently hide a legacy timetable session");
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/teacher already has/i,"teacher overlap is rejected");
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/class already has/i,"class overlap is rejected");
 
@@ -59,6 +61,7 @@ assert.equal(matrixLab.sessionType,"lab");
 assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:4,periodCount:2,sessionType:"lab"}),/cannot cross the institution break/i,"combined lab must not cross the break");
 
 const block=db.addAcademicBlock({dayOfWeek:3,startPeriod:5,periodCount:2,blockType:"exam",reason:"Mid-term examination"});
+const wholeDayBlock=db.addAcademicBlock({dayOfWeek:5,startPeriod:1,periodCount:8,blockType:"exam",reason:"Full-day examination"});assert.equal(wholeDayBlock.periodCount,8,"institution admin can block a full working day");
 assert.equal(block.blockType,"exam");
 assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startPeriod:5,periodCount:1,sessionType:"theory"}),/slot is blocked/i,"exam-blocked periods cannot be scheduled");
 assert.throws(()=>db.addAcademicBlock({dayOfWeek:2,startPeriod:1,periodCount:1,blockType:"exam",reason:"Clash with scheduled lesson"}),/already contain a scheduled class/i,"exam blocks cannot hide existing lessons");
