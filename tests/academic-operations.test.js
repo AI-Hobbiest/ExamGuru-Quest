@@ -35,6 +35,9 @@ db.assignTeacher({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:
 db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"08:00",periodCount:8,periodMinutes:45,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]});
 assert.equal(db.getLeaveWorkflow().find(x=>x.code==="casual").secondApprover,"","CL has one HOD approval by default");
 assert.equal(db.getLeaveWorkflow().find(x=>x.code==="personal").secondApprover,"","Personal leave defaults to HOD approval only");
+const entitlementWorkflow=db.getLeaveWorkflow().map(x=>({...x,annualEntitlementDays:x.code==="annual"?18:null}));
+db.saveLeaveWorkflow(entitlementWorkflow);
+assert.equal(db.getLeaveWorkflow().find(x=>x.code==="annual").annualEntitlementDays,18,"institution leave entitlements are configurable per category");
 const structure=db.getAcademicStructure();
 assert.equal(structure.periodCount,8);
 assert.deepEqual(Array.from(structure.workingDays),[1,2,3,4,5]);
@@ -106,6 +109,16 @@ db.reviewFacultyLeave({requestId:annual.requestId,decision:"approved",reviewNote
 assert.equal(db.listFacultyLeave().find(x=>x.requestId===annual.requestId).status,"approved");
 const occurrences=db.affectedLeaveSessions(annual.requestId);
 assert.equal(occurrences.length,3);
+let annualBalance=db.leaveBalanceSnapshot({teacherMembershipId:"MEM-T1",year:2026}).find(x=>x.leaveType==="annual");
+assert.equal(annualBalance.entitlementDays,18);
+assert.equal(annualBalance.usedDays,2,"approved leave consumes configured working days");
+assert.equal(annualBalance.remainingDays,16);
+window.ExamGuruAuthState={role:"institution",institutionRole:"school_admin",institutionId,username:"admin.one"};
+db.saveLeaveBalanceAdjustment({teacherMembershipId:"MEM-T1",leaveType:"annual",adjustmentDays:1,year:2026,reason:"Opening balance correction"});
+annualBalance=db.leaveBalanceSnapshot({teacherMembershipId:"MEM-T1",year:2026}).find(x=>x.leaveType==="annual");
+assert.equal(annualBalance.adjustmentDays,1);
+assert.equal(annualBalance.remainingDays,17,"audited staff adjustment changes available balance");
+assert.equal(db.listLeaveBalanceAdjustments({teacherMembershipId:"MEM-T1"}).length,1);
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
 const casual=db.submitFacultyLeave({fromDate:"2026-12-21",toDate:"2026-12-21",leaveType:"casual",reason:"One day casual leave"});
