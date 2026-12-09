@@ -183,7 +183,7 @@ function createFixture(institution) {
       }
       const request = {
         requestId: "LEAVE-" + state.leaveRequests.length,
-        teacherMembershipId: window.ExamGuruAuthState.membershipId,
+        teacherMembershipId: contextWindow.ExamGuruAuthState.membershipId,
         leaveType: input.leaveType,
         fromDate: input.fromDate,
         toDate: input.toDate,
@@ -198,7 +198,7 @@ function createFixture(institution) {
     reviewFacultyLeave(input) {
       const request = state.leaveRequests.find(row => row.requestId === input.requestId);
       assert.ok(request);
-      assert.equal(window.ExamGuruAuthState.institutionRole, "hod");
+      assert.equal(contextWindow.ExamGuruAuthState.institutionRole, "hod");
       request.approvalSteps[0].status = "approved";
       if (request.approvalSteps[1]) {
         request.approvalSteps[1].status = "pending";
