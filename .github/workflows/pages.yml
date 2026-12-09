@@ -178,6 +178,9 @@ jobs:
           cp institution-departments.html _site/institution-departments.html
           cp institution-assignments.html _site/institution-assignments.html
           cp institution-academic-operations.html _site/institution-academic-operations.html
+          cp institution-timetable.html _site/institution-timetable.html
+          cp institution-workload.html _site/institution-workload.html
+          cp institution-leave.html _site/institution-leave.html
           cp institution-enrolments.html _site/institution-enrolments.html
           cp institution-people.html _site/institution-people.html
           cp user-management.html _site/user-management.html
@@ -279,8 +282,15 @@ jobs:
           cp js/demo-environment.js _site/js/demo-environment.js
           cp js/institution-module.js _site/js/institution-module.js
           cp js/academic-operations.js _site/js/academic-operations.js
+          cp js/timetable-management.js _site/js/timetable-management.js
+          cp js/workload-management.js _site/js/workload-management.js
+          cp js/leave-management.js _site/js/leave-management.js
           node --check js/academic-operations.js
+          node --check js/timetable-management.js
+          node --check js/workload-management.js
+          node --check js/leave-management.js
           node tests/academic-operations.test.js
+          node tests/academic-operations-ui.test.js
           cp js/institution-dashboard.js _site/js/institution-dashboard.js
           cp js/iam-user-management.js _site/js/iam-user-management.js
           cp js/platform-entitlements.js _site/js/platform-entitlements.js
@@ -634,6 +644,8 @@ jobs:
           for (const file of [
             'institution-operations.html','institution-branches.html','institution-academics.html',
             'institution-departments.html','institution-assignments.html','institution-enrolments.html','institution-people.html',
+            'institution-academic-operations.html','institution-timetable.html','institution-workload.html','institution-leave.html',
+            'js/timetable-management.js','js/workload-management.js','js/leave-management.js',
             'user-management.html','rbac-role-matrix.html','js/institution-module.js','js/institution-dashboard.js',
             'css/institution-dashboard.css','js/institution-data-store.js','js/institution-people.js','js/institution-feedback.js','js/iam-local-store.js','css/institution-operations.css'
           ]) {
