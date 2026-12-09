@@ -51,8 +51,9 @@
             ? session : null;
         } catch (_) { return null; }
       })();
-      const principalOwner = activeAdminSession
-        ? admins.find(user => String(user.username).toLowerCase() === String(activeAdminSession.username || "").toLowerCase())
+      const targetAdminUsername = activeAdminSession?.username || iam.platformAdminUsername || "";
+      const principalOwner = targetAdminUsername
+        ? admins.find(user => String(user.username).toLowerCase() === String(targetAdminUsername).toLowerCase())
         : admins.length === 1 ? admins[0] : null;
       const principalLinked = !!principalOwner && (principalOwner.roles || []).some(role =>
         role.role === "principal" && role.institutionId === institutionId && role.status !== "inactive"
