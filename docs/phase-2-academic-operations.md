@@ -14,9 +14,12 @@ Phase 2 deliberately builds the timetable, workload and leave/substitution workf
 
 ## Page and access
 
+The workspace is split into three dedicated pages: `institution-timetable.html`, `institution-workload.html` and `institution-leave.html`. `institution-academic-operations.html` is a navigation hub only.
+
 The combined workspace is `institution-academic-operations.html`, linked from Institution Operations and the role-aware Campus/Teaching navigation.
 
-- Platform Admin and Institution Admin manage timetable sessions, workload limits, leave decisions and substitutions.
+- Platform Admin and Institution Admin manage timetable sessions, institution structure, workload limits/norms, leave rules, leave decisions and substitutions.
+- Principal has institution-wide read access to timetable, workload and norms, and approves the configured Principal leave stages; Principal cannot edit the institution timetable structure or grant roles.
 - Teachers and HODs view their own timetable and substitute sessions and submit leave requests for their own Teacher membership.
 - Institution Viewers receive read-only access to the timetable and workload snapshot.
 - Students and Parents have no access to this workspace.
@@ -44,7 +47,7 @@ Substitution sessions are tracked separately and are not added to the recurring 
 
 ## Leave and substitution
 
-A Teacher/HOD can submit a leave request for a date range, category and short reason. Overlapping pending/approved requests for the same faculty member are blocked. An Institution Admin can approve or reject a pending request; approval does not change the staff master employment status.
+A Teacher/HOD can submit a leave request for a date range, category and short reason. Each leave category has configurable short/long duration approval chains; the default casual/sick policy is HOD for one day and HOD → Principal for longer requests, while annual leave defaults to HOD → Principal. Overlapping pending/approved requests for the same faculty member are blocked. An Institution Admin can approve or reject a pending request; approval does not change the staff master employment status.
 
 For approved leave, the substitution planner derives the recurring timetable sessions that fall on the leave dates. A substitute must:
 - be another active Teacher membership in the same institution;
@@ -55,6 +58,8 @@ For approved leave, the substitution planner derives the recurring timetable ses
 A session can have only one active substitution. Substitutions can be cancelled without deleting their history.
 
 ## Storage and security boundary
+
+The timetable uses a class-wise or faculty-wise day-period matrix. Institution Admin configures working days, period times, breaks, combined lab spans and exam/event blocks. Subject colours are consistent across matrix views. Workload/norm reports show configured theory/lab periods against actual currently effective weekly delivery.
 
 The current implementation follows the existing local-first Udbhava Campus architecture. New records are stored with the other institution academic records in the existing browser-local institution data store. No new database, cloud service, login system, API provider or paid service is introduced.
 
