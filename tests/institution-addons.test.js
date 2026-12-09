@@ -17,6 +17,7 @@ const examInstitutionScript=fs.readFileSync("js/institution-competitive-exams.js
 const userPage=fs.readFileSync("user-management.html","utf8");
 const userManager=fs.readFileSync("js/iam-user-management.js","utf8");
 const enrolmentPage=fs.readFileSync("institution-enrolments.html","utf8");
+const peopleDirectoryPage=fs.readFileSync("institution-people.html","utf8");
 const institutionModule=fs.readFileSync("js/institution-module.js","utf8");
 assert.equal(examCatalog.exams.length,7,"the institution sidebar must expose every catalogue exam");
 assert.ok(routeAccess.includes('"institution-competitive-exams.html":["platform_admin","school_admin","hod"]'),"HODs may open the read-only institution competitive-exam catalogue");
@@ -26,5 +27,5 @@ assert.ok(examInstitutionPage.includes('id="institutionExamAdminActions"'),"coho
 assert.ok(userPage.includes('<tbody id="iamUsers">')&&userPage.includes("iam-directory-panel")&&userPage.includes('id="iamDirectorySearch"')&&userPage.includes('id="iamDirectoryRoleFilter"')&&userPage.includes('id="iamDirectoryStatusFilter"'),"User Management renders a semantic directory table");
 assert.ok(userManager.includes('scopedUsers=state.users.filter')&&userManager.includes('roleFilter')&&userManager.includes('statusFilter')&&userManager.includes('iam-user-avatar')&&userManager.includes('iam-role-chip'),"directory table scopes institution users and displays role, institution and status columns");
 assert.ok(!enrolmentPage.includes('id="enrolmentList"')&&enrolmentPage.includes('id="enrolStudent"')&&enrolmentPage.includes('id="enrolStaff"')&&enrolmentPage.includes('id="staffUserSelect"'),"Student Enrolments is an action-only page with student and staff enrolment controls");
-assert.ok(!institutionModule.includes('showEnrolmentTable')&&fs.readFileSync("js/institution-people.js","utf8").includes('id="studentRows"'),"Student listings are maintained in Student & Staff Directory, not the enrolment page");
+assert.ok(!institutionModule.includes('showEnrolmentTable')&&peopleDirectoryPage.includes('<tbody id="studentRows">'),"Student listings are maintained in Student & Staff Directory, not the enrolment page");
 new Function(examInstitutionScript);new Function(userManager);new Function(institutionModule);new Function(routeAccess);
