@@ -73,3 +73,13 @@ body.eg-theme-dark .academic-matrix th{background:#34475a;color:#e7edf3;border-c
 body.eg-theme-dark .academic-matrix td{background:#2d3c4a;border-color:#46596b}
 body.eg-theme-dark .academic-matrix td.period-label{background:#34475a;color:#cfdae4}
 body.eg-theme-dark .academic-metric{background:#35495c;border-color:#566b80}
+
+body.eg-theme-dark .academic-hero{background:linear-gradient(125deg,#303b59 0%,#35485a 58%,#2d4a43 100%);border-color:#506274;color:#f2f5f8}
+body.eg-theme-dark .academic-hero h1{color:#f2f5f8}
+body.eg-theme-dark .academic-hero p,body.eg-theme-dark .academic-hero .academic-status{color:#d3dde6!important}
+.my-space-shell .academic-summary{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.my-space-shell h3{margin:22px 0 10px;color:#344360;font-size:1rem}
+.my-space-shell .academic-table td{font-size:.86rem}
+@media(max-width:650px){.my-space-shell .academic-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.my-space-shell .academic-summary{grid-template-columns:1fr}}
+body.eg-theme-dark .my-space-shell h3{color:#edf2f6}
