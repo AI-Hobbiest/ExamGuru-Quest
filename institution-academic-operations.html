@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff">
+<meta name="description" content="Timetable, faculty workload, leave and class substitution for the active institution.">
+<title>Academic Operations | Udbhava</title>
+<link rel="stylesheet" href="./css/branding.css">
+<link rel="stylesheet" href="./css/app-shell.css">
+<link rel="stylesheet" href="./css/institution-operations.css?v=20261209-feedback-modal-v2">
+</head>
+<body>
+<main class="wrap io-wrap" data-module="academic-operations">
+  <section class="hero io-hero">
+    <p class="io-eyebrow">Udbhava Campus · Phase 2</p>
+    <h1>Academic operations</h1>
+    <p class="io-hero-copy">Plan the weekly timetable, balance faculty teaching slots, record leave and arrange class substitutions in one connected workspace.</p>
+    <div id="academicOpsStatus" class="status" role="status">Loading academic operations…</div>
+  </section>
+  <section class="panel io-panel">
+    <h2>How this workspace works</h2>
+    <p class="io-inline-note">Timetable entries use the existing teacher-to-class/subject assignments. Workload is counted as scheduled teaching slots per week. Approved leave reveals the affected timetable sessions for substitute allocation. These records are stored in this browser in the current local-first release.</p>
+    <p class="io-role-note" id="academicOpsRoleNote">Loading your access scope…</p>
+  </section>
+
+  <div id="managerWorkspace" hidden>
+    <section class="panel io-panel">
+      <h2>Weekly timetable</h2>
+      <p class="io-inline-note">Create recurring weekly sessions. The system prevents teacher, class and room overlaps within the effective date range.</p>
+      <div class="grid">
+        <div class="field"><label for="scheduleTeacher">Teacher</label><select id="scheduleTeacher"></select></div>
+        <div class="field"><label for="scheduleClass">Class / cohort</label><select id="scheduleClass"></select></div>
+        <div class="field"><label for="scheduleSubject">Subject</label><select id="scheduleSubject"></select></div>
+        <div class="field"><label for="scheduleDay">Day</label><select id="scheduleDay"><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option><option value="7">Sunday</option></select></div>
+        <div class="field"><label for="scheduleStart">Start time</label><input id="scheduleStart" type="time" required></div>
+        <div class="field"><label for="scheduleEnd">End time</label><input id="scheduleEnd" type="time" required></div>
+        <div class="field"><label for="scheduleRoom">Room / venue (optional)</label><input id="scheduleRoom" maxlength="80" placeholder="Room 204"></div>
+        <div class="field"><label for="scheduleFrom">Effective from (optional)</label><input id="scheduleFrom" type="date"></div>
+        <div class="field"><label for="scheduleTo">Effective to (optional)</label><input id="scheduleTo" type="date"></div>
+      </div>
+      <div class="io-actions"><button class="btn" id="saveSchedule">＋ Add timetable session</button></div>
+      <div id="scheduleList" class="list"></div>
+    </section>
+
+    <section class="panel io-panel">
+      <h2>Faculty workload</h2>
+      <p class="io-inline-note">Set a weekly teaching-slot limit for each faculty member. Actual workload is calculated from active timetable sessions.</p>
+      <div class="grid">
+        <div class="field"><label for="workloadTeacher">Faculty member</label><select id="workloadTeacher"></select></div>
+        <div class="field"><label for="workloadLimit">Maximum teaching slots per week</label><input id="workloadLimit" type="number" min="1" max="60" step="1" placeholder="e.g. 24"></div>
+      </div>
+      <div class="io-actions"><button class="btn" id="saveWorkload">Save weekly limit</button></div>
+      <div id="workloadList" class="list"></div>
+    </section>
+
+    <section class="panel io-panel">
+      <h2>Faculty leave requests</h2>
+      <p class="io-inline-note">Review pending requests. Approval does not alter the faculty master record; it opens the relevant timetable sessions for substitution planning.</p>
+      <div id="leaveRequestList" class="list"></div>
+    </section>
+
+    <section class="panel io-panel">
+      <h2>Leave substitution planner</h2>
+      <div class="grid">
+        <div class="field"><label for="substitutionLeave">Approved leave request</label><select id="substitutionLeave"></select></div>
+        <div class="field"><label for="substitutionSession">Affected session</label><select id="substitutionSession"></select></div>
+        <div class="field"><label for="substituteTeacher">Substitute faculty</label><select id="substituteTeacher"></select></div>
+        <div class="field"><label for="substitutionNotes">Notes (optional)</label><input id="substitutionNotes" maxlength="300" placeholder="Handover / lesson notes"></div>
+      </div>
+      <div class="io-actions"><button class="btn" id="assignSubstitute">Assign substitute</button></div>
+      <div id="substitutionList" class="list"></div>
+    </section>
+  </div>
+
+  <div id="facultyWorkspace" hidden>
+    <section class="panel io-panel">
+      <h2>My teaching timetable</h2>
+      <div id="myScheduleList" class="list"></div>
+    </section>
+    <section class="panel io-panel">
+      <h2>Request leave</h2>
+      <div class="grid">
+        <div class="field"><label for="leaveFrom">From</label><input id="leaveFrom" type="date" required></div>
+        <div class="field"><label for="leaveTo">To</label><input id="leaveTo" type="date" required></div>
+        <div class="field"><label for="leaveType">Leave type</label><select id="leaveType"><option value="annual">Annual / planned</option><option value="sick">Sick</option><option value="personal">Personal</option><option value="other">Other</option></select></div>
+        <div class="field"><label for="leaveReason">Reason</label><textarea id="leaveReason" maxlength="500" rows="3" placeholder="Brief reason for the request"></textarea></div>
+      </div>
+      <div class="io-actions"><button class="btn" id="submitLeave">Submit leave request</button></div>
+      <div id="myLeaveList" class="list"></div>
+    </section>
+    <section class="panel io-panel">
+      <h2>My substitution sessions</h2>
+      <div id="mySubstitutionList" class="list"></div>
+    </section>
+  </div>
+
+  <div id="viewerWorkspace" hidden>
+    <section class="panel io-panel">
+      <h2>Published weekly timetable</h2>
+      <div id="viewerScheduleList" class="list"></div>
+      <h2>Faculty workload overview</h2>
+      <div id="viewerWorkloadList" class="list"></div>
+    </section>
+  </div>
+</main>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-data-store.js?v=20261209-phase2-academic-ops-v1"></script>
+<script src="./js/institution-feedback.js?v=20261209-success-dialog-v1"></script>
+<script src="./js/academic-operations.js?v=20261209-phase2-academic-ops-v1"></script>
+<script src="./js/app-shell.js?v=20261208-gaya-demo-v1"></script>
+</body>
+</html>

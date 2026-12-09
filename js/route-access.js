@@ -25,6 +25,7 @@
     "institution-academics.html":["platform_admin","school_admin"],
     "institution-departments.html":["platform_admin","school_admin"],
     "institution-assignments.html":["platform_admin","school_admin"],
+    "institution-academic-operations.html":["platform_admin","school_admin","hod","teacher","institution_viewer"],
     "institution-enrolments.html":["platform_admin","school_admin"],
     "institution-people.html":["platform_admin","school_admin","hod","teacher","institution_viewer"],
     "institution-content.html":["platform_admin","school_admin"],

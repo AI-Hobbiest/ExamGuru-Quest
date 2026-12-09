@@ -177,6 +177,7 @@ jobs:
           cp institution-academics.html _site/institution-academics.html
           cp institution-departments.html _site/institution-departments.html
           cp institution-assignments.html _site/institution-assignments.html
+          cp institution-academic-operations.html _site/institution-academic-operations.html
           cp institution-enrolments.html _site/institution-enrolments.html
           cp institution-people.html _site/institution-people.html
           cp user-management.html _site/user-management.html
@@ -277,6 +278,9 @@ jobs:
           cp js/institution-people.js _site/js/institution-people.js
           cp js/demo-environment.js _site/js/demo-environment.js
           cp js/institution-module.js _site/js/institution-module.js
+          cp js/academic-operations.js _site/js/academic-operations.js
+          node --check js/academic-operations.js
+          node tests/academic-operations.test.js
           cp js/institution-dashboard.js _site/js/institution-dashboard.js
           cp js/iam-user-management.js _site/js/iam-user-management.js
           cp js/platform-entitlements.js _site/js/platform-entitlements.js
