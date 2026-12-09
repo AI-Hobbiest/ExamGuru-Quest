@@ -17,7 +17,9 @@ assert(ui.includes("./institution-branches.html")&&ui.includes("./institution-ac
 assert(branches.includes("Branches & campuses")&&branches.includes("Create branch"),"Missing branch management UI");
 assert(academics.includes("Class sections & learning cohorts")&&academics.includes("className"),"Missing institution class-section and cohort UI");
 assert(assignments.includes("Teaching assignments")&&assignments.includes("Assign teacher"),"Missing teacher assignment UI");
-assert(enrolments.includes("Student enrolments")&&enrolments.includes("Parent / guardian links")&&enrolments.includes("Delegated branch administrators"),"Missing student enrolment, guardian and delegated-admin UI");
+const userManagement=fs.readFileSync("user-management.html","utf8"),userManagementController=fs.readFileSync("js/iam-user-management.js","utf8");
+assert(userManagement.includes("Student enrolment & admission")&&userManagement.includes('id="iamStudentEnrollmentPanel"')&&userManagementController.includes("function enrollStudentFromManagement()"),"Student admission and class placement must be managed through User Management");
+assert(enrolments.includes("Staff & family administration")&&enrolments.includes("Enrol staff & assign role")&&enrolments.includes("Parent / guardian links")&&enrolments.includes("Delegated branch administrators")&&!enrolments.includes('id="enrolStudent"'),"Staff/family admin page must provide staff enrolment, guardian and delegated-admin UI without a duplicate student enrolment form");
 assert(api.includes("active_institution_id")&&api.includes("active_membership_id"),"M4 must require selected session context");
 assert(api.includes("const canViewBranch=")&&api.includes("const canManage=")&&api.includes("institutionId"),"M4 must separate branch visibility from management scope");
 assert(api.includes("teacherClassIds")&&api.includes("x.teacherMembershipId===c.membership.membership_id"),"Teachers must see only their own assignments and assigned classes");
@@ -29,4 +31,4 @@ assert(api.includes("Parent and guardian links are restricted to School Admin"),
 assert(migration.includes("branch_admin_appointments")&&migration.includes("trg_branch_admin_appointment_role"),"Delegated branch admins need DB constraints");
 assert(migration.includes("trg_enrollment_active_class")&&migration.includes("trg_parent_link_membership_update"),"M4 integrity triggers missing");
 assert(!/UPDATE student_enrollments SET[^;]*institution_class_id=CASE/i.test(api),"Enrollment update must not silently move classes");
-console.log("M4 Worker/API/UI/migration contract checks passed, including teacher read scope, branch view/manage separation, and creator scope continuity.");
+console.log("M4 Worker/API/UI/migration contract checks passed, including consolidated student admission, staff/family administration, teacher read scope, branch view/manage separation, and creator scope continuity.");
