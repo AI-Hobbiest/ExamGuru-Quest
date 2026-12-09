@@ -344,6 +344,7 @@ jobs:
           grep -q "js/academic-timetable.js" _site/institution-timetable.html
           grep -q "js/academic-workload.js" _site/institution-workload.html
           grep -q "js/academic-leave.js" _site/institution-leave.html
+          for file in institution-timetable.html institution-workload.html institution-leave.html; do grep -q 'id="academicInstitutionField"' "_site/$file" || { echo "::error::Platform Admin institution selector missing in $file"; exit 1; }; done
           grep -q 'js/iam-local-store.js' _site/user-management.html
           grep -q 'js/iam-user-management.js' _site/user-management.html
           grep -q 'institution-data-store.js' _site/institution-academics.html
