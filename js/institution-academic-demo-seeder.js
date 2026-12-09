@@ -252,10 +252,15 @@
       departmentsBySubject[subject.subjectId] = department.departmentId;
     });
 
-    const supportTeacher = ensureSupportTeacher(iam, institutionId, classes[0].branchId, suffix);
     const primaryDepartmentId = departmentsBySubject[relevantSubjects[0].subjectId];
     state = data.getStateFor(institutionId);
     let primaryDepartment = state.departments.find(row => row.departmentId === primaryDepartmentId);
+    const existingSupportTeacher = institutionTeachers(iam, institutionId).find(item =>
+      item.membership.membershipId !== primaryDepartment.hodMembershipId &&
+      (primaryDepartment.memberIds || []).includes(item.membership.membershipId)
+    );
+    const supportTeacher = existingSupportTeacher ||
+      ensureSupportTeacher(iam, institutionId, classes[0].branchId, suffix);
     if (!(primaryDepartment.memberIds || []).includes(supportTeacher.membership.membershipId)) {
       data.addDepartmentMember(primaryDepartmentId, supportTeacher.membership.membershipId);
     }
