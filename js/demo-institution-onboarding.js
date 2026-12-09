@@ -20,12 +20,55 @@
     .gaya-demo-status.error{background:#fff0f0;color:#982d3b}
     @media(max-width:520px){.gaya-demo-stats{grid-template-columns:1fr}.gaya-demo-stat{display:flex;align-items:center;justify-content:space-between}}
   `;
+  function academicDemoDataNeedsRepair(meta) {
+    try {
+      const demoSession = window.C10DemoAccountAuth?.currentSession?.();
+      const institutionId = meta?.institutionId || demoSession?.institutionId;
+      if (!institutionId) return true;
+      const data = window.ExamGuruInstitutionData;
+      const iam = window.ExamGuruLocalIAM;
+      if (!data || !iam) return true;
+      const state = data.getStateFor(institutionId);
+      const classes = (state.classes || []).filter(row => row.status !== "inactive");
+      const subjects = (state.subjects || []).filter(row => row.status !== "inactive");
+      const timetable = (state.timetable || []).filter(row => row.status === "active");
+      const expected = classes.flatMap(classRow => {
+        const ids = Array.isArray(classRow.subjectIds) ? classRow.subjectIds.map(String) : [];
+        return ids.filter(id => subjects.some(subject => String(subject.subjectId) === id))
+          .map(subjectId => ({ classId: classRow.classId, subjectId }));
+      });
+      const coverageComplete = expected.length > 0 && expected.every(pair =>
+        timetable.some(slot => slot.classId === pair.classId && slot.subjectId === pair.subjectId)
+      );
+      const users = iam.allUsers() || [];
+      const admins = users.filter(user => user.status !== "inactive" &&
+        (user.roles || []).some(role => role.role === "platform_admin" && !role.institutionId));
+      const activeAdminSession = (() => {
+        try {
+          const raw = sessionStorage.getItem("examguru_mvp_admin_session_v1");
+          const session = raw ? JSON.parse(raw) : null;
+          return session && session.role === "admin" && session.rbacTestMode === "local-platform-admin"
+            ? session : null;
+        } catch (_) { return null; }
+      })();
+      const principalOwner = activeAdminSession
+        ? admins.find(user => String(user.username).toLowerCase() === String(activeAdminSession.username || "").toLowerCase())
+        : admins.length === 1 ? admins[0] : null;
+      const principalLinked = !!principalOwner && (principalOwner.roles || []).some(role =>
+        role.role === "principal" && role.institutionId === institutionId && role.status !== "inactive"
+      );
+      return !coverageComplete || !principalLinked;
+    } catch (_) { return true; }
+  }
+
   function show(auth) {
     if (mounted || !auth || auth.demoAccountSession !== true || auth.role !== "institution" || auth.institutionRole !== "school_admin") return;
     const meta = window.C10DemoAccountAuth?.meta?.();
-    const needsAcademicUpgrade=!!meta?.sampleDataCreated&&Number(meta?.phase2DemoDataSeedVersion||0)<2;
+    const needsAcademicUpgrade=!!meta?.sampleDataCreated&&(
+      Number(meta?.phase2DemoDataSeedVersion||0)<2 || academicDemoDataNeedsRepair(meta)
+    );
+    if (meta?.sampleDataCreated && !needsAcademicUpgrade) return;
     if (sessionStorage.getItem(dismissedKey) === "true" && !needsAcademicUpgrade) return;
-    if (meta?.sampleDataCreated && Number(meta?.phase2DemoDataSeedVersion||0)>=2) return;
     mounted = true;
     const css = document.createElement("style"); css.textContent = style; document.head.append(css);
     const backdrop = document.createElement("div"); backdrop.className = "gaya-demo-backdrop";
