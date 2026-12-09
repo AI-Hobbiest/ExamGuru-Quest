@@ -4,7 +4,7 @@ function actor(){const auth=window.ExamGuruAuthState;if(auth?.role==="admin")ret
 function activeInstitution(){const auth=window.ExamGuruAuthState;if(actor()==="platform_admin")return $("iamInstitution")?.value||$("iamStudentInstitution")?.value||"";return auth?.institutionId||sessionStorage.getItem("examguru_active_institution_v1")||iam.institutionId;}
 function fill(el,rows,placeholder,value,label){if(!el)return;el.replaceChildren();const p=document.createElement("option");p.value="";p.textContent=placeholder;el.append(p);rows.forEach(x=>{const o=document.createElement("option");o.value=value(x);o.textContent=label(x);el.append(o);});}
 function fillInstitutions(){const rows=iam.institutions();fill($("iamInstitution"),rows,"Choose institution",x=>x.institutionId,x=>x.name+" · "+x.institutionType);fill($("iamBulkDefaultInstitution"),rows,"Choose default institution",x=>x.institutionId,x=>x.name+" · "+x.institutionId);fill($("iamStudentInstitution"),rows,"Choose institution",x=>x.institutionId,x=>x.name+" · "+x.institutionType);const auth=window.ExamGuruAuthState,selected=actor()==="platform_admin"?(sessionStorage.getItem("examguru_active_institution_v1")||iam.institutionId):(auth?.institutionId||sessionStorage.getItem("examguru_active_institution_v1")||iam.institutionId);if(rows.some(x=>x.institutionId===selected)){$("iamInstitution").value=selected;$("iamBulkDefaultInstitution").value=selected;$("iamStudentInstitution").value=selected;}if(actor()!=="platform_admin"){$("iamInstitution").disabled=true;$("iamBulkDefaultInstitution").disabled=true;$("iamStudentInstitution").disabled=true;}}
-function fillStudentEnrollmentOptions(){const institutionId=$("iamStudentInstitution")?.value||activeInstitution();if(!institutionId)return;const tenant=data.getStateFor(institutionId)||{},classes=(tenant.classes||[]).filter(x=>x.status==="active"),departments=(tenant.departments||[]).filter(x=>x.status==="active");fill($("iamStudentClass"),classes,"Choose class / cohort",x=>x.classId,x=>x.name+" · "+x.classId+(x.contentClassId?" · Content "+x.contentClassId:""));fill($("iamStudentDepartment"),departments,"No department",x=>x.departmentId,x=>x.name);const rows=iam.allUsers().flatMap(user=>(user.roles||[]).filter(role=>role.role==="student"&&role.institutionId===institutionId&&role.membershipId&&user.status==="active").map(role=>({user,role}))).sort((a,b)=>String(a.user.displayName||a.user.username).localeCompare(String(b.user.displayName||b.user.username)));fill($("iamStudentExistingAccount"),rows,"Choose an existing student",x=>x.role.membershipId,(x)=>(x.user.displayName||x.user.username)+" · "+x.user.username);}
+function fillStudentEnrollmentOptions(){const institutionId=$("iamStudentInstitution")?.value||activeInstitution();if(!institutionId)return;const tenant=data.getStateFor(institutionId)||{},classes=(tenant.classes||[]).filter(x=>x.status==="active"),departments=(tenant.departments||[]).filter(x=>x.status==="active");fill($("iamStudentClass"),classes,"Choose class / cohort",x=>x.classId,x=>x.name+" · "+x.classId+(x.contentClassId?" · Content "+x.contentClassId:""));fill($("iamStudentDepartment"),departments,"No department",x=>x.departmentId,x=>x.name);const rows=iam.allUsers().filter(user=>user.status==="active"&&(user.roles||[]).some(role=>role.institutionId===institutionId)).sort((a,b)=>String(a.displayName||a.username).localeCompare(String(b.displayName||b.username)));fill($("iamStudentExistingAccount"),rows,"Choose an existing portal account",x=>x.userId,x=>{const roles=(x.roles||[]).filter(r=>r.institutionId===institutionId).map(r=>labels[r.role]||r.role).join(", ");return (x.displayName||x.username)+" · "+x.username+" · "+(roles||"No institution role");});}
 function roleVisibility(){const role=$("iamInitialRole").value,isPlatform=role==="platform_admin";$("iamInstitutionField").hidden=isPlatform;if(isPlatform){$("iamInstitution").value="";}else if(actor()==="platform_admin"&&!$("iamInstitution").value&&iam.institutions().length){$("iamInstitution").value=iam.institutions()[0].institutionId;data.setInstitution($("iamInstitution").value);}}
 function studentModeVisibility(){const mode=$("iamStudentMode").value,newMode=mode==="new";$("iamStudentExistingField").hidden=newMode;$("iamStudentNewFields").hidden=!newMode;$("iamStudentEnroll").textContent=newMode?"＋ Create & enrol student":"＋ Enrol existing student";}
 function render(){
@@ -90,12 +90,18 @@ function enrollStudentFromManagement(){
   user=iam.createUser({username,displayName,roles:[{role:"student",institutionId}],classId,branchId:selectedClass.branchId||null,category:$("iamStudentCategory").value});
   membershipId=user.roles.find(x=>x.role==="student"&&x.institutionId===institutionId)?.membershipId;created=true;
  }else{
-  membershipId=$("iamStudentExistingAccount").value;
-  if(!membershipId)throw Error("Choose an existing student account.");
-  user=iam.allUsers().find(u=>(u.roles||[]).some(r=>r.role==="student"&&r.membershipId===membershipId&&r.institutionId===institutionId));
-  if(!user||user.status!=="active")throw Error("The selected student account is not active in this institution.");
+  const userId=$("iamStudentExistingAccount").value;
+  if(!userId)throw Error("Choose an existing portal account.");
+  user=iam.findUser(userId);
+  if(!user||user.status!=="active"||!(user.roles||[]).some(r=>r.institutionId===institutionId))throw Error("Choose an active portal account belonging to this institution.");
+  let membership=(user.roles||[]).find(r=>r.role==="student"&&r.institutionId===institutionId);
+  if(!membership){
+   iam.assignRole(user.userId,"student",institutionId,{classId,branchId:selectedClass.branchId||null,category:$("iamStudentCategory").value});
+   user=iam.findUser(userId);membership=(user?.roles||[]).find(r=>r.role==="student"&&r.institutionId===institutionId);
+  }
+  membershipId=membership?.membershipId||"";
  }
- if(!membershipId)throw Error("The student account was created without a valid institution membership.");
+ if(!membershipId)throw Error("The student account could not be linked to a Student membership in this institution.");
  data.setInstitution(institutionId);
  const enrolment=data.enrolStudent({studentMembershipId:membershipId,classId,academicYear});
  const profileFields=["iamStudentAdmissionNo","iamStudentAdmissionDate","iamStudentDOB","iamStudentGuardianName","iamStudentGuardianRelationship","iamStudentGuardianPhone","iamStudentGuardianEmail","iamStudentProgramme","iamStudentStudyYear","iamStudentAddress","iamStudentDepartment"];
