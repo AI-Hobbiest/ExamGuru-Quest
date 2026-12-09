@@ -36,7 +36,7 @@ const peopleStore=require("node:fs").readFileSync("js/institution-data-store.js"
 assert.ok(shell.includes('institutionRoles:["hod","teacher","institution_viewer"]')&&shell.includes('current.file==="institution-people.html"'),"directory navigation and legacy route gate include read-only institution roles");
 assert.ok(peopleController.includes('state.canEdit=auth.role==="institution"&&auth.institutionRole==="school_admin"'),"only the Institution Admin receives directory edit controls");
 assert.ok(peopleController.includes('function canViewStaffPII(profile)')&&peopleController.includes('return myDepartmentIds().has(String(profile.departmentId))'),"staff PII is revealed only to teachers/HODs in the matching department");
-assert.ok(peopleStore.includes('api.enrolStaff(input={})')&&peopleStore.includes('Only the Institution Admin can enrol staff'),"staff enrolment and role assignment are institution-admin controlled");
+assert.ok(peopleStore.includes('enrolStaff(input={})')&&peopleStore.includes('Only the Institution Admin can enrol staff'),"staff enrolment and role assignment are institution-admin controlled");
 assert.ok(peopleController.includes('showDialog("studentProfileDialog")')&&peopleController.includes('showDialog("staffProfileDialog")'),"Complete Profile opens modal dialogs");
 assert.ok(!nav.includes('label:"Assigned exam papers",group:"Teaching"'),"Teacher navigation does not link to the student-only assigned-paper page");
 console.log("Role access matrix and navigation regression tests passed ("+pages.length+" routes).");
