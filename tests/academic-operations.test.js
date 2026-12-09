@@ -33,6 +33,8 @@ db.assignTeacher({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:
 db.assignTeacher({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId});
 
 db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"08:00",periodCount:8,periodMinutes:45,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]});
+assert.equal(db.getLeaveWorkflow().find(x=>x.code==="casual").secondApprover,"","CL has one HOD approval by default");
+assert.equal(db.getLeaveWorkflow().find(x=>x.code==="personal").secondApprover,"","Personal leave defaults to HOD approval only");
 const structure=db.getAcademicStructure();
 assert.equal(structure.periodCount,8);
 assert.deepEqual(structure.workingDays,[1,2,3,4,5]);
@@ -107,6 +109,10 @@ assert.deepEqual(casual.approvalSteps.map(x=>x.role),["hod"],"CL is routed to a 
 window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2",departmentIds:[department.departmentId]};
 db.reviewFacultyLeave({requestId:casual.requestId,decision:"approved"});
 assert.equal(db.listFacultyLeave().find(x=>x.requestId===casual.requestId).status,"approved","CL is completed after one HOD approval");
+window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2",departmentIds:[department.departmentId],username:"Teacher Two"};
+const hodOwnLeave=db.submitFacultyLeave({fromDate:"2026-12-22",toDate:"2026-12-22",leaveType:"casual",reason:"HOD personal leave"});
+assert.throws(()=>db.reviewFacultyLeave({requestId:hodOwnLeave.requestId,decision:"approved"}),/self|assigned hod|institution admin may override/i,"an HOD cannot approve their own leave request");
+
 
 window.ExamGuruAuthState={role:"institution",institutionRole:"school_admin",institutionId};
 const substitute=db.saveSubstitution({requestId:annual.requestId,slotId:occurrences[0].slotId,sessionDate:occurrences[0].sessionDate,substituteMembershipId:"MEM-T2",notes:"Lesson handover shared"});
