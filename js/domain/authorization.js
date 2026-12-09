@@ -13,21 +13,23 @@
       "class.manage","teacher.assign","student.enrol","parent.link",
       "question_bank.platform.read","question_bank.institution.manage","question_bank.copy_from_platform",
       "assessment.create","assessment.assign","assessment.review",
-      "report.institution.read","report.class.read","report.student.read","report.export"
+      "report.institution.read","report.class.read","report.student.read","report.export",
+      "academic.timetable.read","academic.workload.read","academic.norms.read","academic.structure.manage","academic.timetable.manage","academic.workload.manage","academic.norms.manage",
+      "faculty.leave.workflow.configure","faculty.leave.approve.override","faculty.substitution.manage"
     ]),
     teacher: new Set([
-      "institution.read","question_bank.platform.read",
+      "institution.read","question_bank.platform.read","academic.timetable.self.read","faculty.leave.submit","academic.substitution.self.read",
       "assessment.create","assessment.assign","assessment.review",
       "report.class.read","report.student.read"
     ]),
     parent: new Set(["institution.read","report.student.read"]),
     student: new Set(["institution.read","question_bank.platform.read","report.student.read"]),
-    principal: new Set(["institution.read","question_bank.platform.read","report.institution.read","report.class.read","report.student.read","report.export"]),
-    institution_viewer: new Set(["institution.read","question_bank.platform.read","report.institution.read"])
+    principal: new Set(["institution.read","question_bank.platform.read","report.institution.read","report.class.read","report.student.read","report.export","academic.timetable.read","academic.workload.read","academic.norms.read","faculty.leave.approve.principal","faculty.substitution.manage"]),
+    institution_viewer: new Set(["institution.read","question_bank.platform.read","report.institution.read","academic.timetable.read","academic.workload.read","academic.norms.read"])
   });
   const READ_PERMISSIONS = new Set([
     "institution.read","question_bank.platform.read","report.institution.read",
-    "report.class.read","report.student.read"
+    "report.class.read","report.student.read","academic.timetable.read","academic.workload.read","academic.norms.read"
   ]);
   const deny = reason => Object.freeze({ allowed:false, reason });
   const allow = (reason, membershipId, platformRole) => Object.freeze({
@@ -78,7 +80,8 @@
           if (!classGroup || classGroup.institutionId !== c.institutionId || classGroup.status && classGroup.status !== ACTIVE ||
               (c.branchId && classGroup.branchId !== c.branchId)) { reasons.push("class-tenant-or-branch-mismatch"); continue; }
         }
-        if (role === "teacher") {
+        if (role === "teacher" && permission === "faculty.leave.submit" && c.membershipId !== membership.membershipId) { reasons.push("teacher-self-leave-scope-required"); continue; }
+        if (role === "teacher" && ["academic.timetable.self.read","academic.substitution.self.read"].includes(permission)) {
           if (!c.institutionClassId) { reasons.push("teacher-class-scope-required"); continue; }
           const assignments = await repos.academic.listTeacherAssignments(membership.membershipId);
           const assigned = (assignments || []).some(a => active(a) && a.institutionId === c.institutionId &&
