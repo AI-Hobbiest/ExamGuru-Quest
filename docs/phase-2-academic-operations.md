@@ -125,3 +125,8 @@ Entitlement values included in the Gaya demo are illustrative sample policy valu
 The first-time Gaya demo setup also seeds realistic class/teacher timetable sessions, theory/lab norms, faculty workload targets, sample leave requests at HOD and Principal approval stages, and an institution-scoped Principal membership on the Platform Admin's local identity. Existing browsers with the earlier campus/student sample receive an Academic Demo Upgrade rather than being skipped by the original one-time setup flag. Demo seeding is idempotent.
 
 The persistent Udbhava header displays a bell and pending-item count for Institution Admin, HOD and Principal roles. Selecting it opens the Leave approval inbox. The count is scoped to the active institution and role's approval responsibility; self-approval is excluded.
+
+
+## Generic academic demo seeding
+
+Academic demo records are now created by the shared `js/institution-academic-demo-seeder.js` engine. It discovers the active institution's own active classes, subjects, class-subject relationships, teacher memberships, departments and timetable configuration. It does not depend on Gaya section names, fixed subject codes, Gaya faculty usernames or a hard-coded administrator email. It assigns the Principal membership to the active Platform Admin identity when that identity is available, using a generic demo Principal only as a fallback. Existing institution configuration is preserved: workload defaults, staff limits, subject norms and missing leave entitlements are added only when no corresponding settings already exist. Existing leave/timetable records are not overwritten. A versioned demo upgrade marker causes browsers with the earlier Gaya-specific Phase 2 seed to run the generic seeder once.
