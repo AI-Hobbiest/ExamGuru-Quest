@@ -6,7 +6,8 @@ const vm=require("node:vm");
 const institutionId="INST-ACADEMIC-OPS-TEST";
 const accounts=[
  {userId:"USER-T1",username:"teacher.one",displayName:"Teacher One",status:"active",roles:[{role:"teacher",institutionId,membershipId:"MEM-T1"}]},
- {userId:"USER-T2",username:"teacher.two",displayName:"Teacher Two",status:"active",roles:[{role:"teacher",institutionId,membershipId:"MEM-T2"}]}
+ {userId:"USER-T2",username:"teacher.two",displayName:"Teacher Two",status:"active",roles:[{role:"teacher",institutionId,membershipId:"MEM-T2"}]},
+ {userId:"USER-PRINCIPAL",username:"principal.one",displayName:"Principal One",status:"active",roles:[{role:"principal",institutionId,membershipId:"MEM-PRINCIPAL"}]}
 ];
 const memory={};
 const localStorage={
@@ -76,4 +77,82 @@ assert.equal(db.listSubstitutions({teacherMembershipId:"MEM-T2"}).length,1);
 assert.equal(db.listSubstitutions({teacherMembershipId:"MEM-T1"}).length,1);
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startTime:"08:00",endTime:"08:45"}),/only an authorised institution admin/i,"faculty cannot change the timetable");
 
-console.log("Academic Operations regression tests passed (timetable conflicts, assignments, workload, leave and substitutions).");
+
+/* Phase 2.1 — institution structure, matrix slots, norms and multi-stage leave. */
+window.ExamGuruAuthState={role:"institution",institutionRole:"school_admin",institutionId};
+const department=db.createDepartment("Science","SCI");
+db.addDepartmentMember(department.departmentId,"MEM-T1");
+db.addDepartmentMember(department.departmentId,"MEM-T2");
+db.setDepartmentClasses(department.departmentId,[classA.classId,classB.classId]);
+db.appointHod(department.departmentId,"MEM-T1");
+db.saveStaffProfile({employeeCode:"EMP-T1",membershipId:"MEM-T1",staffCategory:"teaching",departmentId:department.departmentId,designation:"HOD"});
+db.saveStaffProfile({employeeCode:"EMP-T2",membershipId:"MEM-T2",staffCategory:"teaching",departmentId:department.departmentId,designation:"Teacher"});
+
+const structure=db.saveAcademicStructure({weekdays:[1,2,3,4,5,6],periods:[
+ {periodNo:1,label:"Period 1",startTime:"08:00",endTime:"08:45",periodType:"teaching"},
+ {periodNo:2,label:"Period 2",startTime:"08:45",endTime:"09:30",periodType:"teaching"},
+ {periodNo:3,label:"Break",startTime:"09:30",endTime:"10:00",periodType:"break"},
+ {periodNo:4,label:"Period 3",startTime:"10:00",endTime:"10:45",periodType:"teaching"},
+ {periodNo:5,label:"Period 4",startTime:"10:45",endTime:"11:30",periodType:"teaching"}
+]});
+assert.equal(structure.weekdays.length,6);
+assert.equal(structure.periods.find(x=>x.periodType==="break").label,"Break");
+assert.throws(()=>db.saveAcademicStructure({weekdays:[1],periods:[{periodNo:1,label:"One",startTime:"09:00",endTime:"10:00",periodType:"teaching"},{periodNo:2,label:"Two",startTime:"09:45",endTime:"10:30",periodType:"teaching"}]}),/cannot overlap/i,"institution periods cannot overlap");
+
+const labSlot=db.saveStructuredTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startPeriod:1,endPeriod:2,sessionType:"lab",room:"Physics Lab"});
+assert.equal(labSlot.startTime,"08:00");
+assert.equal(labSlot.endTime,"09:30");
+assert.equal(labSlot.periodSpan,2,"combined laboratory occupies two consecutive periods as one session");
+assert.equal(labSlot.sessionType,"lab");
+const theorySlot=db.saveStructuredTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:4,endPeriod:4,sessionType:"theory",room:"Room 12"});
+assert.equal(theorySlot.periodSpan,1);
+assert.throws(()=>db.saveStructuredTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:2,endPeriod:4,sessionType:"lab",room:"Lab"}),/cannot span a break/i,"combined sessions cannot span a break period");
+const block=db.addAcademicBlock({days:[4],startPeriod:4,endPeriod:5,blockType:"exam",reason:"Mid-term examinations"});
+assert.equal(block.status,"active");
+assert.throws(()=>db.saveStructuredTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:4,startPeriod:4,endPeriod:4,sessionType:"theory"}),/period is blocked/i,"recurring exam blocks prevent timetable allocation");
+db.removeAcademicBlock(block.blockId);
+
+const norm=db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,requiredTheoryPeriods:3,requiredLabPeriods:2,source:"Institution scheme 2026-27, Science"});
+assert.equal(norm.requiredLabPeriods,2);
+const compliance=db.subjectNormCompliance();
+assert.equal(compliance.length,1);
+assert.equal(compliance[0].actualTheoryPeriods,3,"norm report counts actual weekly theory periods");
+assert.equal(compliance[0].actualLabPeriods,2,"norm report counts all periods in a combined lab block");
+db.saveAcademicWorkloadLimit({teacherMembershipId:"MEM-T2",maxWeeklyPeriods:1});
+const teacherWorkload=db.academicWorkloadSnapshot().find(x=>x.teacherMembershipId==="MEM-T2");
+assert.equal(teacherWorkload.weeklyPeriods,2);
+assert.equal(teacherWorkload.status,"over-limit","combined lab periods count towards workload capacity");
+
+const leaveRules=[
+ {leaveType:"casual",label:"Casual Leave",thresholdDays:1,shortStages:["hod"],longStages:["hod","principal"]},
+ {leaveType:"sick",label:"Sick Leave",thresholdDays:1,shortStages:["hod"],longStages:["hod","principal"]},
+ {leaveType:"annual",label:"Annual Leave",thresholdDays:0,shortStages:["hod","principal"],longStages:["hod","principal"]},
+ {leaveType:"personal",label:"Personal Leave",thresholdDays:1,shortStages:["hod"],longStages:["hod","principal"]}
+];
+db.saveLeaveWorkflowRules(leaveRules);
+window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-T2",teacherMembershipId:"MEM-T2"};
+const routedLeave=db.submitLeaveRequest({leaveType:"casual",fromDate:"2026-12-16",toDate:"2026-12-17",reason:"Family commitment"});
+assert.equal(routedLeave.days,2);
+assert.deepEqual(routedLeave.approvalSteps.map(x=>x.approverRole),["hod","principal"],"a two-day casual leave routes first to HOD and then to Principal");
+window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
+assert.equal(db.listApprovalInbox().some(x=>x.requestId===routedLeave.requestId),true,"the assigned HOD sees the leave request in their approval inbox");
+db.reviewLeaveStep({requestId:routedLeave.requestId,decision:"approved",reviewNote:"Department cover confirmed"});
+assert.equal(db.listFacultyLeave().find(x=>x.requestId===routedLeave.requestId).status,"pending","HOD approval advances to the next stage but does not finalise leave");
+assert.equal(db.listApprovalInbox().some(x=>x.requestId===routedLeave.requestId),false,"HOD inbox no longer shows a request after their stage is completed");
+window.ExamGuruAuthState={role:"institution",institutionRole:"principal",institutionId,membershipId:"MEM-PRINCIPAL"};
+assert.equal(db.listApprovalInbox().some(x=>x.requestId===routedLeave.requestId),true,"Principal sees the second-stage approval in their inbox");
+db.reviewLeaveStep({requestId:routedLeave.requestId,decision:"approved",reviewNote:"Approved by Principal"});
+assert.equal(db.listFacultyLeave().find(x=>x.requestId===routedLeave.requestId).status,"approved","leave is approved only after all configured stages complete");
+assert.throws(()=>db.saveAcademicStructure(structure),/only institution admin/i,"Principal cannot change institution-wide timetable structure");
+const affected=db.affectedLeaveSessions(routedLeave.requestId);
+assert.ok(affected.some(x=>x.slotId===labSlot.slotId&&x.sessionDate==="2026-12-16"),"approved leave reveals the absent teacher's Wednesday lab session for cover planning");
+const cover=db.saveWorkflowSubstitution({requestId:routedLeave.requestId,slotId:labSlot.slotId,sessionDate:"2026-12-16",substituteMembershipId:"MEM-T1",notes:"HOD covers laboratory"});
+assert.equal(cover.substituteMembershipId,"MEM-T1");
+window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
+assert.equal(db.canViewAcademicOverview().scope,"department","HOD sees department-scoped academic overview");
+assert.throws(()=>db.saveWorkflowSubstitution({requestId:routedLeave.requestId,slotId:labSlot.slotId,sessionDate:"2026-12-16",substituteMembershipId:"MEM-T1"}),/already assigned/i,"an affected class session cannot be assigned a second substitute");
+window.ExamGuruAuthState={role:"institution",institutionRole:"institution_viewer",institutionId,membershipId:"MEM-VIEWER"};
+assert.equal(db.canViewAcademicOverview().scope,"institution","Institution Viewer receives institution-wide read scope");
+assert.throws(()=>db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,requiredTheoryPeriods:4,requiredLabPeriods:2}),/only institution admin/i,"Institution Viewer cannot change institution norms");
+
+console.log("Academic Operations regression tests passed (matrix structure, lab spans, blocks, norms, capacity, staged leave, Principal approvals and substitutions).");
