@@ -5,8 +5,8 @@ const auth=role=>role==="platform_admin"?{role:"admin"}:role==="school_admin"||r
 const can=(page,role,search="")=>access.evaluate(page,auth(role),search).allowed;
 const pages=Object.keys(access.routeRules);
 assert.equal(pages.length,40,"every integrated Udbhava route is explicitly classified");
-assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Student & Staff Directory is available to institution staff roles except Student and Parent");
-assert.deepEqual(access.routeRules["institution-academic-operations.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Academic Operations is available to institution management and teaching roles, but not learners or parents");
+assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Student & Staff Directory is available to institution staff roles except Student and Parent");
+assert.deepEqual(access.routeRules["institution-academic-operations.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Academic Operations hub is available to institution management and teaching roles, but not learners or parents");
 assert.deepEqual(access.routeRules["institution-timetable.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Timetable is visible to institutional management and teaching roles");
 assert.deepEqual(access.routeRules["institution-workload.html"],["platform_admin","school_admin","principal","hod","institution_viewer"],"Workload and norms are visible to management, Principal, HOD and Institution Viewer");
 assert.deepEqual(access.routeRules["institution-leave.html"],["platform_admin","school_admin","principal","hod","teacher"],"Leave management is limited to approvers and faculty applicants");
