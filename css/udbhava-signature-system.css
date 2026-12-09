@@ -69,6 +69,22 @@ body.c10-shell-ready .c10-mobilebar{
 body.c10-shell-ready .c10-menu-toggle{background:#EFF2EA!important;border:1px solid #D7E5DC!important;color:var(--ud-primary-strong)!important}
 body.c10-shell-ready .c10-header-signout,body.c10-shell-ready .c10-role-switcher{background:#FFFFFF!important;border:1px solid #CFE0D6!important;color:var(--ud-primary-strong)!important}
 body.c10-shell-ready .c10-header-signout:hover,body.c10-shell-ready .c10-role-switcher:hover{background:#EFF2EA!important}
+/* Adaptive module launcher: lays out any number of products without relying on a
+   separate legacy stylesheet. Two columns on a wide sidebar, one on narrow screens. */
+body.c10-shell-ready .c10-module-tabs{
+ display:grid!important;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important;
+ align-items:stretch!important;justify-items:stretch!important;gap:9px!important;
+ width:100%!important;min-width:0!important;
+}
+body.c10-shell-ready .c10-module-tabs > .c10-module-tab{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ min-height:54px!important;box-sizing:border-box!important;
+}
+body.c10-shell-ready .c10-module-tab-name{
+ display:block!important;min-width:0!important;overflow-wrap:anywhere!important;
+}
 body.c10-shell-ready .c10-module-switcher{background:#F8FAF8!important;border:1px solid var(--ud-line)!important;border-radius:16px!important}
 body.c10-shell-ready .c10-module-switcher-title{color:#7B8B84!important}
 body.c10-shell-ready .c10-module-tab{color:#535873!important;background:#FFFFFF!important;border:1px solid #E4E0D4!important}
@@ -216,7 +232,7 @@ body.c10-shell-ready .c10-access-notice{border-color:#E7D4B2!important;backgroun
  body.c10-shell-ready .dash-hero-grid{grid-template-columns:minmax(0,1fr)!important}
  body.c10-shell-ready .level-orb{width:80px!important;height:80px!important;justify-self:start!important}
  body.c10-shell-ready .dash-stat-grid{gap:9px!important}
- body.c10-shell-ready .c10-module-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.c10-shell-ready .c10-module-tabs{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){
  body.c10-shell-ready *,body.c10-shell-ready *::before,body.c10-shell-ready *::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
