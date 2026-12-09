@@ -658,7 +658,7 @@ jobs:
           ];
           for (const [file,heading] of institutionModules) {
             const page=fs.readFileSync('_site/'+file,'utf8');
-            if (!page.includes(heading) || !page.includes('./js/institution-module.js') || !page.includes('./js/app-shell.js')) {
+            if (!page.includes(heading) || !page.includes('./js/institution-module.js') || !page.includes('./js/institution-feedback.js') || !page.includes('./js/app-shell.js')) {
               throw new Error('Institution module page is missing its expected content or runtime dependencies: '+file);
             }
           }
