@@ -23,7 +23,7 @@ function defaultLeaveWorkflow(){return [
  {code:"casual",label:"Casual Leave (CL)",firstApprover:"hod",secondApprover:"",secondApproverFromDays:0,active:true},
  {code:"sick",label:"Sick Leave (SL)",firstApprover:"hod",secondApprover:"principal",secondApproverFromDays:2,active:true},
  {code:"annual",label:"Annual / Earned Leave",firstApprover:"hod",secondApprover:"principal",secondApproverFromDays:1,active:true},
- {code:"personal",label:"Personal Leave",firstApprover:"hod",secondApprover:"principal",secondApproverFromDays:1,active:true}
+ {code:"personal",label:"Personal Leave",firstApprover:"hod",secondApprover:"",secondApproverFromDays:0,active:true}
 ];}
 function structurePeriods(structure){const cfg=structure||defaultAcademicStructure(),output=[];let cursor=timeMinutes(cfg.startTime);for(let n=1;n<=Number(cfg.periodCount);n++){const start=cursor,end=cursor+Number(cfg.periodMinutes);output.push({periodNumber:n,startTime:String(Math.floor(start/60)).padStart(2,"0")+":"+String(start%60).padStart(2,"0"),endTime:String(Math.floor(end/60)).padStart(2,"0")+":"+String(end%60).padStart(2,"0")});cursor=end;if(n===Number(cfg.breakAfterPeriod)&&n<Number(cfg.periodCount))cursor+=Number(cfg.breakMinutes||0);}return output;}
 function activeInstitutionPrincipal(membershipId){return !!membershipId&&!!iam()?.allUsers().some(u=>u.status==="active"&&(u.roles||[]).some(x=>x.role==="principal"&&x.institutionId===currentId()&&x.membershipId===membershipId));}
