@@ -302,7 +302,7 @@ async function v2SelectContext(request,env,who) {
 }
 async function v2CreateInvitation(request,env,who) {
   const body=await readJson(request),institutionId=String(body.institutionId||""),targetUserId=String(body.targetUserId||""),role=String(body.role||"");
-  const allowedRoles=new Set(["school_admin","teacher","parent","student","institution_viewer"]);
+  const allowedRoles=new Set(["school_admin","principal","teacher","parent","student","institution_viewer"]);
   const institution=await env.DB.prepare("SELECT institution_id FROM institutions WHERE institution_id=? AND status='active'").bind(institutionId).first();
   const target=await env.DB.prepare("SELECT id FROM users WHERE id=? AND enabled=1").bind(targetUserId).first();
   if(!institution||!target||!allowedRoles.has(role))return fail(request,env,400,"Select an active institution, an existing enabled account and a supported membership role.");
