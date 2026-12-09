@@ -39,6 +39,7 @@ db.assignTeacher({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:
 const slot=db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:00",endTime:"08:45",room:"R-101"});
 assert.equal(slot.status,"active");
 assert.equal(db.listTimetable().length,1);
+assert.throws(()=>db.submitFacultyLeave({fromDate:"2026-02-31",toDate:"2026-03-01",leaveType:"annual",reason:"Invalid date test"}),/valid leave date range/i,"invalid calendar dates are rejected");
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/teacher already has/i,"teacher overlap is rejected");
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/class already has/i,"class overlap is rejected");
 const otherSubject=db.createSubject("English","ENG");\nconst classB=db.createClass({name:"Grade 10 B",branchId:branch.branchId,gradeId:grade.gradeId,subjectIds:[otherSubject.subjectId],academicYear:"2026-27"});\nassert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classB.classId,subjectId:otherSubject.subjectId,dayOfWeek:2,startTime:"08:00",endTime:"08:45"}),/teacher must have an active assignment/i,"teacher cannot be scheduled for an unassigned class-subject pair");
