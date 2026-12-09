@@ -33,7 +33,7 @@
     "institution-workload.html":["platform_admin","school_admin","principal","hod","institution_viewer"],
     "institution-leave.html":["platform_admin","school_admin","principal","hod","teacher"],
     "institution-enrolments.html":["platform_admin","school_admin"],
-    "institution-people.html":["platform_admin","school_admin","hod","teacher","institution_viewer"],
+    "institution-people.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "institution-content.html":["platform_admin","school_admin"],
     "institution-competitive-exams.html":["platform_admin","school_admin","hod"],
     "teacher-workspace.html":["teacher","hod"],
