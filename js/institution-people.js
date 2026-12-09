@@ -63,7 +63,7 @@ function init(auth){
  const required=["peopleStatus","peopleScope","metricStudentCount","metricStudentProfiles","metricStaffCount","metricStaffProfiles","tabStudents","tabStaff","studentPanel","staffPanel","studentRows","staffRows","studentSearch","studentStatusFilter","staffSearch","staffStatusFilter"];
  const missing=required.filter(id=>!$(id));if(missing.length){status("People directory could not start because a page component is missing: "+missing.join(", ")+".",true);return;}
  const role=auth?.role==="admin"?"platform_admin":auth?.role==="institution"?String(auth.institutionRole||""):"";
- const allowed=["platform_admin","school_admin","hod","teacher","institution_viewer"].includes(role);
+ const allowed=["platform_admin","school_admin","principal","hod","teacher","institution_viewer"].includes(role);
  if(!allowed){status("This directory is available to institution staff and administrators only.",true);return;}
  state.auth=auth;state.canEdit=auth.role==="institution"&&auth.institutionRole==="school_admin";
  const isPlatform=auth.role==="admin";const institutionField=$("peopleInstitutionField"),importPanel=$("peopleImportPanel"),addStudent=$("addStudentProfile"),addStaff=$("addStaffProfile");if(institutionField)institutionField.hidden=!isPlatform;if(importPanel)importPanel.hidden=!state.canEdit;if(addStudent)addStudent.hidden=!state.canEdit;if(addStaff)addStaff.hidden=!state.canEdit;

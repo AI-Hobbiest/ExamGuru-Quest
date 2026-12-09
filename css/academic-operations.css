@@ -1,0 +1,75 @@
+/* Udbhava Academic Operations: day-hour matrices, workload and approvals */
+.academic-shell{max-width:1500px;margin:0 auto;padding:24px 18px 70px}
+.academic-hero{border-radius:24px;padding:26px 28px;background:linear-gradient(125deg,#202a47,#344d67);color:#fff;margin-bottom:18px}
+.academic-hero h1{margin:0 0 8px;font-size:clamp(1.7rem,3vw,2.4rem)}
+.academic-hero p{margin:0;max-width:850px;color:#e1e9f1}
+.academic-status{margin-top:14px;font-size:.92rem;font-weight:650}
+.academic-nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.academic-nav a{border:1px solid #d6dfe7;background:#fff;border-radius:999px;padding:9px 15px;text-decoration:none;color:#27364a;font-weight:700;font-size:.9rem}
+.academic-nav a[aria-current="page"]{background:#e8eef6;border-color:#7890ac;color:#1c3555}
+.academic-panel{background:#fff;border:1px solid #e2e8ef;border-radius:20px;padding:20px;margin:16px 0;box-shadow:0 6px 24px rgba(24,42,62,.045)}
+.academic-panel h2{margin:0 0 8px;color:#23334a;font-size:1.2rem}
+.academic-help{color:#67788a;font-size:.9rem;line-height:1.5;margin:0 0 16px}
+.academic-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:12px 0 16px}
+.academic-toolbar .field{min-width:180px;flex:1}
+.academic-toolbar label,.academic-form-grid label{display:block;font-weight:700;color:#3d4d61;font-size:.83rem;margin-bottom:6px}
+.academic-toolbar select,.academic-form-grid select,.academic-form-grid input,.academic-form-grid textarea,.academic-panel input,.academic-panel select{width:100%;min-height:42px;border:1px solid #cfd9e3;border-radius:10px;padding:9px 11px;background:#fff;color:#243449}
+.academic-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.academic-form-grid .wide{grid-column:1/-1}
+.academic-days{display:flex;gap:8px;flex-wrap:wrap}
+.academic-day-check{display:flex;align-items:center;gap:7px;border:1px solid #d9e2ea;border-radius:999px;padding:8px 12px;background:#f8fafc;font-weight:650}
+.academic-day-check input{width:auto;min-height:0}
+.academic-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.academic-btn{border:0;border-radius:11px;padding:10px 16px;background:#304f72;color:#fff;font-weight:750;cursor:pointer}
+.academic-btn.secondary{background:#eaf0f6;color:#30445a;border:1px solid #d3dfe9}
+.academic-btn.danger{background:#a94f59}
+.academic-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.academic-metric{background:#f4f7fa;border:1px solid #e1e8ef;border-radius:14px;padding:12px 14px}
+.academic-metric strong{display:block;color:#203550;font-size:1.3rem}
+.academic-metric span{font-size:.8rem;color:#718095;font-weight:650}
+.academic-matrix-wrap{width:100%;overflow:auto;border:1px solid #e1e7ed;border-radius:14px}
+.academic-matrix{width:100%;min-width:870px;border-collapse:separate;border-spacing:0;table-layout:fixed}
+.academic-matrix th{position:sticky;top:0;z-index:2;background:#eef3f7;color:#3c4c60;padding:11px 8px;font-size:.8rem;text-align:center;border-bottom:1px solid #d9e2e9}
+.academic-matrix th:first-child{left:0;z-index:3;width:110px}
+.academic-matrix td{height:74px;vertical-align:top;padding:5px;background:#fff;border-bottom:1px solid #edf0f3;border-right:1px solid #edf0f3}
+.academic-matrix td.period-label{position:sticky;left:0;z-index:1;background:#f8fafc;width:110px;text-align:center;vertical-align:middle;color:#52647a;font-size:.82rem;font-weight:750}
+.academic-matrix tr.break-row td{height:34px;background:#f6f3ea;color:#776a4c;text-align:center;font-size:.75rem;font-weight:750;vertical-align:middle}
+.academic-cell-button{width:100%;height:100%;min-height:60px;border:1px dashed #d8e0e7;border-radius:9px;background:#fbfcfd;color:#91a0af;cursor:pointer;font-size:.78rem}
+.academic-cell-button:hover{border-color:#667e99;background:#f0f5fa;color:#314e70}
+.academic-cell-button:disabled{cursor:not-allowed;background:#f2f3f5;color:#a0a7ae;border-color:#e0e3e6}
+.academic-session{height:100%;min-height:62px;border-radius:10px;padding:8px 9px;color:#26354a;display:flex;flex-direction:column;gap:3px;border-left:4px solid rgba(30,50,70,.38);overflow:hidden}
+.academic-session strong{font-size:.83rem;line-height:1.2}
+.academic-session span{font-size:.72rem;opacity:.86;line-height:1.25}
+.academic-session small{font-size:.68rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em}
+.academic-session.continues{background:#f2f4f6!important;color:#778391;border-left-color:#b4bdc6}
+.academic-legend{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.academic-legend span{display:inline-flex;align-items:center;gap:6px;border:1px solid #e1e7ed;border-radius:999px;padding:5px 9px;font-size:.75rem;color:#55677a}
+.academic-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.academic-colors-0{--subject-bg:#dceafb;--subject-border:#427cb5}.academic-colors-1{--subject-bg:#fce9d5;--subject-border:#c17a31}.academic-colors-2{--subject-bg:#e4f2df;--subject-border:#5c9856}.academic-colors-3{--subject-bg:#f6e1ed;--subject-border:#b55e8c}.academic-colors-4{--subject-bg:#e8e2fa;--subject-border:#8065ba}.academic-colors-5{--subject-bg:#f7edca;--subject-border:#b49a32}.academic-colors-6{--subject-bg:#d8f0ef;--subject-border:#4d9995}.academic-colors-7{--subject-bg:#f8dddd;--subject-border:#bd6767}.academic-colors-8{--subject-bg:#e5e9ce;--subject-border:#8d984b}.academic-colors-9{--subject-bg:#dce5f5;--subject-border:#647faf}
+.academic-session[class*="academic-colors-"]{background:var(--subject-bg);border-left-color:var(--subject-border)}
+.academic-blocked{width:100%;height:100%;min-height:60px;background:repeating-linear-gradient(135deg,#f2e5e4,#f2e5e4 7px,#f9f2f1 7px,#f9f2f1 14px);border:1px solid #e5c8c5;border-radius:9px;color:#99544f;padding:9px;font-size:.76rem;font-weight:750;text-align:left}
+.academic-table{width:100%;border-collapse:collapse;font-size:.86rem}
+.academic-table th,.academic-table td{padding:10px 11px;border-bottom:1px solid #e9edf1;text-align:left;vertical-align:middle}
+.academic-table th{font-size:.76rem;color:#66788b;text-transform:uppercase;letter-spacing:.04em;background:#f7f9fb}
+.academic-table tr:last-child td{border-bottom:0}
+.academic-pill{display:inline-block;padding:4px 8px;border-radius:999px;background:#e8eef5;color:#425c79;font-size:.72rem;font-weight:800}
+.academic-pill.good{background:#e3f2e6;color:#34714a}.academic-pill.warn{background:#faebd5;color:#8f6620}.academic-pill.bad{background:#f7e0df;color:#a13d39}.academic-pill.pending{background:#e9e8f5;color:#62588d}
+.academic-meter{height:9px;border-radius:99px;background:#e8edf2;overflow:hidden;min-width:110px}
+.academic-meter span{display:block;height:100%;border-radius:99px;background:#54816e}
+.academic-dialog{width:min(760px,94vw);max-height:88vh;overflow:auto;border:0;border-radius:20px;padding:22px;box-shadow:0 24px 80px rgba(20,35,52,.28)}
+.academic-dialog::backdrop{background:rgba(20,34,50,.5);backdrop-filter:blur(3px)}
+.academic-dialog h2{margin:0 0 14px;color:#24364b}
+.academic-rule-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid #e7ebef}
+.academic-muted{color:#708094}
+.academic-link{font-weight:750;color:#365f87;text-decoration:none}
+.academic-status-cell{font-weight:800}
+@media(max-width:750px){.academic-shell{padding:16px 10px 50px}.academic-panel{padding:14px}.academic-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.academic-rule-row{grid-template-columns:1fr 1fr}.academic-matrix th:first-child,.academic-matrix td.period-label{width:82px}}
+@media(max-width:480px){.academic-form-grid{grid-template-columns:1fr}.academic-hero{padding:20px}.academic-rule-row{grid-template-columns:1fr}}
+body.eg-theme-dark .academic-panel{background:#2d3c4a;border-color:#506274;color:#edf2f6}
+body.eg-theme-dark .academic-panel h2{color:#f1f5f8}
+body.eg-theme-dark .academic-help,body.eg-theme-dark .academic-muted{color:#bdc9d4}
+body.eg-theme-dark .academic-nav a,body.eg-theme-dark .academic-toolbar select,body.eg-theme-dark .academic-form-grid select,body.eg-theme-dark .academic-form-grid input,body.eg-theme-dark .academic-panel input,body.eg-theme-dark .academic-panel select{background:#34475a;color:#f2f5f7;border-color:#647789}
+body.eg-theme-dark .academic-matrix th{background:#34475a;color:#e7edf3;border-color:#536779}
+body.eg-theme-dark .academic-matrix td{background:#2d3c4a;border-color:#46596b}
+body.eg-theme-dark .academic-matrix td.period-label{background:#34475a;color:#cfdae4}
+body.eg-theme-dark .academic-metric{background:#35495c;border-color:#566b80}

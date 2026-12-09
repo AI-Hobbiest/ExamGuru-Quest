@@ -5,7 +5,7 @@
   if(root)root.UdbhavaRouteAccess=api;
 })(typeof globalThis!=="undefined"?globalThis:this,function(){
   "use strict";
-  const ALL=["guest","platform_admin","school_admin","hod","teacher","parent","student","institution_viewer"];
+  const ALL=["guest","platform_admin","school_admin","principal","hod","teacher","parent","student","institution_viewer"];
   const routeRules=Object.freeze({
     "index.html":ALL,
     "help.html":ALL,
@@ -20,14 +20,17 @@
     "platform-demo-management.html":["platform_admin"],
     "demo-local-preview.html":["platform_admin"],
     "user-management.html":["platform_admin","school_admin"],
-    "institution-operations.html":["platform_admin","school_admin","hod","institution_viewer"],
+    "institution-operations.html":["platform_admin","school_admin","principal","hod","institution_viewer"],
     "institution-branches.html":["platform_admin","school_admin"],
     "institution-academics.html":["platform_admin","school_admin"],
     "institution-departments.html":["platform_admin","school_admin"],
     "institution-assignments.html":["platform_admin","school_admin"],
-    "institution-academic-operations.html":["platform_admin","school_admin","hod","teacher","institution_viewer"],
+    "institution-academic-operations.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
+    "institution-timetable.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
+    "institution-workload.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
+    "institution-leave.html":["platform_admin","school_admin","principal","hod","teacher"],
     "institution-enrolments.html":["platform_admin","school_admin"],
-    "institution-people.html":["platform_admin","school_admin","hod","teacher","institution_viewer"],
+    "institution-people.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "institution-content.html":["platform_admin","school_admin"],
     "institution-competitive-exams.html":["platform_admin","school_admin","hod"],
     "teacher-workspace.html":["teacher","hod"],
@@ -50,14 +53,14 @@
     if(auth.role==="admin")return "platform_admin";
     if(auth.role==="institution"){
       const role=String(auth.institutionRole||"");
-      return ["school_admin","hod","teacher","institution_viewer"].includes(role)?role:null;
+      return ["school_admin","principal","hod","teacher","institution_viewer"].includes(role)?role:null;
     }
     return ["guest","parent","student"].includes(auth.role)?auth.role:null;
   }
   function landingFor(auth){
     const role=roleFor(auth);
     if(role==="platform_admin")return "./admin.html#tab-overview";
-    if(role==="school_admin"||role==="hod"||role==="institution_viewer")return "./institution-operations.html";
+    if(role==="school_admin"||role==="principal"||role==="hod"||role==="institution_viewer")return "./institution-operations.html";
     if(role==="teacher")return "./teacher-workspace.html";
     if(role==="parent")return "./parent.html";
     if(role==="student")return String(auth.classId||"").toUpperCase()==="CLAT"?"./clat-dashboard.html":"./dashboard.html";

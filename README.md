@@ -10,7 +10,10 @@ A mobile-friendly, non-commercial CBSE learning and MCQ practice portal for mult
 - Study Library: https://ai-hobbiest.github.io/Udbhava/study.html
 - Student profile, test history and JSON backup: https://ai-hobbiest.github.io/Udbhava/profile.html
 - Admin Workspace (local authoring and reports): https://ai-hobbiest.github.io/Udbhava/admin.html
-- Academic Operations (institution access): https://ai-hobbiest.github.io/Udbhava/institution-academic-operations.html
+- Academic Operations hub: https://ai-hobbiest.github.io/Udbhava/institution-academic-operations.html
+- Timetable & Structure: https://ai-hobbiest.github.io/Udbhava/institution-timetable.html
+- Workload & Norms: https://ai-hobbiest.github.io/Udbhava/institution-workload.html
+- Leave & Substitution: https://ai-hobbiest.github.io/Udbhava/institution-leave.html
 - Science: https://ai-hobbiest.github.io/Udbhava/science.html
 - Mathematics: https://ai-hobbiest.github.io/Udbhava/practice.html?subject=mathematics
 - English: https://ai-hobbiest.github.io/Udbhava/practice.html?subject=english
