@@ -1,7 +1,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),days=["","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 let auth=null,db=null,iam=null,cfg=null,selectedCell=null;
-const status=(msg,bad=false)=>{const e=$("academicStatus");if(e){e.textContent=msg;e.style.color=bad?"#ffd9d6":"#e1e9f1";}};
+const status=(msg,bad=false)=>{const e=$("academicStatus");if(e){e.textContent=msg;e.style.color=bad?"#a54e4b":"#53627b";}};
 const manager=()=>db?.canManageAcademicOperations();
 const isTeacher=()=>auth?.role==="institution"&&auth.institutionRole==="teacher";
 const teacherId=()=>String(auth?.teacherMembershipId||auth?.membershipId||"");
