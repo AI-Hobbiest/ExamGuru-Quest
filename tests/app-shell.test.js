@@ -84,6 +84,7 @@ assert.ok(institutionPage.includes("./institution-branches.html")&&institutionPa
 const academicOpsPage=fs.readFileSync("institution-academic-operations.html","utf8");
 assert.ok(institutionPage.includes("./institution-academic-operations.html")&&academicOpsPage.includes("Weekly timetable")&&academicOpsPage.includes("Faculty workload")&&academicOpsPage.includes('id="managerWorkspace"'),"Institution Operations links to the combined Phase 2 Academic Operations workspace");
 assert.ok(nav.includes('label:"Academic Operations"')&&nav.includes('label:"Timetable, leave & substitutions"')&&nav.includes('href:"./institution-academic-operations.html"'),"Institution Admin and faculty receive the role-aware Academic Operations navigation entry");
+assert.ok(nav.includes('label:"Timetable & workload (read only)"')&&nav.includes('institutionRoles:["institution_viewer"]'),"Institution Viewers receive the read-only Academic Operations entry");
 assert.ok(institutionCss.includes('box-sizing:border-box')&&institutionCss.includes('min-width:0')&&institutionCss.includes('@media(max-width:700px)'),"Institution Operations styles prevent input overflow and adapt to mobile widths");
 assert.ok(nav.includes('auth:"parent"')&&nav.includes('href:"./parent.html"')&&nav.includes('group:"Family"'),"parent navigation is isolated to the Family submenu");
 assert.ok(nav.includes('label:"Exam Paper Practice"')&&nav.includes('href:"./exam-practice.html"'),"Class 10 students can open full-paper self-study practice");
