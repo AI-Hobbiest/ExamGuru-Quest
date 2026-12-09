@@ -4,7 +4,7 @@
 <section class="hero io-hero"><p class="io-eyebrow">Identity & access management · browser-local phase</p><h1>User Management</h1><p class="io-hero-copy">Create and manage institution-linked accounts and role assignments. Student admission, class placement and admission details are handled together in the Student Enrolment workflow below. These records stay in this browser until cloud identity is enabled.</p><div id="iamStatus" class="status" role="status" aria-live="polite">Loading local directory…</div></section>
 <section class="panel io-panel" id="iamInstitutionSetup"><div class="io-panel-heading"><div class="io-panel-icon">🏢</div><div><h2>Institution directory</h2><p>Platform Admin can register a school, direct-learning tenant, entrance-exam programme or coaching organisation. ExamGuru Direct Learning is already seeded for independent learners.</p></div></div><div class="grid"><div class="field"><label for="iamNewInstitutionName">Institution / organisation name</label><input id="iamNewInstitutionName" placeholder="e.g. ABC Coaching Centre"></div><div class="field"><label for="iamNewInstitutionType">Institution category</label><select id="iamNewInstitutionType"><option value="school">School</option><option value="college">College</option><option value="coaching_centre">Coaching Centre</option><option value="competitive_exam_provider">Competitive Exam Provider</option><option value="direct">Direct Learning</option><option value="other">Other</option></select></div></div><div class="io-actions"><button class="btn" id="iamCreateInstitution" type="button">＋ Create institution</button></div><div id="iamInstitutionList" class="list"></div></section>
 <section class="panel io-panel" id="iamStudentEnrollmentPanel" aria-labelledby="iamStudentEnrollmentTitle">
- <div class="io-panel-heading"><div class="io-panel-icon">🎓</div><div><h2 id="iamStudentEnrollmentTitle">Student enrolment</h2><p>Create a new student portal account and enrol it into a class/cohort, or enrol an existing portal account by assigning it a Student role and class. Admission details are recorded against the Student Directory profile.</p></div></div>
+ <div class="io-panel-heading"><div class="io-panel-icon">🎓</div><div><h2 id="iamStudentEnrollmentTitle">Student enrolment & admission</h2><p>Create a new student portal account and enrol it into a class/cohort, or enrol an existing portal account by assigning it a Student role and class. Admission details are recorded against the Student Directory profile.</p></div></div>
  <div class="grid">
   <div class="field"><label for="iamStudentMode">Enrolment action</label><select id="iamStudentMode"><option value="new">Create new student account & enrol</option><option value="existing">Enrol an existing account & assign Student role</option></select></div>
   <div class="field"><label for="iamStudentInstitution">Institution / organisation</label><select id="iamStudentInstitution"></select></div>
@@ -38,7 +38,7 @@
  <div class="io-actions"><button class="btn" id="iamStudentEnroll" type="button">＋ Create & enrol student</button></div>
  <p class="io-inline-note">This is now the single individual student admission workflow. The Student & Staff Directory is used to browse and complete profiles after enrolment. Bulk student enrolment remains available through the spreadsheet import below.</p>
 </section>
-<section class="panel io-panel"><div class="io-panel-heading"><div class="io-panel-icon">👤</div><div><h2>Create one user account</h2><p>Create Institution Admin, Teacher, Parent or Institution Viewer accounts here. Student accounts are created through Student Enrolment above.</p></div></div>
+<section class="panel io-panel"><div class="io-panel-heading"><div class="io-panel-icon">👤</div><div><h2>Create a non-student account</h2><p>Create Institution Admin, Teacher, Parent or Institution Viewer accounts here. Student accounts are created through Student Enrolment above.</p></div></div>
 <div class="grid"><div class="field"><label for="iamUsername">Username or email</label><input id="iamUsername" maxlength="160" autocomplete="off" placeholder="person@example.com"></div><div class="field"><label for="iamDisplayName">Display name</label><input id="iamDisplayName" maxlength="100" placeholder="Full name"></div><div class="field"><label for="iamInitialRole">Initial role</label><select id="iamInitialRole"><option value="school_admin">Institution Admin</option><option value="platform_admin">Platform Admin</option><option value="teacher">Teacher</option><option value="parent">Parent</option><option value="institution_viewer">Institution Viewer</option></select></div>
 <div class="field" id="iamInstitutionField"><label for="iamInstitution">Institution / organisation</label><select id="iamInstitution"></select></div>
 </div>
@@ -55,8 +55,8 @@
 <div class="iam-directory-header">
  <div class="iam-directory-title">
   <p class="iam-directory-kicker">PEOPLE &amp; ACCESS</p>
-  <h2 id="iamDirectoryTitle">People directory</h2>
-  <p>Find people, review their access and manage account status.</p>
+  <h2 id="iamDirectoryTitle">Account directory</h2>
+  <p>Find portal accounts, review assigned roles and manage account status. Student and staff master profiles are maintained in Student & Staff Directory.</p>
  </div>
  <div class="iam-directory-counts" aria-live="polite">
   <div><strong id="iamDirectoryCount">—</strong><span>accounts</span></div>
