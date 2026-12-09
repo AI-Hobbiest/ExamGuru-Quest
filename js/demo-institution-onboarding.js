@@ -23,9 +23,9 @@
   function show(auth) {
     if (mounted || !auth || auth.demoAccountSession !== true || auth.role !== "institution" || auth.institutionRole !== "school_admin") return;
     const meta = window.C10DemoAccountAuth?.meta?.();
-    const needsAcademicUpgrade=!!meta?.sampleDataCreated&&!meta?.phase2DemoDataSeeded;
+    const needsAcademicUpgrade=!!meta?.sampleDataCreated&&Number(meta?.phase2DemoDataSeedVersion||0)<2;
     if (sessionStorage.getItem(dismissedKey) === "true" && !needsAcademicUpgrade) return;
-    if (meta?.sampleDataCreated && meta?.phase2DemoDataSeeded) return;
+    if (meta?.sampleDataCreated && Number(meta?.phase2DemoDataSeedVersion||0)>=2) return;
     mounted = true;
     const css = document.createElement("style"); css.textContent = style; document.head.append(css);
     const backdrop = document.createElement("div"); backdrop.className = "gaya-demo-backdrop";
@@ -68,7 +68,7 @@
             <div class="gaya-demo-stat"><b>${summary.timetableSessions||0}</b><span>Timetable sessions</span></div>
             <div class="gaya-demo-stat"><b>${summary.leaveRequests||0}</b><span>Leave samples</span></div>
           </div>
-          <div class="gaya-demo-note">Class 10 curriculum access is enabled. Demo data now includes a class/teacher timetable, workload targets, leave requests at HOD and Principal stages, and a Principal membership for your Platform Admin profile in this demo institution. Sample records remain in this browser only.</div>
+          <div class="gaya-demo-note">Class 10 curriculum access is enabled. Demo data now includes a class/teacher timetable, workload targets, leave requests at HOD and Principal stages, and an institution-scoped Principal membership for the active Platform Admin identity. Sample records remain in this browser only.</div>
           <div class="gaya-demo-actions"><button class="gaya-demo-primary" id="gayaOpenWorkspace" type="button">Open Gaya College</button></div>
         `;
         card.querySelector("#gayaOpenWorkspace").addEventListener("click", () => { sessionStorage.removeItem(dismissedKey); location.reload(); });
