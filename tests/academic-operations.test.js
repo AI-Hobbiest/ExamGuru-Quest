@@ -38,6 +38,7 @@ assert.equal(db.getLeaveWorkflow().find(x=>x.code==="personal").secondApprover,"
 const structure=db.getAcademicStructure();
 assert.equal(structure.periodCount,8);
 assert.deepEqual(structure.workingDays,[1,2,3,4,5]);
+assert.throws(()=>db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"08:00",periodCount:14,periodMinutes:120,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]}),/cannot extend beyond midnight/i,"institution day cannot be configured beyond 24 hours");
 
 const department=db.createDepartment("Science","SCI");
 db.addDepartmentMember(department.departmentId,"MEM-T1");
