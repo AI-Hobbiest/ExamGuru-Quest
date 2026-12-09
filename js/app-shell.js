@@ -163,7 +163,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Workload Management",group:"Academic administration",icon:"📊",href:"./institution-workload.html",page:"institution-workload.html",auth:"institution",institutionRoles:["school_admin","principal","hod","institution_viewer"]},
     {label:"Leave Management",group:"Academic administration",icon:"🗓️",href:"./institution-leave.html",page:"institution-leave.html",auth:"institution",institutionRoles:["school_admin","principal","hod","teacher"]},
     {label:"Staff & family administration",group:"People & enrolments",icon:"👥",href:"./institution-enrolments.html",page:"institution-enrolments.html",auth:"institution",institutionRoles:["school_admin"]},
-    {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["school_admin"]},
+    {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["school_admin","principal"]},
     {label:"User Management",group:"Institution",icon:"👥",href:"./user-management.html",page:"user-management.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Institution content",group:"Institution",icon:"📥",href:"./institution-content.html",page:"institution-content.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"My teaching workspace",group:"Teaching",icon:"🧑‍🏫",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher"]},
@@ -173,7 +173,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Timetable (read only)",group:"Institution",icon:"🗓️",href:"./institution-timetable.html",page:"institution-timetable.html",auth:"institution",institutionRoles:["institution_viewer","principal"]},
     {label:"Workload & Norms",group:"Institution",icon:"📊",href:"./institution-workload.html",page:"institution-workload.html",auth:"institution",institutionRoles:["institution_viewer","principal"]},
     {label:"Leave Approvals",group:"Institution",icon:"✅",href:"./institution-leave.html",page:"institution-leave.html",auth:"institution",institutionRoles:["principal"]},
-    {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["hod","teacher","institution_viewer"]},
+    {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["hod","teacher","institution_viewer","principal"]},
     {label:"Institution overview (read only)",group:"Institution",icon:"👁️",href:"./institution-operations.html",page:"institution-operations.html",auth:"institution",institutionRoles:["institution_viewer"]},
     {label:"Release & maintenance",group:"Platform operations",icon:"⚙️",href:"./admin.html#tab-operations",page:"admin.html",hash:"#tab-operations",auth:"admin"}
   ];
