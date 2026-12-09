@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F7F5ED">
+<meta name="description" content="Institution-scoped student, faculty and staff master records in Udbhava.">
+<title>Student & Staff Directory | Udbhava</title>
+<link rel="stylesheet" href="./css/branding.css">
+<link rel="stylesheet" href="./css/app-shell.css">
+<link rel="stylesheet" href="./css/institution-operations.css?v=20261120-modules-v1">
+<style>
+.people-page{gap:16px}.people-hero-tools{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,.7fr);gap:14px;max-width:850px}.people-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.people-metric{padding:15px 17px;border:1px solid var(--io-line);border-radius:16px;background:#fff;box-shadow:var(--io-shadow)}.people-metric strong{display:block;font-size:1.55rem;line-height:1.2;color:var(--io-ink)}.people-metric span{font-size:.78rem;color:var(--io-muted)}
+.people-tabs{display:flex;gap:8px;flex-wrap:wrap}.people-tab{border:1px solid var(--io-line);border-radius:11px;background:#fff;color:var(--io-ink);padding:10px 15px;font:inherit;font-size:.85rem;font-weight:800;cursor:pointer}.people-tab[aria-selected=true]{background:#eae8f8;border-color:#bcb6e3;color:#3d347f}
+.people-toolbar{display:grid;grid-template-columns:minmax(220px,1fr) minmax(150px,.35fr);gap:12px}.people-table-wrap{overflow-x:auto;border:1px solid var(--io-line);border-radius:14px;background:#fff}.people-table{width:100%;border-collapse:collapse;min-width:760px}.people-table th,.people-table td{padding:12px 13px;border-bottom:1px solid var(--io-line);text-align:left;vertical-align:middle;font-size:.82rem}.people-table th{background:#f7f6fb;color:#605b77;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.people-table tr:last-child td{border-bottom:0}.person-primary{font-weight:800;color:var(--io-ink)}.person-secondary{font-size:.73rem;color:var(--io-muted);margin-top:3px}.people-table-empty{text-align:center!important;padding:25px!important;color:var(--io-muted)}
+.person-status{display:inline-flex;padding:4px 8px;border-radius:99px;background:#eaf5ed;color:#286c46;font-size:.71rem;font-weight:800;white-space:nowrap}.person-status.pending{background:#fff3d8;color:#765400}.person-status.inactive{background:#f1eef2;color:#706878}.person-edit{border:1px solid #d9d5e8;border-radius:9px;background:#fff;color:#4c4387;padding:7px 10px;font:inherit;font-size:.75rem;font-weight:800;cursor:pointer}.person-edit:hover{background:#f4f2fb}
+.people-form{border:1px solid var(--io-line);border-radius:16px;padding:17px;background:#fbfbfe}.people-form summary{font-weight:850;cursor:pointer;color:var(--io-ink)}.people-form-body{display:grid;gap:14px;padding-top:16px}.people-form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.people-form .field textarea{min-height:84px}.people-form-actions{display:flex;gap:9px;flex-wrap:wrap}.people-import-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.people-import-card{border:1px solid var(--io-line);border-radius:14px;padding:15px;display:grid;gap:10px}.people-help{font-size:.78rem;color:var(--io-muted);line-height:1.5;margin:0}.people-note{border:1px solid #e7dfbd;border-radius:12px;background:#fff9e8;padding:12px 14px;color:#65552e;font-size:.78rem;line-height:1.5}.people-hidden{display:none!important}
+@media(max-width:850px){.people-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.people-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.people-hero-tools,.people-toolbar,.people-import-grid{grid-template-columns:minmax(0,1fr)}.people-form-grid{grid-template-columns:minmax(0,1fr)}.people-metrics{gap:8px}.people-metric{padding:12px}.people-tabs{display:grid;grid-template-columns:1fr 1fr}.people-tab{width:100%}}
+body.eg-theme-dark .people-metric,body.eg-theme-dark .people-table-wrap,body.eg-theme-dark .people-tab,body.eg-theme-dark .person-edit{background:#344454;border-color:#526578;color:#e8eef4}
+body.eg-theme-dark .people-table th{background:#293846;color:#cbd6e0}body.eg-theme-dark .people-form{background:#2d3c4a;border-color:#526578}
+body.eg-theme-dark .person-primary{color:#f0f4f7}body.eg-theme-dark .person-secondary{color:#b9c7d4}
+body.eg-theme-dark .people-tab[aria-selected=true]{background:#46506d;border-color:#7f8bae}
+body.eg-theme-dark .people-note{background:#4a4637;border-color:#796f50;color:#f1e6bb}
+</style>
+<script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script>
+</head>
+<body>
+<main class="wrap io-wrap people-page">
+<section class="hero io-hero">
+<p class="io-eyebrow">Campus · People foundation · Phase 1</p>
+<h1>Student & Staff Directory</h1>
+<p class="io-hero-copy">Maintain student academic and guardian details alongside teaching and non-teaching staff records. Accounts and class memberships are reused from the existing institution directory.</p>
+<div class="people-hero-tools">
+<div class="field" id="peopleInstitutionField"><label for="peopleInstitution">Institution</label><select id="peopleInstitution"></select></div>
+<div class="field"><label>Record scope</label><div class="io-role-note" id="peopleScope">Checking your institution access…</div></div>
+</div>
+<div id="peopleStatus" class="status" role="status" aria-live="polite">Loading people records…</div>
+</section>
+<section class="people-metrics" aria-label="People directory summary">
+<div class="people-metric"><strong id="metricStudentCount">—</strong><span>Student memberships</span></div>
+<div class="people-metric"><strong id="metricStudentProfiles">—</strong><span>Completed student profiles</span></div>
+<div class="people-metric"><strong id="metricStaffCount">—</strong><span>Faculty & staff records</span></div>
+<div class="people-metric"><strong id="metricStaffProfiles">—</strong><span>Linked staff accounts</span></div>
+</section>
+<section class="panel io-panel">
+<div class="people-tabs" role="tablist" aria-label="People directory category">
+<button class="people-tab" id="tabStudents" type="button" role="tab" aria-selected="true" aria-controls="studentPanel">🎓 Students</button>
+<button class="people-tab" id="tabStaff" type="button" role="tab" aria-selected="false" aria-controls="staffPanel">🧑‍🏫 Faculty & Staff</button>
+</div>
+<section id="studentPanel" role="tabpanel" aria-labelledby="tabStudents">
+<div class="io-panel-heading"><div class="io-panel-icon">🎓</div><div><h2>Student master</h2><p>Profiles attach to existing student memberships and current class/cohort enrolments.</p></div></div>
+<div class="people-toolbar">
+<div class="field"><label for="studentSearch">Search students</label><input id="studentSearch" type="search" placeholder="Name, username, admission ID or programme"></div>
+<div class="field"><label for="studentStatusFilter">Status</label><select id="studentStatusFilter"><option value="all">All statuses</option><option value="pending">Profile pending</option><option value="active">Active</option><option value="graduated">Graduated</option><option value="transferred">Transferred</option><option value="inactive">Inactive</option><option value="account-inactive">Account inactive</option></select></div>
+</div>
+<div class="people-table-wrap" role="region" aria-label="Student directory table" tabindex="0">
+<table class="people-table"><thead><tr><th>Student</th><th>Admission ID</th><th>Class / cohort</th><th>Programme / department</th><th>Profile status</th><th>Action</th></tr></thead><tbody id="studentRows"><tr><td colspan="6" class="people-table-empty">Loading student directory…</td></tr></tbody></table>
+</div>
+<details class="people-form" id="studentFormPanel">
+<summary id="studentFormTitle">＋ Add student profile</summary>
+<form class="people-form-body" id="studentForm">
+<div class="people-form-grid">
+<div class="field"><label for="studentMembership">Existing student account *</label><select id="studentMembership" required></select></div>
+<div class="field"><label for="studentAdmissionNo">Admission / registration number</label><input id="studentAdmissionNo" maxlength="60" placeholder="e.g. 2026/CS/014"></div>
+<div class="field"><label for="studentAdmissionDate">Admission date</label><input id="studentAdmissionDate" type="date"></div>
+<div class="field"><label for="studentDateOfBirth">Date of birth</label><input id="studentDateOfBirth" type="date"></div>
+<div class="field"><label for="studentGuardianName">Parent / guardian name</label><input id="studentGuardianName" maxlength="120"></div>
+<div class="field"><label for="studentGuardianRelationship">Relationship</label><select id="studentGuardianRelationship"><option value="">Select relationship</option><option>Mother</option><option>Father</option><option>Guardian</option><option>Other</option></select></div>
+<div class="field"><label for="studentGuardianPhone">Guardian phone</label><input id="studentGuardianPhone" type="tel" maxlength="40"></div>
+<div class="field"><label for="studentGuardianEmail">Guardian email</label><input id="studentGuardianEmail" type="email" maxlength="160"></div>
+<div class="field"><label for="studentDepartment">Department (where applicable)</label><select id="studentDepartment"></select></div>
+<div class="field"><label for="studentProgramme">Programme / course</label><input id="studentProgramme" maxlength="140" placeholder="e.g. B.E. Computer Science"></div>
+<div class="field"><label for="studentStudyYear">Year / semester</label><input id="studentStudyYear" maxlength="40" placeholder="e.g. Year 2 · Semester 3"></div>
+<div class="field"><label for="studentPreviousInstitution">Previous institution</label><input id="studentPreviousInstitution" maxlength="180"></div><div class="field" style="grid-column:1/-1"><label for="studentAcademicHistory">Academic history / progression notes</label><textarea id="studentAcademicHistory" maxlength="1200" placeholder="Prior schools, qualifications, programme changes or academic milestones"></textarea></div><div class="field" style="grid-column:1/-1"><label for="studentDocumentReferences">Document register (metadata only)</label><textarea id="studentDocumentReferences" maxlength="1200" placeholder="Transfer Certificate · TC-2026-001&#10;Previous marksheet · 2025"></textarea><span class="people-help">Record document names or references only. Do not upload confidential files in this browser-local release.</span></div>
+<div class="field"><label for="studentEmergencyContact">Emergency contact</label><input id="studentEmergencyContact" maxlength="100" placeholder="Name and phone"></div>
+<div class="field"><label for="studentRecordStatus">Student record status</label><select id="studentRecordStatus"><option value="active">Active</option><option value="graduated">Graduated</option><option value="transferred">Transferred</option><option value="inactive">Inactive</option></select></div>
+<div class="field" style="grid-column:1/-1"><label for="studentAddress">Address</label><textarea id="studentAddress" maxlength="500"></textarea></div>
+</div>
+<div class="people-form-actions"><button class="btn" type="submit">Save student profile</button><button class="person-edit" id="studentFormCancel" type="button">Cancel</button></div>
+<p class="people-help">The student account and class/cohort remain managed through User Management and Student Enrolments. This form only adds or updates the institution profile.</p>
+</form>
+</details>
+</section>
+<section id="staffPanel" role="tabpanel" aria-labelledby="tabStaff" class="people-hidden">
+<div class="io-panel-heading"><div class="io-panel-icon">🧑‍🏫</div><div><h2>Faculty & staff master</h2><p>Maintain employee identifiers, department, designation, qualifications and employment information.</p></div></div>
+<div class="people-toolbar">
+<div class="field"><label for="staffSearch">Search faculty & staff</label><input id="staffSearch" type="search" placeholder="Name, employee ID, designation or department"></div>
+<div class="field"><label for="staffStatusFilter">Status</label><select id="staffStatusFilter"><option value="all">All statuses</option><option value="pending">Profile pending</option><option value="active">Active</option><option value="on_leave">On leave</option><option value="resigned">Resigned</option><option value="inactive">Inactive</option><option value="account-inactive">Account inactive</option></select></div>
+</div>
+<div class="people-table-wrap" role="region" aria-label="Staff directory table" tabindex="0">
+<table class="people-table"><thead><tr><th>Employee</th><th>Category</th><th>Department / branch</th><th>Designation</th><th>Status</th><th>Action</th></tr></thead><tbody id="staffRows"><tr><td colspan="6" class="people-table-empty">Loading staff directory…</td></tr></tbody></table>
+</div>
+<details class="people-form" id="staffFormPanel">
+<summary id="staffFormTitle">＋ Add faculty / staff profile</summary>
+<form class="people-form-body" id="staffForm">
+<div class="people-form-grid">
+<div class="field"><label for="staffEmployeeCode">Employee ID *</label><input id="staffEmployeeCode" required maxlength="60" placeholder="e.g. EMP-014"></div>
+<div class="field"><label for="staffCategory">Staff category *</label><select id="staffCategory"><option value="teaching">Teaching staff</option><option value="non_teaching">Non-teaching staff</option></select></div>
+<div class="field"><label for="staffMembership">Portal account</label><select id="staffMembership"></select></div>
+<div class="field"><label for="staffBranch">Branch / campus</label><select id="staffBranch"></select></div>
+<div class="field"><label for="staffDepartment">Department</label><select id="staffDepartment"></select></div>
+<div class="field"><label for="staffDesignation">Designation</label><input id="staffDesignation" maxlength="120" placeholder="e.g. Assistant Professor"></div>
+<div class="field"><label for="staffEmploymentType">Employment type</label><select id="staffEmploymentType"><option value="full_time">Full time</option><option value="part_time">Part time</option><option value="contract">Contract</option><option value="visiting">Visiting</option></select></div>
+<div class="field"><label for="staffQualification">Qualifications</label><input id="staffQualification" maxlength="240" placeholder="e.g. M.E., Ph.D."></div>
+<div class="field"><label for="staffExpertise">Subject / skill areas</label><input id="staffExpertise" maxlength="240" placeholder="e.g. Data structures, Python"></div>
+<div class="field"><label for="staffJoinedDate">Date joined</label><input id="staffJoinedDate" type="date"></div>
+<div class="field"><label for="staffWorkEmail">Work email</label><input id="staffWorkEmail" type="email" maxlength="160"></div>
+<div class="field"><label for="staffWorkPhone">Work phone</label><input id="staffWorkPhone" type="tel" maxlength="40"></div>
+<div class="field"><label for="staffRecordStatus">Employment status</label><select id="staffRecordStatus"><option value="active">Active</option><option value="on_leave">On leave</option><option value="resigned">Resigned</option><option value="inactive">Inactive</option></select></div>
+</div>
+<div class="people-form-actions"><button class="btn" type="submit">Save staff profile</button><button class="person-edit" id="staffFormCancel" type="button">Cancel</button></div>
+<p class="people-help">Teaching staff must link to an existing Teacher membership. Non-teaching staff can be a directory-only employee or link to an Institution Viewer account. Create portal accounts separately in User Management.</p>
+</form>
+</details>
+</section>
+</section>
+<section class="panel io-panel">
+<div class="io-panel-heading"><div class="io-panel-icon">📤</div><div><h2>Import & export</h2><p>Download directory extracts or import profile details against existing institution memberships.</p></div></div>
+<div class="people-import-grid">
+<div class="people-import-card"><strong>Student profiles (CSV)</strong><p class="people-help">Use the template and provide the exact membership ID from User Management. One row per student.</p><div class="io-actions"><button class="person-edit" id="studentCsvTemplate" type="button">Download template</button><button class="person-edit" id="studentCsvExport" type="button">Export profiles</button></div><input id="studentCsvImport" type="file" accept=".csv,text/csv"><button class="btn" id="studentCsvImportButton" type="button">Import student CSV</button></div>
+<div class="people-import-card"><strong>Faculty & staff profiles (CSV)</strong><p class="people-help">Teaching staff must use an existing Teacher membership ID. Non-teaching records may leave it blank.</p><div class="io-actions"><button class="person-edit" id="staffCsvTemplate" type="button">Download template</button><button class="person-edit" id="staffCsvExport" type="button">Export profiles</button></div><input id="staffCsvImport" type="file" accept=".csv,text/csv"><button class="btn" id="staffCsvImportButton" type="button">Import staff CSV</button></div>
+</div>
+<div id="peopleImportResult" class="io-inline-note" role="status" aria-live="polite">CSV imports validate each row separately. Invalid rows are skipped and reported.</div>
+</section>
+<section class="people-note"><strong>Storage & access note:</strong> This release uses the existing browser-local institution store. Records do not sync across browsers/devices and are not protected by server-side authorization. Use staging/demo records only; do not enter sensitive student documents or confidential personal data. Production use requires trusted backend storage and server-side tenant/role enforcement.</section>
+</main>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-data-store.js?v=20261209-people-master-v1"></script>
+<script src="./js/institution-people.js?v=20261209-phase1-v1"></script>
+<script src="./js/app-shell.js?v=20261209-modules-adaptive-v1"></script>
+</body></html>
