@@ -291,6 +291,32 @@ body.c10-shell-ready .c10-mobilebar > .c10-header-signout{
  justify-content:center!important;flex:none!important;width:auto!important;min-width:max-content!important;
  max-width:132px!important;white-space:nowrap!important;z-index:1!important;
 }
+/* Desktop shared bar: keep dropdown, theme and sign-out in bounded independent columns.
+   The workspace select used to inherit width:100% while the desktop bar remained flex,
+   letting it consume the row and push the action buttons out of view. */
+body.c10-shell-ready .c10-mobilebar{
+ display:grid!important;
+ grid-template-columns:44px 34px minmax(170px,1fr) 44px max-content!important;
+ align-items:center!important;justify-content:stretch!important;gap:10px!important;
+ min-width:0!important;box-sizing:border-box!important;
+}
+body.c10-shell-ready .c10-mobilebar.has-workspace-switcher{
+ grid-template-columns:44px 34px minmax(170px,1fr) minmax(160px,240px) 44px max-content!important;
+}
+body.c10-shell-ready .c10-mobilebar > .c10-topbar-copy{
+ min-width:0!important;width:auto!important;max-width:none!important;
+}
+body.c10-shell-ready .c10-mobilebar > .c10-role-switcher{
+ justify-self:stretch!important;width:100%!important;min-width:0!important;max-width:240px!important;
+ flex:none!important;
+}
+body.c10-shell-ready .c10-mobilebar > .c10-theme-toggle{
+ justify-self:center!important;width:44px!important;min-width:44px!important;flex:none!important;
+}
+body.c10-shell-ready .c10-mobilebar > .c10-header-signout{
+ justify-self:end!important;width:max-content!important;min-width:max-content!important;
+ max-width:132px!important;flex:none!important;
+}
 /* Responsive Udbhava header: explicit layouts for pages with and without a workspace selector. */
 body.c10-shell-ready .c10-brand-mark,
 body.c10-shell-ready .c10-topbar-brand{
