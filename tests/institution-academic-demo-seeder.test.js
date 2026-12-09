@@ -10,14 +10,14 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function createIam(teacherUsername, institutionId) {
-  const users = [{
+function createIam(teacherUsername, institutionId, includeDefaultPlatformAdmin = true) {
+  const users = includeDefaultPlatformAdmin ? [{
     userId: "USR-PLATFORM-001",
     username: "platform.owner@example.com",
     displayName: "Platform Administrator",
     status: "active",
     roles: [{ role: "platform_admin", institutionId: null }]
-  }];
+  }] : [];
   let nextId = 1;
 
   function addUser(spec) {
@@ -69,7 +69,7 @@ function createIam(teacherUsername, institutionId) {
 }
 
 function createFixture(institution) {
-  const iam = createIam(institution.teacherUsername, institution.institutionId);
+  const iam = createIam(institution.teacherUsername, institution.institutionId, institution.includeDefaultPlatformAdmin !== false);
   const state = {
     branches: [{ branchId: "BR-MAIN", name: "Main Campus", code: "MAIN", status: "active" }],
     subjects: institution.subjects.map(item => ({ ...item, status: "active" })),
@@ -222,7 +222,16 @@ function createFixture(institution) {
   return { iam, data, institution: { institutionId: institution.institutionId, name: institution.name } };
 }
 
-const contextWindow = { ExamGuruAuthState: null };
+let activeAdminSession = null;
+const contextWindow = {
+  ExamGuruAuthState: null,
+  sessionStorage: {
+    getItem(key) {
+      return key === "examguru_mvp_admin_session_v1" && activeAdminSession
+        ? JSON.stringify(activeAdminSession) : null;
+    }
+  }
+};
 vm.runInNewContext(seederSource, { window: contextWindow, Date, Math, Set, Map, Object, Array, String, Number, Error });
 const seed = contextWindow.UdbhavaInstitutionDemoSeeder.seedAcademicDemoData;
 
@@ -230,6 +239,7 @@ const fixtures = [
   {
     institutionId: "INST-OAKRIDGE-01",
     name: "Oakridge Learning Centre",
+    activeAdminUsername: "active.owner@example.com",
     teacherUsername: "oakridge.teacher",
     existingAssignmentSubjectId: "SUB-ALG",
     subjects: [
@@ -244,6 +254,8 @@ const fixtures = [
   {
     institutionId: "INST-HARBOUR-02",
     name: "Harbour Technical Institute",
+    includeDefaultPlatformAdmin: false,
+    activeAdminUsername: "bootstrap.owner@example.com",
     teacherUsername: "harbour.lecturer",
     existingAssignmentSubjectId: "SUB-DESIGN",
     subjects: [
@@ -257,6 +269,18 @@ const fixtures = [
 
 for (const fixture of fixtures) {
   const tenant = createFixture(fixture);
+  if (fixture.institutionId === "INST-OAKRIDGE-01") {
+    tenant.iam.createUser({
+      username: fixture.activeAdminUsername,
+      displayName: "Active Platform Owner",
+      roles: [{ role: "platform_admin", institutionId: null }]
+    });
+  }
+  activeAdminSession = {
+    username: fixture.activeAdminUsername,
+    role: "admin",
+    rbacTestMode: "local-platform-admin"
+  };
   contextWindow.ExamGuruAuthState = {
     role: "institution",
     institutionRole: "school_admin",
@@ -272,6 +296,11 @@ for (const fixture of fixtures) {
   assert.ok(initial.classes.every(classRow =>
     initial.timetable.some(slot => slot.classId === classRow.classId)
   ), fixture.name + " class views receive timetable sessions");
+  assert.ok(initial.classes.every(classRow =>
+    (classRow.subjectIds || []).every(subjectId =>
+      initial.timetable.some(slot => slot.classId === classRow.classId && slot.subjectId === subjectId)
+    )
+  ), fixture.name + " receives a timetable entry for every class-subject pair");
   assert.ok(initial.leaveRequests.some(request =>
     request.approvalSteps.some(step => step.status === "pending" && step.role === "hod")
   ), fixture.name + " has an HOD-stage leave sample");
@@ -279,10 +308,18 @@ for (const fixture of fixtures) {
     request.approvalSteps.some(step => step.status === "pending" && step.role === "principal")
   ), fixture.name + " has a Principal-stage leave sample");
 
-  const principal = tenant.iam.findUser("platform.owner@example.com");
+  const principal = tenant.iam.findUser(fixture.activeAdminUsername);
+  assert.ok(principal && principal.roles.some(row =>
+    row.role === "platform_admin" && !row.institutionId
+  ), fixture.name + " resolves the currently authenticated Platform Admin identity");
   assert.ok(principal.roles.some(row =>
     row.role === "principal" && row.institutionId === fixture.institutionId && row.membershipId
-  ), fixture.name + " assigns institution-scoped Principal to the Platform Admin identity");
+  ), fixture.name + " assigns institution-scoped Principal to the active Platform Admin login");
+  if (fixture.institutionId === "INST-OAKRIDGE-01") {
+    assert.equal(tenant.iam.findUser("platform.owner@example.com").roles.some(row =>
+      row.role === "principal" && row.institutionId === fixture.institutionId
+    ), false, "the generic seeder must not assign Principal to an unrelated first admin when the active login is known");
+  }
 
   const before = {
     assignments: initial.assignments.length,
