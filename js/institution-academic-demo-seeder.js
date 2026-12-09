@@ -106,8 +106,6 @@
         (authState.username && normalized(user.username) === normalized(authState.username))
       );
     }
-    if (!selected && admins.length === 1) selected = admins[0];
-
     // A valid active admin session is authoritative even when this browser's
     // older local IAM snapshot does not yet contain that login identity.
     if (!selected && session) {
@@ -126,6 +124,8 @@
       }
       selected = user;
     }
+    // Only use a sole stored admin when there is no active platform-admin session.
+    if (!selected && !session && admins.length === 1) selected = admins[0];
 
     if (selected) {
       const assigned = ensureRole(iam, selected, "principal", institutionId, {});
