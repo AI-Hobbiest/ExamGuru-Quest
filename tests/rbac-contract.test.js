@@ -1,15 +1,16 @@
 "use strict";
 const assert=require("node:assert/strict"),fs=require("node:fs");
 const read=p=>fs.readFileSync(p,"utf8"),parse=p=>JSON.parse(read(p));
-const docs=read("docs/rbac-architecture-v1.md"),sql=read("cloudflare/migrations/0003_multitenant_rbac_foundation.sql");
+const docs=read("docs/rbac-architecture-v1.md"),sql=read("cloudflare/migrations/0003_multitenant_rbac_foundation.sql"),principalMigration=read("cloudflare/migrations/0007_principal_institution_role.sql");
 const legacy=read("cloudflare/schema.sql"),worker=read("cloudflare/worker.js"),auth=read("js/student-auth.js"),access=read("js/page-access.js"),storage=read("js/storage.js");
 const i=parse("data/contracts/v1/institution.schema.json"),b=parse("data/contracts/v1/branch.schema.json"),m=parse("data/contracts/v1/institution-membership.schema.json");
 assert.equal(i.properties.kind.const,"institution");assert.equal(b.properties.kind.const,"branch");assert.equal(m.properties.kind.const,"institution-membership");
-assert.deepEqual(m.properties.role.enum,["school_admin","teacher","parent","student","institution_viewer"]);
+assert.deepEqual(m.properties.role.enum,["school_admin","principal","teacher","parent","student","institution_viewer"]);
 assert.ok(m.properties.branchScope.properties.allBranches&&m.properties.branchScope.properties.branchIds);
 for(const t of ["institutions","platform_roles","branches","institution_memberships","membership_branch_scopes","institution_classes","teacher_assignments","student_enrollments","parent_student_links","question_banks","audit_events"])assert.ok(sql.includes("CREATE TABLE IF NOT EXISTS "+t),"missing additive table "+t);
 assert.ok(sql.includes("FOREIGN KEY(institution_id,branch_id)"),"branch relationship must be tenant-composite");
 assert.ok(sql.includes("source_bank_id"),"custom bank must preserve shared source provenance");
+assert.ok(principalMigration.includes("'school_admin','principal','teacher'")&&principalMigration.includes("DROP TABLE institution_memberships"),"Principal is added through an additive membership migration that preserves existing membership IDs");
 assert.ok(legacy.includes("role TEXT NOT NULL CHECK (role IN ('admin','student'))"),"legacy D1 role constraint must remain unchanged in M0");
 assert.ok(worker.includes("u.role='student'")&&worker.includes('who.role!=="admin"'),"legacy API role semantics remain unchanged");
 assert.ok(auth.includes("c10playground_static_student_v1")&&access.includes("C10StudyAccessReady"),"legacy login/access contract remains");
