@@ -14,7 +14,6 @@ function refresh(){
  const selectedDepartment=db.departments().find(x=>x.departmentId===$( "departmentSelect")?.value);Array.from($( "departmentClasses")?.options||[]).forEach(o=>o.selected=!!selectedDepartment?.classIds?.includes(o.value));
  fill("teacherSelect",members("teacher"),"Choose teacher membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
  fill("teacherSelect",members("teacher"),"Choose teacher membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
- fill("studentSelect",members("student"),"Choose student membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
  fill("linkedStudentSelect",members("student"),"Choose student membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
  fill("parentSelect",members("parent"),"Choose parent membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
  fill("branchAdminSelect",[...members("teacher"),...members("institution_viewer")],"Choose membership",x=>x.membership.membershipId,x=>x.user.displayName+" · "+x.membership.membershipId);
@@ -57,7 +56,6 @@ if(moduleName==="assignments"){
 if(moduleName==="enrolments"){
  $("enrolStaff").addEventListener("click",()=>act(()=>db.enrolStaff({userId:$("staffUserSelect").value,role:$("staffRoleSelect").value,employeeCode:$("staffEmployeeCode").value,branchId:$("staffBranchSelect").value,departmentId:$("staffDepartmentSelect").value,designation:$("staffDesignation").value,employmentType:$("staffEmploymentType").value,qualification:$("staffQualification").value,expertise:$("staffExpertise").value,joinedDate:$("staffJoinedDate").value,workEmail:$("staffWorkEmail").value,workPhone:$("staffWorkPhone").value,status:"active"})));
 
- $("enrolStudent").addEventListener("click",()=>act(()=>db.enrolStudent({studentMembershipId:$("studentSelect").value,classId:$("classSelect").value,academicYear:$("enrolmentYear").value})));
  $("linkGuardian").addEventListener("click",()=>act(()=>db.linkGuardian({parentMembershipId:$("parentSelect").value,studentMembershipId:$("linkedStudentSelect").value,relationship:$("relationship").value})));
  $("appointBranchAdmin").addEventListener("click",()=>act(()=>db.appointBranchAdmin($("branchSelect")?.value||$("classBranch")?.value,$("branchAdminSelect").value)));
  fill("branchSelect",db.branches(),"Choose branch",x=>x.branchId,x=>x.name+" · "+x.code);
