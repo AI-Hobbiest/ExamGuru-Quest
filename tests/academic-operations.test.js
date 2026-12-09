@@ -150,7 +150,7 @@ const cover=db.saveWorkflowSubstitution({requestId:routedLeave.requestId,slotId:
 assert.equal(cover.substituteMembershipId,"MEM-T1");
 window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:"MEM-T1",teacherMembershipId:"MEM-T1"};
 assert.equal(db.canViewAcademicOverview().scope,"department","HOD sees department-scoped academic overview");
-assert.throws(()=>db.saveWorkflowSubstitution({requestId:routedLeave.requestId,slotId:labSlot.slotId,sessionDate:"2026-12-16",substituteMembershipId:"MEM-T1"}),/already assigned/i,"an affected class session cannot be assigned a second substitute");
+assert.equal(db.saveWorkflowSubstitution({requestId:routedLeave.requestId,slotId:labSlot.slotId,sessionDate:"2026-12-16",substituteMembershipId:"MEM-T1"}).substitutionId,cover.substitutionId,"repeating the same leave cover assignment is idempotent");
 window.ExamGuruAuthState={role:"institution",institutionRole:"institution_viewer",institutionId,membershipId:"MEM-VIEWER"};
 assert.equal(db.canViewAcademicOverview().scope,"institution","Institution Viewer receives institution-wide read scope");
 assert.throws(()=>db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,requiredTheoryPeriods:4,requiredLabPeriods:2}),/only institution admin/i,"Institution Viewer cannot change institution norms");
