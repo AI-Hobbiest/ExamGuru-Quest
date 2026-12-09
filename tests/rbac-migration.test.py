@@ -8,6 +8,8 @@ db.executescript((root / "cloudflare/schema.sql").read_text())
 migration = (root / "cloudflare/migrations/0003_multitenant_rbac_foundation.sql").read_text()
 db.executescript(migration)
 db.executescript(migration)  # idempotency is required for deployment/retry safety
+principal_migration = (root / "cloudflare/migrations/0007_principal_institution_role.sql").read_text()
+db.executescript(principal_migration)
 
 now = "2026-11-17T00:00:00.000Z"
 for uid, username, role in [
@@ -39,6 +41,7 @@ for bid, iid, name, code in [
 
 members = [
     ("mem-school-001", "u-school-001", "ins-00000001", "school_admin", 1),
+    ("mem-principal-001", "u-school-001", "ins-00000001", "principal", 0),
     ("mem-teacher-001", "u-teacher-001", "ins-00000001", "teacher", 0),
     ("mem-student-001", "u-student-001", "ins-00000001", "student", 0),
     ("mem-parent-001", "u-parent-001", "ins-00000001", "parent", 0),
@@ -105,10 +108,11 @@ must_fail("""INSERT INTO institution_classes
  VALUES(?,?,?,?,?,?,?,?)""",
  ("ic-cross", "ins-00000001", "br-00000002", "6", "B", "2026-27", now, now))
 
+assert db.execute("SELECT role FROM institution_memberships WHERE membership_id='mem-principal-001'").fetchone()[0] == "principal"
 assert db.execute("SELECT COUNT(*) FROM institutions").fetchone()[0] == 2
 assert db.execute("SELECT COUNT(*) FROM teacher_assignments").fetchone()[0] == 1
 assert db.execute("SELECT COUNT(*) FROM student_enrollments").fetchone()[0] == 1
 assert db.execute("SELECT COUNT(*) FROM parent_student_links").fetchone()[0] == 1
 assert db.execute("SELECT COUNT(*) FROM question_banks").fetchone()[0] == 2
 assert db.execute("SELECT role FROM users WHERE id='u-school-001'").fetchone()[0] == "student"
-print("RBAC D1 migration tests passed: additive/idempotent migration, multi-tenant FKs, role triggers, parent links and shared/institution bank ownership.")
+print("RBAC D1 migration tests passed: additive/idempotent migrations, Principal membership, multi-tenant FKs, role triggers, parent links and shared/institution bank ownership.")
