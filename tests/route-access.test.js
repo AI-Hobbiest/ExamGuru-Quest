@@ -5,13 +5,14 @@ const auth=role=>role==="platform_admin"?{role:"admin"}:role==="school_admin"||r
 const can=(page,role,search="")=>access.evaluate(page,auth(role),search).allowed;
 const pages=Object.keys(access.routeRules);
 assert.equal(pages.length,40,"every integrated Udbhava route is explicitly classified");
-assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Student & Staff Directory is available to institution staff roles except Student and Parent");
+assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Student & Staff Directory is available to institution staff roles except Student and Parent");
 assert.deepEqual(access.routeRules["institution-academic-operations.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Academic Operations is available to institution management and teaching roles, but not learners or parents");
 assert.deepEqual(access.routeRules["institution-timetable.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Timetable matrix allows institution managers, Principal, HOD, Teacher and Institution Viewer");
 assert.deepEqual(access.routeRules["institution-workload.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Workload and academic norms are available for review by institution roles");
 assert.deepEqual(access.routeRules["institution-leave.html"],["platform_admin","school_admin","principal","hod","teacher"],"Leave workflow is limited to faculty, HOD, Principal and Institution Admin");
 assert.equal(access.roleFor(auth("principal")),"principal","Principal is a supported institution role");
 assert.equal(access.landingFor(auth("principal")),"./institution-operations.html","Principal sign-in lands in Institution Operations");
+assert.ok(access.routeRules["institution-operations.html"].includes("principal"),"Principal landing page is authorised");
 for(const [page,roles] of Object.entries(access.routeRules)){
   for(const role of ["guest","platform_admin","school_admin","principal","hod","teacher","parent","student","institution_viewer"])
     assert.equal(can(page,role,page==="study.html"?"?childId=CHILD-1":""),roles.includes(role),page+" access for "+role);
