@@ -16,8 +16,8 @@ function classAssignments(classId){return assignments().filter(a=>a.classId===cl
 function teacherAssignments(teacherId){return assignments().filter(a=>a.teacherMembershipId===teacherId);}
 function fillEditorSelects(classId,teacherId){
  const classList=classes(),teacherList=teacherRows();
- let selectedClass=classId||$("sessionClass").value||$("matrixClass").value;
- let selectedTeacher=teacherId||$("sessionTeacher").value||$("matrixTeacher").value;
+ let selectedClass=classId||$("sessionClass").value||($("timetableView").value==="class"?$("matrixClass").value:"");
+ let selectedTeacher=teacherId||$("sessionTeacher").value||($("timetableView").value==="teacher"?$("matrixTeacher").value:"");
  const byClass=selectedClass?classAssignments(selectedClass):[];
  if(!selectedClass&&selectedTeacher){const ids=[...new Set(teacherAssignments(selectedTeacher).map(a=>a.classId))];fill("sessionClass",classList.filter(x=>ids.includes(x.classId)),"Choose class",x=>x.classId,x=>x.name,selectedClass);selectedClass=$("sessionClass").value;}
  else fill("sessionClass",classList,"Choose class",x=>x.classId,x=>x.name,selectedClass);
@@ -34,14 +34,14 @@ function renderBlockControls(){if(!structure)return;const opts=structure.periods
 function renderBlocks(){const host=$("blockList");host.replaceChildren();const rows=db.getState().academicBlocks||[];if(!rows.length){host.append(make("div","item muted","No examination or event blocks configured."));return;}rows.filter(x=>x.status==="active").forEach(b=>{const line=make("div","item",b.days.map(d=>days[d]).join(", ")+" · Period "+b.startPeriod+"–"+b.endPeriod+" · "+b.reason+(b.dateFrom?" · "+b.dateFrom+" to "+b.dateTo:" · recurring"));if(manager){const del=make("button","btn","Remove block");del.type="button";del.addEventListener("click",()=>run(()=>{db.removeAcademicBlock(b.blockId);renderBlocks();renderMatrix();}));line.append(del);}host.append(line);});}
 function renderLegend(){const host=$("subjectLegend");host.replaceChildren();db.subjects().filter(x=>x.status!=="inactive").forEach(s=>{const chip=make("span","",s.name);chip.style.background=subjectColor(s.subjectId);host.append(chip);});}
 function sessionPeriodRange(s){if(s.startPeriod&&s.endPeriod)return {start:Number(s.startPeriod),end:Number(s.endPeriod)};if(!structure)return null;const a=structure.periods.find(p=>p.periodType==="teaching"&&p.startTime===s.startTime),b=structure.periods.find(p=>p.periodType==="teaching"&&p.endTime===s.endTime);return a&&b?{start:a.periodNo,end:b.periodNo}:null;}
-function blockAt(day,period){const today=new Date().toISOString().slice(0,10);return (db.getState().academicBlocks||[]).find(b=>b.status==="active"&&b.days.includes(day)&&period>=b.startPeriod&&period<=b.endPeriod&&(!b.dateFrom||today>=b.dateFrom)&&(!b.dateTo||today<=b.dateTo));}
+function blockAt(day,period){const today=$("matrixAsOf").value||new Date().toISOString().slice(0,10);return (db.getState().academicBlocks||[]).find(b=>b.status==="active"&&b.days.includes(day)&&period>=b.startPeriod&&period<=b.endPeriod&&(!b.dateFrom||today>=b.dateFrom)&&(!b.dateTo||today<=b.dateTo));}
 function renderMatrix(){
  const host=$("timetableMatrix");host.replaceChildren();if(!structure){host.append(make("div","item","Institution structure not configured. Institution Admin should configure working days, daily periods and breaks below."));return;}
  const mode=$("timetableView").value,entity=mode==="class"?$("matrixClass").value:$("matrixTeacher").value;
  $("matrixClassField").hidden=mode!=="class";$("matrixTeacherField").hidden=mode!=="teacher";
- const visibleDays=structure.weekdays;
+ const visibleDays=structure.weekdays,asOf=$("matrixAsOf").value||new Date().toISOString().slice(0,10);
  if(!entity){host.append(make("div","item","Choose a class or faculty member to display the matrix."));return;}
- const sessions=db.listTimetable().filter(s=>(entity)&&(mode==="class"?s.classId===entity:s.teacherMembershipId===entity));
+ const sessions=db.listTimetable().filter(s=>(mode==="class"?s.classId===entity:s.teacherMembershipId===entity)&&(!s.effectiveFrom||asOf>=s.effectiveFrom)&&(!s.effectiveTo||asOf<=s.effectiveTo));
  const table=make("table","tm-matrix"),head=make("thead"),hr=make("tr");hr.append(make("th","","Period / Time"));visibleDays.forEach(d=>hr.append(make("th","",days[d])));head.append(hr);table.append(head);
  const body=make("tbody"),periods=structure.periods;
  const occupied=new Set();
@@ -118,7 +118,7 @@ function init(resolved){
  $("structurePanel").hidden=!manager;
  loadViewOptions();structure=db.getAcademicStructure();renderStructure();renderLegend();
  if(manager){$("saveStructure").addEventListener("click",()=>run(saveStructure));$("addBlock").addEventListener("click",()=>run(()=>{const daysSelected=[...$("blockDays").selectedOptions].map(x=>Number(x.value));db.addAcademicBlock({days:daysSelected,startPeriod:$("blockStartPeriod").value,endPeriod:$("blockEndPeriod").value,blockType:$("blockType").value,dateFrom:$("blockDateFrom").value,dateTo:$("blockDateTo").value,reason:$("blockReason").value});$("blockReason").value="";renderBlocks();}));$("saveSession").addEventListener("click",()=>run(()=>{if(!selectedCell)throw Error("Select an empty matrix cell first.");db.saveStructuredTimetableSlot({slotId:editingSlotId,dayOfWeek:selectedCell.day,startPeriod:selectedCell.period,endPeriod:selectedCell.period+Number($("sessionSpan").value)-1,classId:$("sessionClass").value,subjectId:$("sessionSubject").value,teacherMembershipId:$("sessionTeacher").value,room:$("sessionRoom").value,effectiveFrom:$("sessionEffectiveFrom").value,effectiveTo:$("sessionEffectiveTo").value,sessionType:$("sessionType").value});closeEditor();}));$("cancelSession").addEventListener("click",closeEditor);$("deactivateSession").addEventListener("click",()=>run(()=>{db.deactivateTimetableSlot(editingSlotId);closeEditor();}));$("sessionClass").addEventListener("change",assignmentsChanged);$("sessionTeacher").addEventListener("change",assignmentsChanged);$("sessionSpan").addEventListener("change",()=>{if(Number($("sessionSpan").value)>1)$("sessionType").value="lab";});}
- $("timetableView").addEventListener("change",()=>{loadViewOptions();renderMatrix();});$("matrixClass").addEventListener("change",renderMatrix);$("matrixTeacher").addEventListener("change",renderMatrix);
+ $("timetableView").addEventListener("change",()=>{loadViewOptions();renderMatrix();});$("matrixClass").addEventListener("change",renderMatrix);$("matrixTeacher").addEventListener("change",renderMatrix);$("matrixAsOf").addEventListener("change",renderMatrix);
  renderMatrix();status(manager?"Manage the institution timetable and structure.":"Read-only academic timetable view.");
 }
 if(window.ExamGuruAuthState)init(window.ExamGuruAuthState);else window.addEventListener("examguru-auth-state-ready",e=>init(e.detail),{once:true});
