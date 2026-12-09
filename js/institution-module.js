@@ -30,20 +30,7 @@ function refresh(){
  showList("departmentList",s.departments,x=>x.name+" · "+x.code+" · Classes in HOD scope: "+(x.classIds||[]).length+" · HOD: "+(x.hodMembershipId||"Not appointed"));
  showList("departmentMembers",db.departments().find(x=>x.departmentId===$("departmentSelect")?.value)?.memberIds?.map(id=>({id,hod:id===db.departments().find(x=>x.departmentId===$("departmentSelect").value)?.hodMembershipId}))||[],x=>x.id+(x.hod?" · HOD":""));
  showList("assignmentList",s.assignments,x=>x.teacherMembershipId+" → "+x.classId+" · "+x.subjectId);
- function showEnrolmentTable(rows,classes){
-  const el=$("enrolmentList");if(!el)return;el.replaceChildren();
-  const institutionId=db.currentInstitutionId(),users=iam.allUsers(),memberById=new Map(),classById=new Map((classes||[]).map(x=>[x.classId,x]));
-  users.forEach(user=>(user.roles||[]).filter(r=>r.role==="student"&&r.institutionId===institutionId).forEach(r=>memberById.set(r.membershipId,user)));
-  const addCell=(row,value)=>{const cell=document.createElement("td");cell.textContent=value;row.append(cell);};
-  if(!rows.length){const row=document.createElement("tr"),cell=document.createElement("td");cell.colSpan=6;cell.className="people-table-empty";cell.textContent="No student enrolments recorded yet.";row.append(cell);el.append(row);return;}
-  rows.forEach(enrolment=>{
-   const student=memberById.get(enrolment.studentMembershipId),cohort=classById.get(enrolment.classId),row=document.createElement("tr");
-   addCell(row,student?.displayName||"Student record");addCell(row,student?.username||"—");addCell(row,enrolment.studentMembershipId||"—");
-   addCell(row,(cohort?.name?cohort.name+" · ":"")+(enrolment.classId||"—"));addCell(row,enrolment.academicYear||"—");
-   const statusCell=document.createElement("td"),badge=document.createElement("span");badge.className="people-status-badge "+(enrolment.status==="inactive"?"is-inactive":"is-active");badge.textContent=enrolment.status==="inactive"?"Inactive":"Active";statusCell.append(badge);row.append(statusCell);el.append(row);
-  });
- }
- showEnrolmentTable(s.enrolments,s.classes);
+
  showList("guardianList",s.guardianLinks,x=>x.parentMembershipId+" → "+x.studentMembershipId+" · "+x.relationship);
  showList("branchAdminList",s.branchAdmins,x=>x.membershipId+" · "+x.branchId);
 }
