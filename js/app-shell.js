@@ -163,6 +163,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Institution content",group:"Institution",icon:"📥",href:"./institution-content.html",page:"institution-content.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"My teaching workspace",group:"Teaching",icon:"🧑‍🏫",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher"]},
     {label:"Timetable, leave & substitutions",group:"Teaching",icon:"🗓️",href:"./institution-academic-operations.html",page:"institution-academic-operations.html",auth:"institution",institutionRoles:["hod","teacher"]},
+    {label:"Timetable & workload (read only)",group:"Institution",icon:"🗓️",href:"./institution-academic-operations.html",page:"institution-academic-operations.html",auth:"institution",institutionRoles:["institution_viewer"]},
     {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["hod","teacher","institution_viewer"]},
     {label:"Institution overview (read only)",group:"Institution",icon:"👁️",href:"./institution-operations.html",page:"institution-operations.html",auth:"institution",institutionRoles:["institution_viewer"]},
     {label:"Release & maintenance",group:"Platform operations",icon:"⚙️",href:"./admin.html#tab-operations",page:"admin.html",hash:"#tab-operations",auth:"admin"}
