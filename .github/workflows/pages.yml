@@ -661,7 +661,7 @@ jobs:
             ['institution-academics.html','Class sections & learning cohorts'],
             ['institution-departments.html','Departments & HOD'],
             ['institution-assignments.html','Teaching assignments'],
-            ['institution-enrolments.html','Student enrolments']
+            ['institution-enrolments.html','Staff & family administration']
           ];
           for (const [file,heading] of institutionModules) {
             const page=fs.readFileSync('_site/'+file,'utf8');
