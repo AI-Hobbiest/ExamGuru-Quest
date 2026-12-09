@@ -234,7 +234,11 @@
     let primaryDepartment = state.departments.find(row => row.departmentId === primaryDepartmentId);
     const existingSupportTeacher = institutionTeachers(iam, institutionId).find(item =>
       item.membership.membershipId !== primaryDepartment.hodMembershipId &&
-      (primaryDepartment.memberIds || []).includes(item.membership.membershipId)
+      (primaryDepartment.memberIds || []).includes(item.membership.membershipId) &&
+      !(state.departments || []).some(department =>
+        department.departmentId !== primaryDepartmentId &&
+        (department.memberIds || []).includes(item.membership.membershipId)
+      )
     );
     const supportTeacher = existingSupportTeacher ||
       ensureSupportTeacher(iam, institutionId, classes[0].branchId, suffix);
