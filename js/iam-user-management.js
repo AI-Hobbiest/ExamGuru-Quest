@@ -74,7 +74,7 @@ function render(){
  $("iamDirectoryCount").textContent=String(total);
  $("iamDirectoryActiveCount").textContent=String(active);
  $("iamDirectoryResultCount").textContent="Showing "+filteredUsers.length+" of "+total+" account"+(total===1?"":"s");
- ["school_admin","platform_admin"].forEach(r=>{$("iamRoleSelect").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";$("iamInitialRole").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";$("iamTemplateRole").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";});
+ ["school_admin","platform_admin","principal"].forEach(r=>{$("iamRoleSelect").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";$("iamInitialRole").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";$("iamTemplateRole").querySelector('option[value="'+r+'"]').disabled=a!=="platform_admin";});
  if(a!=="platform_admin"){$("iamRoleSelect").value="teacher";$("iamInitialRole").value="teacher";$("iamInstitution").disabled=true;$("iamBulkDefaultInstitution").disabled=true;}else{$("iamInstitution").disabled=false;$("iamBulkDefaultInstitution").disabled=false;}
  roleVisibility();
 }
