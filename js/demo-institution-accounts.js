@@ -238,7 +238,7 @@
     const state0=data.getStateFor(institutionId);
     const subjects=[["Science","SCI"],["Mathematics","MAT"],["English","ENG"],["Social Science","SST"],["Hindi","HIN"]].map(([name,code])=>(state0.subjects||[]).find(x=>x.code===code&&x.status!=="inactive"));
     if(subjects.some(x=>!x))throw new Error("Demo academic subjects are incomplete. Create the institution sample data first.");
-    const classes=(state0.classes||[]).filter(x=>x.contentClassId==="10"&&x.status!=="inactive").sort((a,b)=>a.name.localeCompare(b.name));
+    const demoClassNames=new Set(["Class 10 · A","Class 10 · B","Class 10 · C","Class 10 · D","Class 10 · E"]);\n    const classes=(state0.classes||[]).filter(x=>x.contentClassId==="10"&&demoClassNames.has(x.name)&&x.status!=="inactive").sort((a,b)=>a.name.localeCompare(b.name));\n    if(classes.length!==5)throw new Error("The five Gaya College demo Class 10 sections are not ready for academic sample data.");
     if(!classes.length)throw new Error("Demo Class 10 groups are not available for academic sample data.");
     const scienceTeacher=iam.findUser("BhanuProf"),scienceMembership=membership(scienceTeacher,"teacher",institutionId);
     const teacherSpecs=[
