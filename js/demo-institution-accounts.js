@@ -232,11 +232,109 @@
       sessionStorage.removeItem("examguru_rbac_test_role_v1");
     } catch (_) {}
   }
+  function seedPhase2DemoData(tenant) {
+    const {iam,data,institution}=tenant,institutionId=institution.institutionId;
+    data.setInstitution(institutionId);
+    const state0=data.getStateFor(institutionId);
+    const subjects=[["Science","SCI"],["Mathematics","MAT"],["English","ENG"],["Social Science","SST"],["Hindi","HIN"]].map(([name,code])=>(state0.subjects||[]).find(x=>x.code===code&&x.status!=="inactive"));
+    if(subjects.some(x=>!x))throw new Error("Demo academic subjects are incomplete. Create the institution sample data first.");
+    const demoClassNames=new Set(["Class 10 · A","Class 10 · B","Class 10 · C","Class 10 · D","Class 10 · E"]);
+    const classes=(state0.classes||[]).filter(x=>x.contentClassId==="10"&&demoClassNames.has(x.name)&&x.status!=="inactive").sort((a,b)=>a.name.localeCompare(b.name));
+    if(classes.length!==5)throw new Error("The five Gaya College demo Class 10 sections are not ready for academic sample data.");
+    if(!classes.length)throw new Error("Demo Class 10 groups are not available for academic sample data.");
+    const scienceTeacher=iam.findUser("BhanuProf"),scienceMembership=membership(scienceTeacher,"teacher",institutionId);
+    const teacherSpecs=[
+      {name:"BhanuProf",display:"BhanuProf",code:"SCI",subjectIndex:0,existing:scienceTeacher},
+      {name:"GayaMathFaculty",display:"Gaya Maths Faculty",code:"MAT",subjectIndex:1},
+      {name:"GayaEnglishFaculty",display:"Gaya English Faculty",code:"ENG",subjectIndex:2},
+      {name:"GayaSocialFaculty",display:"Gaya Social Science Faculty",code:"SST",subjectIndex:3},
+      {name:"GayaHindiFaculty",display:"Gaya Hindi Faculty",code:"HIN",subjectIndex:4}
+    ];
+    const staff=teacherSpecs.map(spec=>{
+      const user=spec.existing||ensureUser(iam,{username:spec.name,displayName:spec.display,role:"teacher",institutionId,branchId:classes[0].branchId});
+      return {...spec,user,membership:membership(user,"teacher",institutionId)};
+    });
+    const extraScienceUser=ensureUser(iam,{username:"DemoScienceStaff",displayName:"Demo Science Staff",role:"teacher",institutionId,branchId:classes[0].branchId});
+    const extraScienceMembership=membership(extraScienceUser,"teacher",institutionId);
+    const departmentByCode={};
+    for(const spec of teacherSpecs){
+      let state=data.getStateFor(institutionId),department=(state.departments||[]).find(x=>x.code===spec.code&&x.status!=="inactive");
+      if(!department)department=data.createDepartment(spec.display.replace(" Faculty",""),spec.code);
+      state=data.getStateFor(institutionId);department=state.departments.find(x=>x.departmentId===department.departmentId);
+      if(!(department.memberIds||[]).includes(spec.membership.membershipId))data.addDepartmentMember(department.departmentId,spec.membership.membershipId);
+      state=data.getStateFor(institutionId);department=state.departments.find(x=>x.departmentId===department.departmentId);
+      if(!(department.classIds||[]).length||classes.some(cls=>!(department.classIds||[]).includes(cls.classId)))data.setDepartmentClasses(department.departmentId,classes.map(x=>x.classId));
+      if(spec.code!=="SCI"&&department.hodMembershipId!==spec.membership.membershipId)data.appointHod(department.departmentId,spec.membership.membershipId);
+      departmentByCode[spec.code]=department;
+    }
+    let scienceDepartment=departmentByCode.SCI,state=data.getStateFor(institutionId);
+    scienceDepartment=state.departments.find(x=>x.departmentId===scienceDepartment.departmentId);
+    if(!(scienceDepartment.memberIds||[]).includes(extraScienceMembership.membershipId))data.addDepartmentMember(scienceDepartment.departmentId,extraScienceMembership.membershipId);
+    if(scienceDepartment.hodMembershipId!==scienceMembership.membershipId)data.appointHod(scienceDepartment.departmentId,scienceMembership.membershipId);
+    const adminPrincipal=ensureUser(iam,{username:"Jayaprakashganathe@gmail.com",displayName:"Platform Admin",role:"principal",institutionId});
+    const principalMembership=membership(adminPrincipal,"principal",institutionId);
+    const currentAuth=window.ExamGuruAuthState;
+    if(!data.canManageAcademicOperations())throw new Error("Institution Admin access is required to seed the academic demo records.");
+    data.saveWorkloadPolicy({minWeeklyHours:2,maxWeeklyHours:12});
+    for(let classIndex=0;classIndex<classes.length;classIndex++){
+      const cls=classes[classIndex];
+      for(let subjectIndex=0;subjectIndex<subjects.length;subjectIndex++){
+        const spec=teacherSpecs[subjectIndex],teacher=staff[subjectIndex];
+        const assigned=spec.code==="SCI"?scienceMembership:teacher.membership;
+        let stateNow=data.getStateFor(institutionId);
+        if(!(stateNow.assignments||[]).some(x=>x.status!=="inactive"&&x.teacherMembershipId===assigned.membershipId&&x.classId===cls.classId&&x.subjectId===subjects[subjectIndex].subjectId)){
+          data.assignTeacher({teacherMembershipId:assigned.membershipId,classId:cls.classId,subjectId:subjects[subjectIndex].subjectId});
+        }
+        const dayOfWeek=classIndex+1,startPeriod=subjectIndex+1;
+        stateNow=data.getStateFor(institutionId);
+        const exists=(stateNow.timetable||[]).some(x=>x.status==="active"&&x.classId===cls.classId&&x.subjectId===subjects[subjectIndex].subjectId&&Number(x.dayOfWeek)===dayOfWeek&&Number(x.startPeriod)===startPeriod);
+        if(!exists)data.saveMatrixTimetableSlot({classId:cls.classId,teacherMembershipId:assigned.membershipId,subjectId:subjects[subjectIndex].subjectId,dayOfWeek,startPeriod,periodCount:1,sessionType:"theory",room:"Demo Classroom"});
+        const labHours=subjectIndex===0&&(classIndex===0||classIndex===classes.length-1)?1.5:0;
+        data.saveSubjectNorm({classId:cls.classId,subjectId:subjects[subjectIndex].subjectId,theoryHours:.75,labHours});
+      }
+    }
+    const labClasses=[classes[0],classes[classes.length-1]].filter(Boolean);
+    for(let i=0;i<labClasses.length;i++){
+      const cls=labClasses[i],startPeriod=1+(i*2),teacher=staff[0].membership;
+      const stateNow=data.getStateFor(institutionId);
+      const exists=(stateNow.timetable||[]).some(x=>x.status==="active"&&x.classId===cls.classId&&x.subjectId===subjects[0].subjectId&&Number(x.dayOfWeek)===6&&Number(x.startPeriod)===startPeriod&&x.sessionType==="lab");
+      if(!exists)data.saveMatrixTimetableSlot({classId:cls.classId,teacherMembershipId:teacher.membershipId,subjectId:subjects[0].subjectId,dayOfWeek:6,startPeriod,periodCount:2,sessionType:"lab",room:"Science Lab"});
+    }
+    for(const row of staff)data.saveFacultyWorkloadLimit({teacherMembershipId:row.membership.membershipId,minWeeklyHours:2,maxWeeklyHours:12});
+    const workflow=data.getLeaveWorkflow().map(x=>({...x,annualEntitlementDays:({casual:12,sick:10,annual:15,personal:3})[x.code]??x.annualEntitlementDays??null}));
+    data.saveLeaveWorkflow(workflow);
+    const originalAuth=window.ExamGuruAuthState;
+    const startDate=offset=>{const d=new Date();d.setDate(d.getDate()+offset);return d.toISOString().slice(0,10);};
+    const ensureLeave=(type,fromDate,toDate,reason)=>{
+      const existing=data.listFacultyLeave().find(x=>x.teacherMembershipId===extraScienceMembership.membershipId&&x.reason===reason);
+      if(existing)return existing;
+      window.ExamGuruAuthState={role:"institution",institutionRole:"teacher",institutionId,membershipId:extraScienceMembership.membershipId,teacherMembershipId:extraScienceMembership.membershipId,username:extraScienceUser.username,displayName:extraScienceUser.displayName,userId:extraScienceUser.userId};
+      return data.submitFacultyLeave({fromDate,toDate,leaveType:type,reason});
+    };
+    try{
+      ensureLeave("casual",startDate(7),startDate(7),"DEMO-SEED: Casual leave sample for HOD inbox");
+      const sick=ensureLeave("sick",startDate(14),startDate(15),"DEMO-SEED: Sick leave sample for Principal inbox");
+      const refreshed=data.listFacultyLeave().find(x=>x.requestId===sick.requestId)||sick;
+      const pendingStep=(refreshed.approvalSteps||[]).find(x=>x.step===refreshed.currentApprovalStep&&x.status==="pending");
+      if(refreshed.status==="pending"&&pendingStep?.role==="hod"){
+        window.ExamGuruAuthState={role:"institution",institutionRole:"hod",institutionId,membershipId:scienceMembership.membershipId,teacherMembershipId:scienceMembership.membershipId,departmentIds:[scienceDepartment.departmentId],username:scienceTeacher.username,displayName:scienceTeacher.displayName,userId:scienceTeacher.userId};
+        data.reviewFacultyLeave({requestId:refreshed.requestId,decision:"approved",reviewNote:"Demo HOD approval completed; awaiting Principal review."});
+      }
+    } finally {window.ExamGuruAuthState=originalAuth;}
+    const seededState=data.getStateFor(institutionId),timetableCount=(seededState.timetable||[]).filter(x=>x.status==="active").length,leaveCount=(seededState.leaveRequests||[]).length;
+    return {timetableSessions:timetableCount,facultyWithWorkload:staff.length,leaveRequests:leaveCount,principalUserId:adminPrincipal.userId,principalMembershipId};
+  }
+
   function seedSampleData() {
     const session = currentSession();
     if (!session || session.role !== "institution" || session.institutionRole !== "school_admin") throw new Error("Sign in as the Gaya College Institution Admin to create its demo data.");
     const tenant = ensureTenant(), {iam,data} = tenant, metaValue = tenant.meta;
-    if (metaValue.sampleDataCreated) return metaValue.summary;
+    if (metaValue.sampleDataCreated) {
+      const phase2=metaValue.phase2DemoDataSeeded?{timetableSessions:(data.getStateFor(tenant.institution.institutionId).timetable||[]).filter(x=>x.status==="active").length,facultyWithWorkload:data.workloadSnapshot().length,leaveRequests:data.listFacultyLeave().length,principalUserId:metaValue.ids?.principalUserId||"",principalMembershipId:metaValue.ids?.principalMembershipId||""}:seedPhase2DemoData(tenant);
+      const summary={...(metaValue.summary||{}),...phase2};
+      writeMeta({...metaValue,phase2DemoDataSeeded:true,phase2DemoDataSeededAt:new Date().toISOString(),summary,ids:{...metaValue.ids,principalUserId:phase2.principalUserId||metaValue.ids?.principalUserId,principalMembershipId:phase2.principalMembershipId||metaValue.ids?.principalMembershipId}});
+      return summary;
+    }
 
     const branchSpecs = [["Main Campus","MAIN"],["North Campus","NORTH"],["South Campus","SOUTH"],["East Campus","EAST"],["West Campus","WEST"]];
     const branches = branchSpecs.map(([name,code]) => findOrCreate(data.branches(), "code", code, () => data.createBranch(name,code)));
@@ -284,10 +382,11 @@
       }
     }
     state = data.getStateFor(tenant.institution.institutionId);
+    const phase2=seedPhase2DemoData(tenant);
     const activeStudents = iam.allUsers().filter(user => user.status !== "inactive" && (user.roles || []).some(row => row.role === "student" && row.institutionId === tenant.institution.institutionId));
-    const summary = {branches:branches.length,students:activeStudents.length,classes:classes.length,subjects:subjects.length,departments:(state.departments||[]).filter(x=>x.status!=="inactive").length};
+    const summary = {branches:branches.length,students:activeStudents.length,classes:classes.length,subjects:subjects.length,departments:(state.departments||[]).filter(x=>x.status!=="inactive").length,...phase2};
     if (summary.branches !== 5 || summary.students !== 200) throw new Error("Demo setup verification failed. Expected 5 branches and 200 students; found " + summary.branches + " branches and " + summary.students + " students.");
-    writeMeta({...metaValue,sampleDataCreated:true,sampleDataCreatedAt:new Date().toISOString(),summary,ids:{...metaValue.ids,branchIds:branches.map(row=>row.branchId),classIds:classes.map(row=>row.classId)}});
+    writeMeta({...metaValue,sampleDataCreated:true,sampleDataCreatedAt:new Date().toISOString(),phase2DemoDataSeeded:true,phase2DemoDataSeededAt:new Date().toISOString(),summary,ids:{...metaValue.ids,branchIds:branches.map(row=>row.branchId),classIds:classes.map(row=>row.classId),principalUserId:phase2.principalUserId,principalMembershipId:phase2.principalMembershipId}});
     return summary;
   }
   window.C10DemoAccountAuth = Object.freeze({login,currentSession,clearSession,ensureTenant,seedSampleData,meta});

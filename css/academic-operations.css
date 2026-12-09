@@ -1,6 +1,6 @@
 /* Udbhava Academic Operations: day-hour matrices, workload and approvals */
 .academic-shell{max-width:1500px;margin:0 auto;padding:24px 18px 70px}
-.academic-hero{border-radius:24px;padding:26px 28px;background:linear-gradient(125deg,#202a47,#344d67);color:#fff;margin-bottom:18px}
+.academic-hero{border-radius:24px;padding:26px 28px;background:linear-gradient(112deg,#eeebfa 0%,#fbfbfe 54%,#edf6ef 100%);color:#292d58;border:1px solid rgba(64,59,140,.13);box-shadow:0 12px 34px rgba(38,43,87,.07);margin-bottom:18px}.academic-hero .io-eyebrow{color:#6c6598!important}.academic-hero h1{color:#292d58}.academic-hero p{color:#626986}.academic-hero .academic-status{color:#53627b!important}
 .academic-hero h1{margin:0 0 8px;font-size:clamp(1.7rem,3vw,2.4rem)}
 .academic-hero p{margin:0;max-width:850px;color:#e1e9f1}
 .academic-status{margin-top:14px;font-size:.92rem;font-weight:650}
@@ -59,7 +59,7 @@
 .academic-dialog{width:min(760px,94vw);max-height:88vh;overflow:auto;border:0;border-radius:20px;padding:22px;box-shadow:0 24px 80px rgba(20,35,52,.28)}
 .academic-dialog::backdrop{background:rgba(20,34,50,.5);backdrop-filter:blur(3px)}
 .academic-dialog h2{margin:0 0 14px;color:#24364b}
-.academic-rule-row{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid #e7ebef}
+.academic-rule-row{display:grid;grid-template-columns:.75fr 1.25fr 1fr 1.1fr 1fr 1fr;gap:10px;align-items:end;padding:12px 0;border-bottom:1px solid #e7ebef}
 .academic-muted{color:#708094}
 .academic-link{font-weight:750;color:#365f87;text-decoration:none}
 .academic-status-cell{font-weight:800}
@@ -68,8 +68,18 @@
 body.eg-theme-dark .academic-panel{background:#2d3c4a;border-color:#506274;color:#edf2f6}
 body.eg-theme-dark .academic-panel h2{color:#f1f5f8}
 body.eg-theme-dark .academic-help,body.eg-theme-dark .academic-muted{color:#bdc9d4}
-body.eg-theme-dark .academic-nav a,body.eg-theme-dark .academic-toolbar select,body.eg-theme-dark .academic-form-grid select,body.eg-theme-dark .academic-form-grid input,body.eg-theme-dark .academic-panel input,body.eg-theme-dark .academic-panel select{background:#34475a;color:#f2f5f7;border-color:#647789}
+body.eg-theme-dark .academic-nav a,body.eg-theme-dark .academic-toolbar select,body.eg-theme-dark .academic-form-grid select,body.eg-theme-dark .academic-form-grid input,body.eg-theme-dark .academic-form-grid textarea,body.eg-theme-dark .academic-panel input,body.eg-theme-dark .academic-panel select,body.eg-theme-dark .academic-panel textarea{background:#34475a;color:#f2f5f7;border-color:#647789}
 body.eg-theme-dark .academic-matrix th{background:#34475a;color:#e7edf3;border-color:#536779}
 body.eg-theme-dark .academic-matrix td{background:#2d3c4a;border-color:#46596b}
 body.eg-theme-dark .academic-matrix td.period-label{background:#34475a;color:#cfdae4}
 body.eg-theme-dark .academic-metric{background:#35495c;border-color:#566b80}
+
+body.eg-theme-dark .academic-hero{background:linear-gradient(125deg,#303b59 0%,#35485a 58%,#2d4a43 100%);border-color:#506274;color:#f2f5f8}
+body.eg-theme-dark .academic-hero h1{color:#f2f5f8}
+body.eg-theme-dark .academic-hero p,body.eg-theme-dark .academic-hero .academic-status{color:#d3dde6!important}
+.my-space-shell .academic-summary{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.my-space-shell h3{margin:22px 0 10px;color:#344360;font-size:1rem}
+.my-space-shell .academic-table td{font-size:.86rem}
+@media(max-width:650px){.my-space-shell .academic-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.my-space-shell .academic-summary{grid-template-columns:1fr}}
+body.eg-theme-dark .my-space-shell h3{color:#edf2f6}

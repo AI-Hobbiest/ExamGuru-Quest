@@ -22,18 +22,19 @@
   `;
   function show(auth) {
     if (mounted || !auth || auth.demoAccountSession !== true || auth.role !== "institution" || auth.institutionRole !== "school_admin") return;
-    if (sessionStorage.getItem(dismissedKey) === "true") return;
     const meta = window.C10DemoAccountAuth?.meta?.();
-    if (meta?.sampleDataCreated) return;
+    const needsAcademicUpgrade=!!meta?.sampleDataCreated&&!meta?.phase2DemoDataSeeded;
+    if (sessionStorage.getItem(dismissedKey) === "true" && !needsAcademicUpgrade) return;
+    if (meta?.sampleDataCreated && meta?.phase2DemoDataSeeded) return;
     mounted = true;
     const css = document.createElement("style"); css.textContent = style; document.head.append(css);
     const backdrop = document.createElement("div"); backdrop.className = "gaya-demo-backdrop";
     const card = document.createElement("section"); card.className = "gaya-demo-card"; card.setAttribute("role","dialog"); card.setAttribute("aria-modal","true");
     const expiry = new Date(auth.demoExpiresAt).toLocaleString();
     card.innerHTML = `
-      <span class="gaya-demo-kicker">First-login setup · Gaya College</span>
+      <span class="gaya-demo-kicker">${meta?.sampleDataCreated ? "Academic demo upgrade · Gaya College" : "First-login setup · Gaya College"}</span>
       <h2>Welcome to your demo institution</h2>
-      <p>Your Gaya College workspace is ready. Create a realistic sample campus now so you can explore institution operations, teaching and student experiences.</p>
+      <p>Your Gaya College workspace is ready. ${meta?.sampleDataCreated ? "Your original campus and student sample already exists. Add the new timetable, workload, leave and Principal testing records to this browser." : "Create a realistic sample campus now so you can explore institution operations, teaching and student experiences."}</p>
       <div class="gaya-demo-stats">
         <div class="gaya-demo-stat"><b>5</b><span>Branches / campuses</span></div>
         <div class="gaya-demo-stat"><b>200</b><span>Student profiles</span></div>
@@ -41,7 +42,7 @@
       </div>
       <div class="gaya-demo-note">All sample records are saved only in this browser. No real student data is used. Your demo login expires on <strong>${expiry}</strong>.</div>
       <div class="gaya-demo-actions">
-        <button class="gaya-demo-primary" id="gayaCreateDemoData" type="button">Create demo data</button>
+        <button class="gaya-demo-primary" id="gayaCreateDemoData" type="button">${meta?.sampleDataCreated ? "Add academic demo data" : "Create demo data"}</button>
         <button class="gaya-demo-secondary" id="gayaSkipDemoData" type="button">Not now</button>
       </div>
       <div class="gaya-demo-status" id="gayaDemoStatus" role="status">This setup can be completed once for this browser.</div>
@@ -53,7 +54,7 @@
     });
     create.addEventListener("click", () => {
       create.disabled = true; card.querySelector("#gayaSkipDemoData").disabled = true;
-      create.textContent = "Preparing sample records…"; status.textContent = "Creating branches, Class 10 sections, student profiles and Science department assignments.";
+      create.textContent = "Preparing sample records…"; status.textContent = "Creating institution sample records, timetable sessions, workload targets, leave requests and Principal access.";
       try {
         const summary = window.C10DemoAccountAuth.seedSampleData();
         card.innerHTML = `
@@ -64,8 +65,10 @@
             <div class="gaya-demo-stat"><b>${summary.branches}</b><span>Branches</span></div>
             <div class="gaya-demo-stat"><b>${summary.students}</b><span>Students</span></div>
             <div class="gaya-demo-stat"><b>${summary.classes}</b><span>Class 10 sections</span></div>
+            <div class="gaya-demo-stat"><b>${summary.timetableSessions||0}</b><span>Timetable sessions</span></div>
+            <div class="gaya-demo-stat"><b>${summary.leaveRequests||0}</b><span>Leave samples</span></div>
           </div>
-          <div class="gaya-demo-note">Class 10 curriculum access is enabled. BhanuProf is assigned as Science HOD and Teacher. Sample data remains on this device.</div>
+          <div class="gaya-demo-note">Class 10 curriculum access is enabled. Demo data now includes a class/teacher timetable, workload targets, leave requests at HOD and Principal stages, and a Principal membership for your Platform Admin profile in this demo institution. Sample records remain in this browser only.</div>
           <div class="gaya-demo-actions"><button class="gaya-demo-primary" id="gayaOpenWorkspace" type="button">Open Gaya College</button></div>
         `;
         card.querySelector("#gayaOpenWorkspace").addEventListener("click", () => { sessionStorage.removeItem(dismissedKey); location.reload(); });

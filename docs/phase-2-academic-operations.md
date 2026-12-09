@@ -111,3 +111,17 @@ Use synthetic/test records until authenticated backend persistence and server-si
 - substitute eligibility, duplicate prevention and faculty/Admin permissions.
 
 Existing route, navigation, application shell, Pages assembly and broader regression tests remain part of CI.
+
+## Personal workspace and leave balances
+
+The Teacher Workspace is presented as **My Space** for Teacher and HOD memberships. It brings together the individual's weekly timetable, scheduled teaching hours and workload status, leave request form/history, configured leave balance and assigned cover duties. It does not expose payslips, payroll or financial records.
+
+Institution Admin configures an annual entitlement in days for each leave category. Approved leave is deducted using the institution's configured working days. The admin can record an individual staff balance adjustment for opening balances, carry-forward corrections or approved exceptions; each adjustment stores the staff member, leave category, signed day delta, reason, actor and timestamp. Staff can view but cannot edit their own balance.
+
+Entitlement values included in the Gaya demo are illustrative sample policy values only. Institutions must replace them with their own approved HR policy; they are not statutory, university, CBSE, UGC or AICTE recommendations.
+
+## Demo data and approvals indicator
+
+The first-time Gaya demo setup also seeds realistic class/teacher timetable sessions, theory/lab norms, faculty workload targets, sample leave requests at HOD and Principal approval stages, and an institution-scoped Principal membership on the Platform Admin's local identity. Existing browsers with the earlier campus/student sample receive an Academic Demo Upgrade rather than being skipped by the original one-time setup flag. Demo seeding is idempotent.
+
+The persistent Udbhava header displays a bell and pending-item count for Institution Admin, HOD and Principal roles. Selecting it opens the Leave approval inbox. The count is scoped to the active institution and role's approval responsibility; self-approval is excluded.

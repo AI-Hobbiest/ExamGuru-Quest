@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id),days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
 let auth=null,db=null,iam=null;
 const manager=()=>db?.canManageAcademicOperations(),role=()=>auth?.role==="admin"?"platform_admin":auth?.institutionRole||"";
-const status=(msg,bad=false)=>{const e=$("workloadStatus");if(e){e.textContent=msg;e.style.color=bad?"#ffd9d6":"#e1e9f1";}};
+const status=(msg,bad=false)=>{const e=$("workloadStatus");if(e){e.textContent=msg;e.style.color=bad?"#a54e4b":"#53627b";}};
 const el=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x;};
 function fill(id,rows,placeholder,value,label){const s=$(id);if(!s)return;const prior=s.value;s.replaceChildren();const o=el("option","",placeholder);o.value="";s.append(o);rows.forEach(x=>{const y=el("option","",label(x));y.value=value(x);s.append(y);});if(rows.some(x=>String(value(x))===prior))s.value=prior;}
 function scopedClasses(){let rows=db.classes().filter(x=>x.status!=="inactive");if(role()==="teacher"){const assigned=new Set((db.getState().assignments||[]).filter(a=>a.status!=="inactive"&&a.teacherMembershipId===String(auth.teacherMembershipId||auth.membershipId||"")).map(a=>a.classId));rows=rows.filter(x=>assigned.has(x.classId));}if(role()==="hod"){const s=db.getState(),ids=new Set((s.departments||[]).filter(d=>d.status!=="inactive"&&(d.hodMembershipId===auth.membershipId||(auth.departmentIds||[]).includes(d.departmentId))).flatMap(d=>d.classIds||[]));rows=rows.filter(x=>ids.has(x.classId));}return rows;}

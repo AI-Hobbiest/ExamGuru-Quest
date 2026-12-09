@@ -17,8 +17,8 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     :new URL("./",location.href);
   /* Cache-bust shared shell CSS so workspace-switcher styles reach every portal page. */
   const shellCss=document.querySelector('link[href*="css/app-shell.css"]');
-  if(shellCss)shellCss.href="./css/app-shell.css?v=20261203-udbhava-signature-v1";
-  else{const shellLink=document.createElement("link");shellLink.rel="stylesheet";shellLink.href="./css/app-shell.css?v=20261119-iam-v1";document.head.appendChild(shellLink);}
+  if(shellCss)shellCss.href="./css/app-shell.css?v=20261209-approval-inbox-v1";
+  else{const shellLink=document.createElement("link");shellLink.rel="stylesheet";shellLink.href="./css/app-shell.css?v=20261209-approval-inbox-v1";document.head.appendChild(shellLink);}
   /* Retire the old lavender theme layers from static page heads. */
   document.querySelectorAll('link[rel="stylesheet"]').forEach(link=>{
     const href=link.getAttribute("href")||"";
@@ -170,7 +170,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Student & Staff Directory",group:"People & enrolments",icon:"🗂️",href:"./institution-people.html",page:"institution-people.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"User Management",group:"Institution",icon:"👥",href:"./user-management.html",page:"user-management.html",auth:"institution",institutionRoles:["school_admin"]},
     {label:"Institution content",group:"Institution",icon:"📥",href:"./institution-content.html",page:"institution-content.html",auth:"institution",institutionRoles:["school_admin"]},
-    {label:"My teaching workspace",group:"Teaching",icon:"🧑‍🏫",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher"]},
+    {label:"My Space",group:"Personal",icon:"🏠",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher","hod"]},
     {label:"Timetable & structure",group:"Academic administration",icon:"🗓️",href:"./institution-timetable.html",page:"institution-timetable.html",auth:"institution",institutionRoles:["hod","teacher"]},
     {label:"Workload & norms",group:"Academic administration",icon:"📊",href:"./institution-workload.html",page:"institution-workload.html",auth:"institution",institutionRoles:["hod"]},
     {label:"Leave & substitution",group:"Academic administration",icon:"📝",href:"./institution-leave.html",page:"institution-leave.html",auth:"institution",institutionRoles:["hod","teacher"]},
@@ -223,6 +223,28 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       const value=JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");
       return value&&typeof value.username==="string"?{...value,username:value.username,role:value.role==="parent"?"parent":"student",classId:String(value.contentClassId||value.classId||"")}:null;
     }catch(_){return null;}
+  }
+  function countPendingAcademicApprovals(auth){
+    if(!auth||auth.role!=="institution"||!["school_admin","principal","hod"].includes(auth.institutionRole))return 0;
+    try{
+      const institutionId=String(auth.institutionId||sessionStorage.getItem("examguru_active_institution_v1")||"");
+      const data=JSON.parse(browserStorage.getItem("examguru_institution_data_v1")||"null"),state=data?.institutions?.[institutionId];
+      if(!state)return 0;
+      const iam=JSON.parse(browserStorage.getItem("examguru_iam_local_v1")||"null"),users=iam?.users||[];
+      const membershipId=String(auth.teacherMembershipId||auth.membershipId||""),user=users.find(x=>x.userId===auth.userId||String(x.username||"").toLowerCase()===String(auth.username||"").toLowerCase());
+      const departments=state.departments||[],requests=state.leaveRequests||[];
+      return requests.filter(request=>{
+        if(request.status!=="pending")return false;
+        const step=(request.approvalSteps||[]).find(x=>Number(x.step)===Number(request.currentApprovalStep)&&x.status==="pending");
+        if(!step)return false;
+        const requester=users.find(x=>(x.roles||[]).some(r=>r.role==="teacher"&&r.institutionId===institutionId&&r.membershipId===request.teacherMembershipId));
+        const self=request.teacherMembershipId===membershipId||(user&&requester&&user.userId===requester.userId);
+        if(self)return false;
+        if(auth.institutionRole==="school_admin")return true;
+        if(auth.institutionRole==="principal")return step.role==="principal";
+        return step.role==="hod"&&departments.some(d=>d.status!=="inactive"&&d.departmentId===request.departmentId&&d.hodMembershipId===membershipId);
+      }).length;
+    }catch(_){return 0;}
   }
   async function authState(){
     try{
@@ -602,7 +624,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     themeToggle.id="c10ThemeToggle";themeToggle.type="button";
     updateThemeButton(themeToggle,document.body.classList.contains("eg-theme-dark"));
     themeToggle.addEventListener("click",()=>applyTheme(document.body.classList.contains("eg-theme-dark")?"light":"dark"));
-    mobileBar.append(toggle,mobileBrand,mobileCopy);if(mobileBar._workspaceSwitcher){mobileBar.appendChild(mobileBar._workspaceSwitcher);mobileBar.classList.add("has-workspace-switcher");}mobileBar.append(themeToggle);
+    mobileBar.append(toggle,mobileBrand,mobileCopy);if(mobileBar._workspaceSwitcher){mobileBar.appendChild(mobileBar._workspaceSwitcher);mobileBar.classList.add("has-workspace-switcher");}const approvalCount=countPendingAcademicApprovals(auth);if(approvalCount>0||auth.role==="institution"&&["school_admin","principal","hod"].includes(auth.institutionRole)){const approvalButton=node("button","c10-approval-action","🔔");approvalButton.type="button";approvalButton.id="c10ApprovalInbox";const approvalNumber=node("span","c10-approval-count",String(approvalCount));approvalNumber.hidden=approvalCount===0;approvalButton.append(approvalNumber);approvalButton.setAttribute("aria-label",approvalCount+" pending approvals");approvalButton.title=approvalCount+" pending approvals";approvalButton.addEventListener("click",()=>{location.href="./institution-leave.html#approvalPanel";});mobileBar.appendChild(approvalButton);window.addEventListener("udbhava-approvals-updated",()=>{const next=countPendingAcademicApprovals(auth),countNode=approvalButton.querySelector(".c10-approval-count");countNode.textContent=String(next);countNode.hidden=next===0;approvalButton.setAttribute("aria-label",next+" pending approvals");approvalButton.title=next+" pending approvals";});}mobileBar.append(themeToggle);
     if(auth.role!=="guest"){
       const isPreviewSession=auth.localTestMode&&auth.role!=="admin";
       const logout=node("button","c10-header-signout",isPreviewSession?"↩ Exit preview":"↪ Sign out");
