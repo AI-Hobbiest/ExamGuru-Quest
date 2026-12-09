@@ -1,14 +1,17 @@
 "use strict";
 const assert=require("node:assert/strict");
 const access=require("../js/route-access.js");
-const auth=role=>role==="platform_admin"?{role:"admin"}:role==="school_admin"||role==="teacher"||role==="hod"||role==="institution_viewer"?{role:"institution",institutionRole:role}:{role};
+const auth=role=>role==="platform_admin"?{role:"admin"}:role==="school_admin"||role==="teacher"||role==="hod"||role==="institution_viewer"||role==="principal"?{role:"institution",institutionRole:role}:{role};
 const can=(page,role,search="")=>access.evaluate(page,auth(role),search).allowed;
 const pages=Object.keys(access.routeRules);
-assert.equal(pages.length,37,"every integrated Udbhava route is explicitly classified");
+assert.equal(pages.length,40,"every integrated Udbhava route is explicitly classified");
 assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Student & Staff Directory is available to institution staff roles except Student and Parent");
 assert.deepEqual(access.routeRules["institution-academic-operations.html"],["platform_admin","school_admin","hod","teacher","institution_viewer"],"Academic Operations is available to institution management and teaching roles, but not learners or parents");
+assert.deepEqual(access.routeRules["institution-timetable.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Timetable is visible to institutional management and teaching roles");
+assert.deepEqual(access.routeRules["institution-workload.html"],["platform_admin","school_admin","principal","hod","institution_viewer"],"Workload and norms are visible to management, Principal, HOD and Institution Viewer");
+assert.deepEqual(access.routeRules["institution-leave.html"],["platform_admin","school_admin","principal","hod","teacher"],"Leave management is limited to approvers and faculty applicants");
 for(const [page,roles] of Object.entries(access.routeRules)){
-  for(const role of ["guest","platform_admin","school_admin","hod","teacher","parent","student","institution_viewer"])
+  for(const role of ["guest","platform_admin","school_admin","principal","hod","teacher","parent","student","institution_viewer"])
     assert.equal(can(page,role,page==="study.html"?"?childId=CHILD-1":""),roles.includes(role),page+" access for "+role);
 }
 assert.equal(access.evaluate("not-a-real-page.html",auth("teacher")).allowed,false,"unknown routes fail closed");
@@ -17,6 +20,7 @@ assert.equal(access.evaluate("study.html",auth("parent"),"?childId=CHILD-1").all
 assert.equal(access.evaluate("assigned-paper.html",{role:"student",localTestMode:true}).allowed,false,"local Student Preview cannot enter an assigned-paper page that requires a real StudentAuth session");
 assert.equal(access.evaluate("assigned-test.html",{role:"student",localTestMode:true}).allowed,false,"local Student Preview cannot enter an assigned-test page that requires a real StudentAuth session");
 assert.equal(access.landingFor(auth("teacher")),"./teacher-workspace.html","Teacher denied routes return to Teacher Workspace");
+assert.equal(access.landingFor(auth("principal")),"./institution-operations.html","Principal returns to Institution Operations");
 assert.equal(access.landingFor(auth("hod")),"./institution-operations.html","HOD denied routes return to scoped Institution Operations");
 assert.equal(access.landingFor(auth("parent")),"./parent.html","Parent denied routes return to Family Dashboard");
 assert.equal(access.landingFor(auth("student")),"./dashboard.html","Student denied routes return to Learning Dashboard");
