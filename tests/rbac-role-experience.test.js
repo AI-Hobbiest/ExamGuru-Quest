@@ -16,6 +16,10 @@ assert.equal(model.roles.hod.nav.some(x=>x[1]==="./teacher-workspace.html"),true
 assert.equal(model.roles.parent.nav.some(x=>x[1]==="./parent.html"),true);
 assert.equal(model.roles.student.nav.some(x=>x[1]==="./dashboard.html"),true);
 assert.equal(model.roles.institution_viewer.nav.length>0,true);
+assert.equal(model.roles.school_admin.nav.some(x=>x[1]==="./institution-timetable.html"),true);
+assert.equal(model.roles.hod.nav.some(x=>x[1]==="./institution-workload.html"),true);
+assert.equal(model.roles.teacher.nav.some(x=>x[1]==="./institution-leave.html"),true);
+assert.equal(model.roles.institution_viewer.nav.some(x=>x[1]==="./institution-workload.html"),true);
 const platformRoles=model.capabilities.find(x=>x[0]==="Manage platform roles")[1];
 assert.deepEqual(Array.from(platformRoles),["yes","no","no","no","no","no","no","no"]);
 const learnerProgress=model.capabilities.find(x=>x[0]==="View learner progress")[1];
