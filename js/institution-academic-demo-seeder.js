@@ -132,29 +132,6 @@
     return { fromDate: from.toISOString().slice(0, 10), toDate: cursor.toISOString().slice(0, 10) };
   }
 
-  function ensureLeaveRequest(data, teacherMembershipId, leaveType, range, reason) {
-    const current = data.listFacultyLeave();
-    const sample = current.find(request =>
-      request.teacherMembershipId === teacherMembershipId &&
-      String(request.reason || "").startsWith("DEMO-SEED:") &&
-      request.status === "pending" &&
-      (request.approvalSteps || []).some(step => step.status === "pending" && step.role === leaveType.sampleStage)
-    );
-    if (sample) return sample;
-
-    const existing = current.find(request =>
-      request.teacherMembershipId === teacherMembershipId &&
-      request.reason === reason
-    );
-    if (existing) return existing;
-    return data.submitFacultyLeave({
-      fromDate: range.fromDate,
-      toDate: range.toDate,
-      leaveType: leaveType.code,
-      reason
-    });
-  }
-
   function seedAcademicDemoData(tenant) {
     if (!tenant || !tenant.iam || !tenant.data || !tenant.institution) {
       throw new Error("The active institution services are not available for academic demo setup.");
