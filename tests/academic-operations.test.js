@@ -41,7 +41,7 @@ assert.equal(slot.status,"active");
 assert.equal(db.listTimetable().length,1);
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/teacher already has/i,"teacher overlap is rejected");
 assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:1,startTime:"08:30",endTime:"09:15",room:"R-102"}),/class already has/i,"class overlap is rejected");
-assert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startTime:"08:00",endTime:"08:45"}),/teacher must have an active assignment/i,"teacher cannot be scheduled for an unassigned class-subject pair");
+const otherSubject=db.createSubject("English","ENG");\nconst classB=db.createClass({name:"Grade 10 B",branchId:branch.branchId,gradeId:grade.gradeId,subjectIds:[otherSubject.subjectId],academicYear:"2026-27"});\nassert.throws(()=>db.saveTimetableSlot({teacherMembershipId:"MEM-T1",classId:classB.classId,subjectId:otherSubject.subjectId,dayOfWeek:2,startTime:"08:00",endTime:"08:45"}),/teacher must have an active assignment/i,"teacher cannot be scheduled for an unassigned class-subject pair");
 
 db.saveWorkloadLimit({teacherMembershipId:"MEM-T1",maxWeeklySlots:1});
 assert.equal(db.workloadSnapshot().find(x=>x.teacherMembershipId==="MEM-T1").status,"within-limit");
