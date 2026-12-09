@@ -4,7 +4,7 @@
  const isManager=()=>db?.canManageAcademicOperations();
  const teacherId=()=>String(auth?.teacherMembershipId||auth?.membershipId||"");
  const people=()=>iam.allUsers();
- const teachers=()=>people().filter(u=>u.status==="active").flatMap(u=>(u.roles||[]).filter(r=>r.role==="teacher"&&r.institutionId===db.currentInstitutionId()).map(r=>({user:u,membership:r})));
+ const teachers=()=>people().filter(u=>u.status==="active").flatMap(u=>(u.roles||[]).filter(r=>r.role==="teacher"&&r.institutionId===db.currentInstitutionId()&&r.status!=="inactive").map(r=>({user:u,membership:r})));
  const teacherName=id=>{const row=teachers().find(x=>x.membership.membershipId===id);return row?(row.user.displayName||row.user.name||row.user.username||row.user.userId):String(id||"Unknown faculty");};
  const clsName=id=>db.classes().find(x=>x.classId===id)?.name||id;
  const subName=id=>db.subjects().find(x=>x.subjectId===id)?.name||id;
