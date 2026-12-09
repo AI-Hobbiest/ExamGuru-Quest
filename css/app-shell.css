@@ -141,3 +141,12 @@ body.c10-shell-ready{padding-top:64px}
 body.eg-theme-dark.c10-shell-ready .c10-role-switcher{background:#354D61;color:#E8EEF4;border-color:#526578}
 @media(max-width:700px){.c10-role-switcher{max-width:145px;min-width:112px;padding:6px 22px 6px 8px;font-size:.7rem}}
 @media(max-width:380px){.c10-role-switcher{max-width:120px;min-width:100px}}
+
+/* Role-aware approval bell in the persistent Udbhava header. */
+.c10-approval-action{position:relative;flex:none;display:inline-grid;place-items:center;width:42px;height:40px;border:1px solid rgba(64,59,140,.2);border-radius:12px;background:rgba(255,255,255,.82);color:#403b8c;font:inherit;font-size:1.1rem;cursor:pointer}
+.c10-approval-action:hover,.c10-approval-action:focus-visible{background:#fff;border-color:rgba(64,59,140,.42);outline:none}
+.c10-approval-count{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;display:grid;place-items:center;border-radius:999px;border:2px solid #f8f7fc;background:#b64e58;color:#fff;font-size:.65rem;font-weight:900;line-height:1}
+.c10-approval-count[hidden]{display:none!important}
+body.eg-theme-dark.c10-shell-ready .c10-approval-action{background:#354D61;color:#eef2f8;border-color:#526578}
+body.eg-theme-dark.c10-shell-ready .c10-approval-count{border-color:#354D61}
+@media(max-width:700px){.c10-approval-action{width:36px;height:36px;border-radius:10px;font-size:1rem}}
