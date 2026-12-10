@@ -225,7 +225,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
         institutionAdmin:{userId:adminUser.userId,username:adminUser.username,displayName:adminUser.displayName,membershipId:adminMembership,role:"school_admin"},
         hod:{userId:hodUsers[0].userId,username:hodUsers[0].username,displayName:hodUsers[0].displayName,membershipId:hodMemberships[0],role:"teacher"},
         teacher:{userId:teacherUsers[0][0][0].userId,username:teacherUsers[0][0][0].username,displayName:teacherUsers[0][0][0].displayName,membershipId:teacherMemberships[0][0][0],role:"teacher"},
-        teachers:teacherUsers.flat(2).map((user,index)=>({userId:user.userId,username:user.username,displayName:user.displayName,membershipId:user.roles.find(role=>role.role==="teacher").membershipId,department:departmentNames[Math.floor(index/15)%2],branchId:branches[Math.floor(index/6)].branchId,role:"teacher"})),
+        teachers:teacherUsers.flat(2).map((user,index)=>({userId:user.userId,username:user.username,displayName:user.displayName,membershipId:user.roles.find(role=>role.role==="teacher").membershipId,department:departmentNames[Math.floor(index%6/3)],branchId:branches[Math.floor(index/6)].branchId,role:"teacher"})),
         hods:hodUsers.map((user,index)=>({userId:user.userId,username:user.username,displayName:user.displayName,membershipId:hodMemberships[index],department:departmentNames[index%2],branchId:branches[Math.floor(index/2)].branchId,role:"teacher"})),
         nonTeachingStaff:nonTeachingUsers.map((user,index)=>({userId:user.userId,username:user.username,displayName:user.displayName,membershipId:nonTeachingMemberships[index],department:departmentNames[index%2],branchId:branches[Math.floor(index/2)].branchId,role:"institution_viewer"})),
         institutionViewer:{userId:viewerUser.userId,username:viewerUser.username,displayName:viewerUser.displayName,membershipId:viewerUser.roles.find(role=>role.role==="institution_viewer").membershipId,role:"institution_viewer"},
@@ -337,7 +337,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       try {
         const result = create({source:"platform-admin",institutionName:backdrop.querySelector("#egDemoInstitutionName").value,includeStudentActivity:backdrop.querySelector("#egDemoActivity").checked});
         status.className = "status ok";
-        status.textContent = "Your demo workspace is ready: "+result.counts.branches+" branches, "+result.counts.students+" students, "+result.counts.teachers+" teaching staff, "+result.counts.hods+" HODs, "+result.counts.nonTeachingStaff+" non-teaching staff, "+result.counts.parents+" parents, "+result.counts.classes+" classes and "+result.counts.studentAttempts+" completed student tests.";
+        status.textContent = "Your demo workspace is ready: "+result.counts.branches+" campuses, "+result.counts.students+" students, "+result.counts.teachers+" teaching staff, "+result.counts.hods+" HODs, "+result.counts.nonTeachingStaff+" non-teaching staff, "+result.counts.timetableSessions+" timetable sessions, "+result.counts.workloadProfiles+" workload profiles, "+result.counts.leaveRequests+" leave requests and "+result.counts.studentAttempts+" completed student tests.";
         ready = true;
         createButton.textContent = "Open demo workspaces";
         createButton.disabled = false;
