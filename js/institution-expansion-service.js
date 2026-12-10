@@ -386,7 +386,7 @@
     }
     function issueLibraryItem(input) {
       const data = input || {}, itemId = text(data.itemId), borrowerMembershipId = text(data.borrowerMembershipId);
-      requireRole(["school_admin", "principal", "teacher", "student"]);
+      requireRole(["school_admin", "principal", "hod", "teacher", "student"]);
       if (role === "student" && actor.membershipId && actor.membershipId !== borrowerMembershipId) throw new Error("Students can issue items only against their own membership.");
       const state = read(), item = state.libraryItems.find(row => row.itemId === itemId && row.status === "active");
       if (!item) throw new Error("Choose an active library item.");
@@ -404,7 +404,7 @@
       return clone(row);
     }
     function returnLibraryItem(loanId) {
-      requireRole(["school_admin", "principal", "teacher"]);
+      requireRole(["school_admin", "principal", "hod", "teacher"]);
       const state = read(), row = state.libraryLoans.find(item => item.loanId === text(loanId) && item.status === "issued");
       if (!row) throw new Error("An active library loan was not found.");
       row.status = "returned"; row.returnedAt = now(); row.updatedAt = now();
