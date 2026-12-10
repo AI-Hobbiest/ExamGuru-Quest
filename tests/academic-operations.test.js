@@ -31,6 +31,10 @@ const subject=db.createSubject("Mathematics","MATH");
 const classA=db.createClass({name:"Grade 10 A",branchId:branch.branchId,gradeId:grade.gradeId,subjectIds:[subject.subjectId],academicYear:"2026-27"});
 db.assignTeacher({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId});
 db.assignTeacher({teacherMembershipId:"MEM-T2",classId:classA.classId,subjectId:subject.subjectId});
+const branchB=db.createBranch("North Campus","NORTH");
+const classB=db.createClass({name:"Grade 10 B",branchId:branchB.branchId,gradeId:grade.gradeId,subjectIds:[subject.subjectId],academicYear:"2026-27"});
+assert.throws(()=>db.assignTeacher({teacherMembershipId:"MEM-T1",classId:classB.classId,subjectId:subject.subjectId}),/different campus/i,"a teacher cannot be assigned to a second campus");
+assert.throws(()=>db.assignTeacher({teacherMembershipId:"MEM-T2",classId:classB.classId,subjectId:subject.subjectId}),/different campus/i,"another teacher also remains restricted to their assigned campus");
 
 db.saveAcademicStructure({workingDays:[1,2,3,4,5],startTime:"08:00",periodCount:8,periodMinutes:45,breakAfterPeriod:4,breakMinutes:30,labBlockSizes:[2,3]});
 assert.equal(db.getLeaveWorkflow().find(x=>x.code==="casual").secondApprover,"","CL has one HOD approval by default");
