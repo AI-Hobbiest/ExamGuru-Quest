@@ -176,7 +176,7 @@ async function run() {
   assert.equal(student.listAnnouncements()[0].communicationId, announcement.communicationId);
   assert.equal(student.listAnnouncements().some(row => row.title === "Staff meeting"), false);
   assert.equal(student.listAnnouncements().some(row => row.audience === "staff"), false);
-  assert.throws(() => student.markAnnouncementRead(announcement.communicationId, "MEM-OTHER"), /own membership/);
+  assert.throws(() => student.markAnnouncementRead(announcement.communicationId, "MEM-TEACHER"), /own membership/);
   const read = student.markAnnouncementRead(announcement.communicationId, "MEM-STUDENT");
   assert.equal(read.membershipId, "MEM-STUDENT");
   assert.equal(student.markAnnouncementRead(announcement.communicationId, "MEM-STUDENT").readId, read.readId);
