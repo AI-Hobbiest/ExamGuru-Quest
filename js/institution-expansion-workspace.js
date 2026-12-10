@@ -39,11 +39,12 @@
         field.value = institutionId || preferred;
         institutionId = field.value;
         field.hidden = false;
-        field.addEventListener("change", () => {
+        if (field.dataset.expansionBound !== "1") field.addEventListener("change", () => {
           institutionId = field.value;
           try { institutionDb()?.setInstitution(institutionId); } catch (_) {}
           initialiseWorkspace();
         });
+        field.dataset.expansionBound = "1";
       }
     } else if (auth.role === "institution") {
       institutionId = text(auth.institutionId);
@@ -111,6 +112,8 @@
   }
   function setForm(id, fn) {
     const form = $(id); if (!form) return;
+    if (form.dataset.expansionBound === "1") return;
+    form.dataset.expansionBound = "1";
     form.addEventListener("submit", event => {
       event.preventDefault();
       try { fn(new FormData(form)); form.reset(); status("Saved successfully."); renderAll(); }
@@ -247,9 +250,9 @@
         });
       }
     }
-    relationships = state.mentoringRelationships;
+    relationships = state.mentoringRelationships.filter(row => actor.role !== "student" || row.studentMembershipId === studentId);
     fillSelect("mentorRelationship", relationships.filter(row => row.status === "active").map(row => ({ value:row.relationshipId, label:nameForMembership(row.studentMembershipId)+" · "+nameForMembership(row.mentorMembershipId) })), "Choose relationship");
-    const mentorHost = $("mentoringList");
+    const mentorHost = $("mentoringList") || $("mentoringListStudent");
     if (mentorHost) {
       if (!relationships.length) empty(mentorHost, "No mentoring relationships have been assigned.");
       else {
@@ -364,21 +367,31 @@
     setForm("announcementForm", form => service.createAnnouncement({
       title:val(form,"title"), message:val(form,"message"), audience:val(form,"audience")
     }));
-    $("publishResults")?.addEventListener("click", () => {
+    if ($("publishResults") && $("publishResults").dataset.expansionBound !== "1") {
+    $("publishResults").dataset.expansionBound = "1";
+    $("publishResults").addEventListener("click", () => {
       try { service.publishResults($("resultAssessment").value); status("Results published to Learn."); renderAll(); }
       catch (error) { status(error.message, true); }
     });
-    $("returnLibraryLoan")?.addEventListener("click", () => {
+    });
+    }
+    if ($("returnLibraryLoan") && $("returnLibraryLoan").dataset.expansionBound !== "1") {
+    $("returnLibraryLoan").dataset.expansionBound = "1";
+    $("returnLibraryLoan").addEventListener("click", () => {
       try { service.returnLibraryItem($("libraryLoan").value); status("Library item returned."); renderAll(); }
       catch (error) { status(error.message, true); }
     });
-    $("attendanceClass")?.addEventListener("change", renderAttendanceRoster);
-    $("attendanceDate")?.addEventListener("change", renderAttendanceRoster);
-    $("resultAssessment")?.addEventListener("change", updateResultStudents);
-    $("assessmentClass")?.addEventListener("change", () => {
-      const row = classRows().find(item => item.value === $("assessmentClass").value);
-      fillSelect("assessmentSubject", (tenant.subjects || []).filter(subject => (row && (tenant.classes.find(cls=>cls.classId===row.value)?.subjectIds||[]).includes(subject.subjectId))).map(subject => ({value:subject.subjectId,label:subject.name})), "Choose subject");
     });
+    }
+    if ($("attendanceClass") && $("attendanceClass").dataset.expansionBound !== "1") { $("attendanceClass").dataset.expansionBound = "1"; $("attendanceClass").addEventListener("change", renderAttendanceRoster); }
+    if ($("attendanceDate") && $("attendanceDate").dataset.expansionBound !== "1") { $("attendanceDate").dataset.expansionBound = "1"; $("attendanceDate").addEventListener("change", renderAttendanceRoster); }
+    if ($("resultAssessment") && $("resultAssessment").dataset.expansionBound !== "1") { $("resultAssessment").dataset.expansionBound = "1"; $("resultAssessment").addEventListener("change", updateResultStudents); }
+    if ($("assessmentClass") && $("assessmentClass").dataset.expansionBound !== "1") { $("assessmentClass").dataset.expansionBound = "1"; $("assessmentClass").addEventListener("change", () => {
+    }
+      const row = classRows().find(item => item.value === $("assessmentClass").value);
+      const selector = $("assessmentSubject");
+      if (selector) fillSelect("assessmentSubject", (tenant.subjects || []).filter(subject => (row && (tenant.classes.find(cls=>cls.classId===row.value)?.subjectIds||[]).includes(subject.subjectId))).map(subject => ({value:subject.subjectId,label:subject.name})), "Choose subject");
+    }); }
   }
   function renderAll() {
     if (!service) return;
