@@ -115,7 +115,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"Hindi",group:"MCQ Practice",icon:"📝",href:"./practice.html?subject=hindi",page:"practice.html",subject:"hindi",auth:"student"},
 
     {label:"Study Library",group:"Learning Hub",icon:"📖",href:"./study.html",page:"study.html",auth:"student"},
-    {label:"Institution content",group:"Learning Hub",icon:"🏢",href:"./institution-learning.html",page:"institution-learning.html",auth:"student",institutionOnly:true},
+    {label:"Institution content",group:"Learning Hub",icon:"🏢",href:"./institution-learning.html",page:"institution-learning.html",auth:"student"},
     {label:"My Learning",group:"Learning Hub",icon:"🧠",href:"./learning.html",page:"learning.html",auth:"student"},
 
     {label:"Assessment Test",group:"Assessments",icon:"📋",href:"./dashboard.html#assigned-tests",page:"dashboard.html",hash:"#assigned-tests",clatHref:"./clat.html#library",clatPage:"clat.html",clatHash:"#library",auth:"student"},
