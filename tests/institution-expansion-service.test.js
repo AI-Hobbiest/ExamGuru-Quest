@@ -88,6 +88,12 @@ async function run() {
   assert.throws(() => admin.createAssessment({
     classId:"CLASS-X", paperSnapshot:paper
   }), /active class/);
+  assert.throws(() => admin.createAssessment({
+    classId:"CLASS-A", subjectId:"subject-not-configured", paperSnapshot:paper
+  }), /configured by this institution/);
+  assert.throws(() => teacher.recordResult({
+    assessmentId:assessment.assessmentId, studentMembershipId:"MEM-STUDENT", marks:10
+  }), /Publish the examination/);
   admin.publishAssessment(assessment.assessmentId);
   const result = teacher.recordResult({
     assessmentId:assessment.assessmentId, studentMembershipId:"MEM-STUDENT",
@@ -110,6 +116,9 @@ async function run() {
     opportunityId:opportunity.opportunityId, studentMembershipId:"MEM-STUDENT", note:"Interested"
   });
   assert.equal(application.status, "submitted");
+  assert.throws(() => student.applyForPlacement({
+    opportunityId:opportunity.opportunityId, studentMembershipId:"MEM-OTHER"
+  }), /own student membership/);
   assert.throws(() => student.applyForPlacement({
     opportunityId:opportunity.opportunityId, studentMembershipId:"MEM-STUDENT"
   }), /already applied/);
@@ -157,6 +166,8 @@ async function run() {
     title:"Exam notice", message:"The exam timetable is available.", audience:"students"
   });
   assert.equal(student.listAnnouncements()[0].communicationId, announcement.communicationId);
+  assert.equal(student.listAnnouncements().some(row => row.audience === "staff"), false);
+  assert.throws(() => student.markAnnouncementRead(announcement.communicationId, "MEM-OTHER"), /own membership/);
   const read = student.markAnnouncementRead(announcement.communicationId, "MEM-STUDENT");
   assert.equal(read.membershipId, "MEM-STUDENT");
   assert.equal(student.markAnnouncementRead(announcement.communicationId, "MEM-STUDENT").readId, read.readId);
