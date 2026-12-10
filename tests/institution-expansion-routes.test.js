@@ -21,7 +21,7 @@ const routes = fs.readFileSync("js/route-access.js", "utf8");
 ["institution-evaluation.html","institution-assessments.html","institution-career.html","institution-excellence.html","student-results.html","student-campus.html"]
   .forEach(file => assert.ok(routes.includes('"' + file + '"'), file + " must have an explicit route policy"));
 const shell = fs.readFileSync("js/app-shell.js", "utf8");
-["institution-evaluation.html","institution-career.html","institution-excellence.html","student-results.html","student-campus.html"]
+["institution-evaluation.html","institution-assessments.html","institution-career.html","institution-excellence.html","student-results.html","student-campus.html"]
   .forEach(file => assert.ok(shell.includes("./" + file), file + " must be reachable from role-aware navigation"));
 const pages = fs.readFileSync(".github/workflows/pages.yml", "utf8");
 [...Object.values(files), "institution-expansion-service.js", "institution-expansion-workspace.js", "institution-expansion.css"]
