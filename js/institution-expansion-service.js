@@ -98,9 +98,11 @@
       const tenantState = currentTenant();
       const memberId = text(actor.teacherMembershipId || actor.membershipId);
       if (role === "hod") {
-        return (tenantState.departments || []).some(dept =>
-          dept.status !== "inactive" && dept.hodMembershipId === memberId &&
-          (dept.classIds || []).includes(text(classId)));
+        const departments = (tenantState.departments || []).filter(dept =>
+          dept.status !== "inactive" && dept.hodMembershipId === memberId);
+        return departments.some(dept =>
+          (dept.classIds || []).includes(text(classId)) ||
+          (tenantState.classes || []).some(row => row.classId === text(classId) && row.departmentId === dept.departmentId));
       }
       return role === "teacher" && (tenantState.assignments || []).some(row =>
         row.status !== "inactive" && row.teacherMembershipId === memberId &&
@@ -162,6 +164,7 @@
       canManageAcademic();
       const data = input || {}, classId = text(data.classId), paper = clone(data.paperSnapshot);
       const classRow = activeClass(classId);
+      if (role === "hod" && !teacherCanClass(classId)) throw new Error("This class is outside your department scope.");
       if (!paper || paper.kind !== "exam-paper-snapshot" || !Array.isArray(paper.questions) || !paper.questions.length) {
         throw new Error("Select a valid frozen question paper from Studio.");
       }
