@@ -93,3 +93,15 @@ body.eg-theme-dark .io-wrap .status.error{background:#523F43;border-color:#94666
 .udbhava-feedback-close{min-width:132px;margin-top:8px}
 body.eg-theme-dark .udbhava-feedback-card{background:#2d3c4a;border-color:#526578;color:#f2f5f7}
 body.eg-theme-dark .udbhava-feedback-message{color:#c2cdd6}
+
+
+/* Editable account profile dialog */
+#iamEditUserDialog{width:min(760px,calc(100% - 24px));max-width:760px;max-height:min(90vh,900px);padding:0;border:1px solid var(--ud-line,#E4E0D4);border-radius:22px;background:var(--ud-paper,#FFFEFA);color:var(--ud-ink,#2D304F);box-shadow:0 24px 80px rgba(25,30,55,.24)}
+#iamEditUserDialog::backdrop{background:rgba(25,30,55,.48);backdrop-filter:blur(5px)}
+#iamEditUserDialog .people-form{padding:clamp(18px,3vw,28px);max-height:90vh;overflow:auto}
+#iamEditUserDialog .people-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#iamEditUserDialog :is(input,select,textarea){box-sizing:border-box;width:100%;min-height:44px;border:1px solid var(--ud-line,#E4E0D4);border-radius:12px;padding:10px 12px;background:var(--ud-paper,#FFFEFA);color:var(--ud-ink,#2D304F);font:inherit}
+#iamEditUserDialog textarea{min-height:84px}
+#iamEditUserDialog .people-form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.iam-directory-action.secondary{margin-right:8px;background:var(--ud-sage-soft,#E9EFE5);color:var(--ud-indigo-strong,#2C3158);border:1px solid var(--ud-line,#E4E0D4)}
+@media(max-width:650px){#iamEditUserDialog .people-form-grid{grid-template-columns:1fr}}
