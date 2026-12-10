@@ -47,6 +47,7 @@ const admin = createInstitutionExpansionService({ ...base, actor:{role:"admin",u
 const teacher = createInstitutionExpansionService({ ...base, actor:{role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-TEACHER",teacherMembershipId:"MEM-TEACHER"} });
 const student = createInstitutionExpansionService({ ...base, actor:{role:"student",institutionId,membershipId:"MEM-STUDENT",studentId:"u-student"} });
 const otherTeacher = createInstitutionExpansionService({ ...base, actor:{role:"institution",institutionRole:"teacher",institutionId,membershipId:"MEM-TEACHER2",teacherMembershipId:"MEM-TEACHER2"} });
+const unresolvedStudent = createInstitutionExpansionService({ ...base, actor:{role:"student",institutionId,username:"unresolved"} });
 const paper = {
   kind:"exam-paper-snapshot", paperId:"PAPER-1", title:"Science Term Paper",
   classId:"10", subjectId:"science", totalMarks:20, durationMinutes:60,
@@ -112,6 +113,9 @@ async function run() {
   const opportunity = admin.createPlacementOpportunity({
     title:"Graduate Trainee", organisation:"Example Group", roleTitle:"Analyst", deadline:"2027-01-15"
   });
+  assert.throws(() => unresolvedStudent.applyForPlacement({
+    opportunityId:opportunity.opportunityId, studentMembershipId:"MEM-STUDENT"
+  }), /membership could not be resolved/);
   const application = student.applyForPlacement({
     opportunityId:opportunity.opportunityId, studentMembershipId:"MEM-STUDENT", note:"Interested"
   });
@@ -152,6 +156,9 @@ async function run() {
   const alumnus = admin.addAlumnus({name:"Former Student",passingYear:2020,programme:"Science"});
   assert.equal(alumnus.passingYear, 2020);
   const item = admin.addLibraryItem({title:"Reference Book",copies:1,category:"Reference"});
+  assert.throws(() => unresolvedStudent.issueLibraryItem({
+    itemId:item.itemId, borrowerMembershipId:"MEM-STUDENT", dueDate:"2026-12-20"
+  }), /membership could not be resolved/);
   const loan = student.issueLibraryItem({
     itemId:item.itemId, borrowerMembershipId:"MEM-STUDENT", dueDate:"2026-12-20"
   });
@@ -165,7 +172,9 @@ async function run() {
   const announcement = admin.createAnnouncement({
     title:"Exam notice", message:"The exam timetable is available.", audience:"students"
   });
+  admin.createAnnouncement({title:"Staff meeting",message:"Staff meeting at 3 PM.",audience:"staff"});
   assert.equal(student.listAnnouncements()[0].communicationId, announcement.communicationId);
+  assert.equal(student.listAnnouncements().some(row => row.title === "Staff meeting"), false);
   assert.equal(student.listAnnouncements().some(row => row.audience === "staff"), false);
   assert.throws(() => student.markAnnouncementRead(announcement.communicationId, "MEM-OTHER"), /own membership/);
   const read = student.markAnnouncementRead(announcement.communicationId, "MEM-STUDENT");
