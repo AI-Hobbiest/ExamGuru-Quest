@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Career Development | Udbhava</title><link rel="stylesheet" href="./css/app-shell.css">
+<link rel="stylesheet" href="./css/udbhava-signature.css">
+<link rel="stylesheet" href="./css/udbhava-signature-system.css">
+<link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-phases-3-5-v1"></head>
+<body data-expansion-page="career">
+<main class="expansion-shell">
+<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus / Learn · Phase 4</p><h1>Career Development</h1><p>Connect student employability, placement opportunities and structured mentoring.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
+<div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div>
+<div class="expansion-status" id="expansionStatus" role="status">Preparing Career Development…</div>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Employability</p><h2>Placement opportunities</h2><p>Publish opportunities and track each student's progress through the application stages.</p></div></div>
+<form id="placementForm" class="expansion-form" data-staff-only data-placement-manager>
+<label>Opportunity title<input name="title" maxlength="140" placeholder="Graduate trainee programme" required></label>
+<label>Organisation<input name="organisation" maxlength="140" placeholder="Organisation name" required></label>
+<label>Role / programme<input name="roleTitle" maxlength="120" placeholder="Analyst / Internship"></label>
+<label>Application deadline<input name="deadline" type="date"></label>
+<label class="expansion-wide">Eligibility<textarea name="eligibility" rows="2" maxlength="500" placeholder="Programme, year, skills or other criteria"></textarea></label>
+<label class="expansion-wide">Description<textarea name="description" rows="3" maxlength="1000" placeholder="Role details and application instructions"></textarea></label>
+<button class="expansion-button" type="submit">Publish opportunity</button>
+</form>
+<div class="expansion-record-list" id="placementList"></div>
+<div class="expansion-record-list" id="placementApplicationList"></div>
+</section>
+<section class="expansion-panel" data-staff-only><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Student support</p><h2>Student mentoring</h2><p>Assign a teacher mentor and maintain dated check-ins with follow-up actions.</p></div></div>
+<form id="mentorForm" class="expansion-form" data-mentor-manager>
+<label>Student<select id="mentorStudent" name="studentMembershipId" required></select></label>
+<label>Mentor / teacher<select id="mentorTeacher" name="mentorMembershipId" required></select></label>
+<label class="expansion-wide">Mentoring focus<input name="focus" maxlength="240" placeholder="Career direction, interview preparation, academic support"></label>
+<button class="expansion-button" type="submit">Assign mentor</button>
+</form>
+<form id="mentorCheckinForm" class="expansion-form">
+<label>Mentoring relationship<select id="mentorRelationship" name="relationshipId" required></select></label>
+<label>Date<input id="careerCheckinDate" name="date" type="date" required></label>
+<label class="expansion-wide">Session summary<textarea name="summary" rows="2" maxlength="1200" required></textarea></label>
+<label class="expansion-wide">Next action<textarea name="nextAction" rows="2" maxlength="500"></textarea></label>
+<button class="expansion-button secondary" type="submit">Save mentoring check-in</button>
+</form>
+<div class="expansion-record-list" id="mentoringList"></div>
+</section>
+<section class="expansion-panel" data-student-only hidden><div class="expansion-section-head"><div><p class="expansion-kicker">03 · My career journey</p><h2>My opportunities & mentoring</h2><p>Browse institution opportunities and review your mentoring notes.</p></div></div><p class="expansion-hint">Select Apply on an open opportunity. Your application is linked to your current student membership in this institution.</p><div class="expansion-record-list" id="mentoringListStudent"></div></section>
+</main><script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script>
+<script src="./js/storage.js"></script>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-data-store.js?v=20261209-leave-balances-v1"></script>
+<script src="./js/institution-content-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-expansion-service.js?v=20261210-phases-3-5-v1"></script>
+<script src="./js/institution-expansion-workspace.js?v=20261210-phases-3-5-v1"></script>
+<script src="./js/app-shell.js?v=20261210-phases-3-5-v1"></script></body></html>

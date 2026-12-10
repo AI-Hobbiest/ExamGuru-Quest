@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>My Institution Hub | Udbhava Learn</title>
+<link rel="stylesheet" href="./css/app-shell.css"><link rel="stylesheet" href="./css/udbhava-signature.css"><link rel="stylesheet" href="./css/udbhava-signature-system.css"><link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-phases-3-5-v1"></head>
+<body data-expansion-page="student-campus">
+<main class="expansion-shell">
+<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Learn · Campus community</p><h1>My Institution Hub</h1><p>Read institution announcements and explore your library catalogue and current loans.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
+<div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div>
+<div class="expansion-status" id="expansionStatus" role="status">Loading your institution hub…</div>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Stay informed</p><h2>Institution announcements</h2><p>Notices published by your institution's authorised staff.</p></div></div><div class="expansion-record-list" id="studentAnnouncements"></div></section>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Library</p><h2>Browse & borrow</h2><p>See available copies and record a loan against your student membership.</p></div></div>
+<div class="expansion-record-list" id="studentLibraryList"></div>
+<form id="studentLibraryIssueForm" class="expansion-form">
+<label>Available library item<select id="studentLibraryItem" name="itemId" required></select></label>
+<label>Return by<input name="dueDate" type="date" required></label>
+<p class="expansion-hint">Library staff record returns in the Campus Institutional Excellence workspace.</p>
+<button class="expansion-button" type="submit">Borrow selected item</button>
+</form>
+</section>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">03 · My library activity</p><h2>My loans</h2><p>Review the items issued to your institution membership.</p></div></div><div class="expansion-record-list" id="studentLibraryLoans"></div></section>
+</main>
+<script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script>
+<script src="./js/storage.js"></script>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-data-store.js?v=20261209-leave-balances-v1"></script>
+<script src="./js/institution-expansion-service.js?v=20261210-phases-3-5-v1"></script>
+<script src="./js/institution-expansion-workspace.js?v=20261210-phases-3-5-v1"></script>
+<script src="./js/app-shell.js?v=20261210-phases-3-5-v1"></script>
+</body></html>
