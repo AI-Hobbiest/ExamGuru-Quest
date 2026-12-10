@@ -9,13 +9,43 @@
   function nameFor(rows,id,key){return rows.find(x=>x[key]===id)?.name||id;}
   function renderTimetable(state,teacherMembershipId){
     const host=$("mySpaceTimetableList"),classes=state.classes||[],subjects=state.subjects||[];
-    const rows=(state.timetable||[]).filter(x=>x.status==="active"&&x.teacherMembershipId===teacherMembershipId).sort((a,b)=>Number(a.dayOfWeek)-Number(b.dayOfWeek)||String(a.startTime).localeCompare(String(b.startTime)));
-    const table=el("table","academic-table"),head=el("thead"),tr=el("tr");
-    ["Day","Time","Class","Subject","Session"].forEach(x=>tr.append(el("th","",x)));head.append(tr);table.append(head);
-    const body=el("tbody");rows.forEach(x=>{const row=el("tr");[
-      dayNames[Number(x.dayOfWeek)]||"—",String(x.startTime||"")+"–"+String(x.endTime||""),nameFor(classes,x.classId,"classId"),nameFor(subjects,x.subjectId,"subjectId"),x.sessionType==="lab"?"Laboratory":"Theory"
-    ].forEach((v,i)=>row.append(el("td","",i===2?((classes.find(y=>y.classId===x.classId)?.name)||v):i===3?((subjects.find(y=>y.subjectId===x.subjectId)?.name)||v):v)));body.append(row);});
-    table.append(body);host.replaceChildren();if(rows.length)host.append(table);else host.append(el("p","academic-muted","No timetable sessions are assigned to your membership yet."));
+    const rows=(state.timetable||[]).filter(x=>x.status==="active"&&x.teacherMembershipId===teacherMembershipId)
+      .sort((a,b)=>Number(a.dayOfWeek)-Number(b.dayOfWeek)||String(a.startTime).localeCompare(String(b.startTime)));
+    const structure=db.getAcademicStructure(),working=structure.workingDays||[1,2,3,4,5],periods=[];
+    const toMinutes=value=>{const p=String(value||"").split(":").map(Number);return p.length===2?p[0]*60+p[1]:-1;};
+    const fmt=value=>String(Math.floor(value/60)).padStart(2,"0")+":"+String(value%60).padStart(2,"0");
+    let cursor=toMinutes(structure.startTime||"08:00");
+    const count=Number(structure.periodCount||8),duration=Number(structure.periodMinutes||45),breakAfter=Number(structure.breakAfterPeriod||0);
+    for(let n=1;n<=count;n++){const start=cursor,end=cursor+duration;periods.push({periodNumber:n,startTime:fmt(start),endTime:fmt(end)});cursor=end;if(n===breakAfter&&n<count)cursor+=Number(structure.breakMinutes||0);}
+    const rangeFor=slot=>{if(Number(slot.startPeriod)>0)return {start:Number(slot.startPeriod),count:Number(slot.periodCount||1)};const start=periods.findIndex(p=>p.startTime===slot.startTime),end=periods.findIndex(p=>p.endTime===slot.endTime);return {start:start>=0?start+1:0,count:start>=0&&end>=start?end-start+1:1};};
+    const hue=id=>{let value=0;for(const ch of String(id||""))value=(value*31+ch.charCodeAt(0))|0;return Math.abs(value)%360;};
+    const hostNote=message=>{host.replaceChildren(el("p","academic-muted",message));};
+    if(!rows.length){hostNote("No timetable sessions are assigned to your membership yet.");return rows;}
+    if(!periods.length||!working.length){hostNote("Your institution has not configured its timetable structure yet.");return rows;}
+    const table=el("table","academic-matrix"),thead=el("thead"),head=el("tr");head.append(el("th","","Hour / period"));
+    working.forEach(day=>head.append(el("th","",dayNames[Number(day)]||"Day "+day)));thead.append(head);table.append(thead);
+    const body=el("tbody"),occupied=new Set();
+    periods.forEach(period=>{
+      const row=el("tr"),label=el("td","period-label","P"+period.periodNumber+"\n"+period.startTime+"–"+period.endTime);row.append(label);
+      working.forEach(day=>{
+        const key=day+":"+period.periodNumber;if(occupied.has(key))return;
+        const cell=el("td"),slot=rows.find(item=>Number(item.dayOfWeek)===Number(day)&&rangeFor(item).start===period.periodNumber&&rangeFor(item).start>0);
+        if(slot){
+          const span=Math.max(1,rangeFor(slot).count);cell.rowSpan=span;
+          for(let i=1;i<span;i++)occupied.add(day+":"+(period.periodNumber+i));
+          const card=el("div","academic-session"),color=hue(slot.subjectId);
+          card.style.backgroundColor="hsl("+color+" 62% 89%)";card.style.borderLeftColor="hsl("+color+" 42% 43%)";
+          const subject=subjects.find(x=>x.subjectId===slot.subjectId)?.name||slot.subjectId;
+          const className=classes.find(x=>x.classId===slot.classId)?.name||slot.classId;
+          card.append(el("strong","",subject),el("span","",className),el("span","",(slot.startTime||period.startTime)+"–"+(slot.endTime||period.endTime)+" · "+(slot.sessionType==="lab"?"Laboratory":"Theory")));
+          if(slot.room)card.append(el("small","",slot.room));cell.append(card);
+        }else cell.append(el("div","academic-cell-button","Free"));
+        row.append(cell);
+      });
+      body.append(row);
+      if(Number(structure.breakAfterPeriod)===period.periodNumber&&period.periodNumber<periods.length){const breakRow=el("tr","break-row"),breakCell=el("td","","BREAK · "+Number(structure.breakMinutes||0)+" min");breakCell.colSpan=working.length+1;breakRow.append(breakCell);body.append(breakRow);}
+    });
+    table.append(body);const wrap=el("div","academic-matrix-wrap");wrap.append(table);host.replaceChildren(wrap);
     return rows;
   }
   function renderWorkload(teacherMembershipId){
