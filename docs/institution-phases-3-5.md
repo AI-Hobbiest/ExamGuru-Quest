@@ -19,7 +19,7 @@ This document records the functional scope delivered by the Phase 3–5 feature 
 - **Accreditation:** institution leaders define criteria/framework references; teaching and academic staff attach evidence references and notes.
 - **Alumni:** institution leaders maintain basic alumni directory entries and engagement references.
 - **Library:** institution leaders maintain catalogue items and copy counts. Institution staff issue and return loans; students can browse the catalogue and create a loan against their own institution membership.
-- **Communication:** authorised staff publish announcements to the institution, staff or student audience. Students and staff see announcements addressed to their audience and can mark them as read. This is an in-app local notice, not email/SMS/push delivery.
+- **Communication:** authorised staff publish announcements to the institution, staff or student audience. Students and staff see announcements addressed to their audience and can mark them as read. Parent-targeted delivery is not exposed in this first workspace release. This is an in-app local notice, not email/SMS/push delivery.
 
 ## Shared-engine and preservation rules
 
