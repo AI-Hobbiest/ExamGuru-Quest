@@ -36,6 +36,7 @@
     "institution-career.html":["platform_admin","school_admin","principal","hod","teacher","student"],
     "institution-excellence.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "student-results.html":["student"],
+    "student-campus.html":["student"],
     "institution-competitive-exams.html":["platform_admin","school_admin","hod"],
     "teacher-workspace.html":["teacher","hod"],
     "parent.html":["parent"],
