@@ -264,39 +264,42 @@
       usedTeacherMemberships.add(teacher.membership.membershipId);
     });
 
-    const departmentsBySubject = {};
-    relevantSubjects.forEach((subject, index) => {
-      const code = clean(subject.code || subject.subjectId || ("SUB" + (index + 1)))
-        .toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 24) || ("SUB" + (index + 1));
+    const departmentsByCampusSubject = {};
+    pairs.forEach((pair, index) => {
+      const campusId = String(pair.classRow.branchId || "");
+      const key = campusId + "::" + pair.subject.subjectId;
+      if (departmentsByCampusSubject[key]) return;
+      const branch = (state.branches || []).find(row => row.branchId === pair.classRow.branchId);
+      const branchCode = clean(branch?.code || campusId).toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,8) || ("CAMP" + (index+1));
+      const subjectCode = clean(pair.subject.code || pair.subject.subjectId || ("SUB" + (index+1)))
+        .toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,12) || ("SUB" + (index+1));
+      const code = (subjectCode + "-" + branchCode).slice(0,24);
       state = data.getStateFor(institutionId);
       let department = (state.departments || []).find(row => active(row) && row.code === code);
-      if (!department) department = data.createDepartment(clean(subject.name) || ("Subject " + (index + 1)), code);
-
+      if (!department) department = data.createDepartment(clean(pair.subject.name) + " · " + (branch?.name || "Campus"), code);
       state = data.getStateFor(institutionId);
-      department = (state.departments || []).find(row => row.departmentId === department.departmentId);
-      const subjectTeachers = [...new Map(pairs.filter(pair => pair.subject.subjectId === subject.subjectId).map(pair => teacherByCampusSubject[String(pair.classRow.branchId || "") + "::" + subject.subjectId]).filter(Boolean).map(item => [item.membership.membershipId,item])).values()];
-      subjectTeachers.forEach(teacher => { if (!(department.memberIds || []).includes(teacher.membership.membershipId)) data.addDepartmentMember(department.departmentId, teacher.membership.membershipId); });
-
-      const departmentClassIds = pairs
-        .filter(pair => pair.subject.subjectId === subject.subjectId)
-        .map(pair => pair.classRow.classId);
+      department = state.departments.find(row => row.departmentId === department.departmentId);
+      const teacher = teacherByCampusSubject[key];
+      if (!(department.memberIds || []).includes(teacher.membership.membershipId)) {
+        data.addDepartmentMember(department.departmentId, teacher.membership.membershipId);
+      }
+      const departmentClassIds = pairs.filter(item =>
+        String(item.classRow.branchId || "") === campusId && item.subject.subjectId === pair.subject.subjectId
+      ).map(item => item.classRow.classId);
       state = data.getStateFor(institutionId);
       department = state.departments.find(row => row.departmentId === department.departmentId);
       const mergedClassIds = [...new Set([...(department.classIds || []), ...departmentClassIds])];
-      if (mergedClassIds.length !== (department.classIds || []).length) {
-        data.setDepartmentClasses(department.departmentId, mergedClassIds);
-      }
-
+      if (mergedClassIds.length !== (department.classIds || []).length) data.setDepartmentClasses(department.departmentId, mergedClassIds);
       state = data.getStateFor(institutionId);
       department = state.departments.find(row => row.departmentId === department.departmentId);
       const existingHod = findTeacherByMembership(iam, institutionId, department.hodMembershipId);
       if (!existingHod || !(department.memberIds || []).includes(department.hodMembershipId)) {
-        data.appointHod(department.departmentId, subjectTeachers[0].membership.membershipId);
+        data.appointHod(department.departmentId, teacher.membership.membershipId);
       }
-      departmentsBySubject[subject.subjectId] = department.departmentId;
+      departmentsByCampusSubject[key] = department.departmentId;
     });
 
-    const primaryDepartmentId = departmentsBySubject[relevantSubjects[0].subjectId];
+    const primaryDepartmentId = departmentsByCampusSubject[String(classes[0].branchId || "") + "::" + relevantSubjects[0].subjectId];
     state = data.getStateFor(institutionId);
     let primaryDepartment = state.departments.find(row => row.departmentId === primaryDepartmentId);
     const existingSupportTeacher = institutionTeachers(iam, institutionId).find(item =>
@@ -434,7 +437,7 @@
     if (policy.minWeeklyHours == null && policy.maxWeeklyHours == null) {
       data.saveWorkloadPolicy({ minWeeklyHours: 2, maxWeeklyHours: 12 });
     }
-    const allStaff = [...Object.values(teacherByCampusSubject), supportTeacher];
+    const allStaff = [...institutionTeachers(iam, institutionId), ...Object.values(teacherByCampusSubject), supportTeacher];
     const staffMemberships = [...new Map(allStaff.map(item =>
       [item.membership.membershipId, item]
     )).values()];
