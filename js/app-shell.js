@@ -226,7 +226,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       const existing=document.querySelector('script[data-udbhava-route-access]');
       if(existing){existing.addEventListener("load",()=>resolve(window.UdbhavaRouteAccess),{once:true});existing.addEventListener("error",()=>reject(new Error("Route policy failed to load.")),{once:true});return;}
       const script=document.createElement("script");script.async=true;script.dataset.udbhavaRouteAccess="true";
-      script.src=new URL("./js/route-access.js?v=20261209-directory-rbac-v2",assistantAssetBase).href;
+      script.src=new URL("./js/route-access.js?v=20261210-phases-3-5-v1",assistantAssetBase).href;
       script.onload=()=>window.UdbhavaRouteAccess?resolve(window.UdbhavaRouteAccess):reject(new Error("Route policy API is unavailable."));
       script.onerror=()=>reject(new Error("Route policy failed to load."));
       document.head.appendChild(script);
