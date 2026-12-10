@@ -150,7 +150,6 @@
   function initialiseSelectors() {
     const classes = classRows();
     ["attendanceClass", "assessmentClass", "resultAssessmentClass"].forEach(id => fillSelect(id, classes, "Choose class"));
-    fillSelect("attendanceDate", []); // no-op for non-select controls
     const students = studentRows();
     fillSelect("resultStudent", students, "Choose student");
     fillSelect("mentorStudent", students, "Choose student");
@@ -425,7 +424,6 @@
   function start(initialAuth) {
     auth = initialAuth;
     if (!auth) { status("Sign in to access this workspace.", true); return; }
-    if (page === "evaluation" || page === "career" || page === "excellence") bindForms();
     initialiseWorkspace().catch(error => status(error.message || "Workspace could not be loaded.", true));
   }
   if (window.ExamGuruAuthState) start(window.ExamGuruAuthState);
