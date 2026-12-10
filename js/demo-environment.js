@@ -126,12 +126,15 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     const previousInstitution = sessionStorage.getItem("examguru_active_institution_v1") || "";
     const previousRole = sessionStorage.getItem("examguru_rbac_test_role_v1") || "platform_admin";
     const previousAdminSession = sessionStorage.getItem("examguru_mvp_admin_session_v1") || "";
+    const previousAuthState = window.ExamGuruAuthState || null;
     const env = {environmentId:uid("DEMO"),institutionId:"",displayName:text(options.institutionName)||"Northstar Academy · Demo",createdAt:now(),cleanupOnLogout:true,userIds:[],studentIds:[],stores:[],accounts:{},classes:{},includeStudentActivity:options.includeStudentActivity !== false,source:options.source||"platform-admin"};
     try {
       const institution = iam.createInstitution({name:env.displayName,institutionType:"school"});
       env.institutionId = institution.institutionId;
       iam.markDemoEnvironment(env.institutionId,env.environmentId);
       data.setInstitution(env.institutionId);
+      const adminSession=(()=>{try{return JSON.parse(previousAdminSession||"null");}catch(_){return null;}})();
+      window.ExamGuruAuthState={role:"admin",username:adminSession?.username||"platform-admin",userId:adminSession?.userId||"",institutionId:env.institutionId,rbacTestMode:"local-platform-admin"};
       const branches = Array.from({length:5},(_,index)=>data.createBranch(["Main Campus","North Campus","South Campus","East Campus","West Campus"][index],["MAIN","NORTH","SOUTH","EAST","WEST"][index]));
       const grade6 = data.createGrade("Class 6","G06"), grade10 = data.createGrade("Class 10","G10");
       const subjects = ["Science","Mathematics","English","Social Science","Hindi"].map((name,index)=>data.createSubject(name,["SCI","MAT","ENG","SST","HIN"][index]));
@@ -290,9 +293,11 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       };
       const all = readManifest(); all.push(record); writeManifest(all);
       try { if (previousInstitution) sessionStorage.setItem("examguru_active_institution_v1",previousInstitution); else sessionStorage.removeItem("examguru_active_institution_v1"); sessionStorage.setItem("examguru_rbac_test_role_v1",previousRole); } catch (_) {}
+      window.ExamGuruAuthState=previousAuthState;
       return clone(record);
     } catch (error) {
       try { if(previousAdminSession)sessionStorage.setItem("examguru_mvp_admin_session_v1",previousAdminSession); } catch (_) {}
+      window.ExamGuruAuthState=previousAuthState;
       try { removeEnvironment(env); } catch (cleanupError) { error.cleanupError=cleanupError?.message||String(cleanupError); }
       try { if (previousInstitution) sessionStorage.setItem("examguru_active_institution_v1",previousInstitution); else sessionStorage.removeItem("examguru_active_institution_v1"); sessionStorage.setItem("examguru_rbac_test_role_v1",previousRole); } catch (_) {}
       throw error;
