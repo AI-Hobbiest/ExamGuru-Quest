@@ -230,6 +230,7 @@
       requireRole(["school_admin", "principal"]);
       const state = read(), assessment = state.assessments.find(row => row.assessmentId === text(assessmentId));
       if (!assessment) throw new Error("Assessment not found.");
+      if (assessment.status !== "published") throw new Error("Publish the examination before publishing student results.");
       const rows = state.results.filter(row => row.assessmentId === assessment.assessmentId);
       if (!rows.length) throw new Error("Record at least one student result before publishing.");
       rows.forEach(row => { row.status = "published"; row.publishedAt = now(); row.updatedAt = now(); });
@@ -424,8 +425,10 @@
       return clone(row);
     }
     function listAnnouncements() {
-      return read().communications.filter(row => row.status === "published").sort((a, b) =>
-        String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))).map(clone);
+      const audience = role === "student" ? "students" : ["school_admin","principal","hod","teacher","institution_viewer"].includes(role) ? "staff" : "";
+      return read().communications.filter(row => row.status === "published" &&
+        (isPlatform || row.audience === "institution" || row.audience === audience || !audience))
+        .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))).map(clone);
     }
     function markAnnouncementRead(communicationId, membershipId) {
       const id = text(communicationId), memberId = text(membershipId);
