@@ -50,13 +50,14 @@
       actor.institutionRole || (actor.role === "institution" ? "" : actor.role || "");
     const isPlatform = role === "platform_admin";
     const isInstitutionMember = actor.role === "institution" && text(actor.institutionId) === institutionId;
+    const isScopedStudent = (actor.role === "student" || role === "student") && text(actor.institutionId) === institutionId;
     const read = () => {
       const value = store.load();
       if (!value || value.institutionId !== institutionId) throw new Error("Institution records could not be loaded for the active institution.");
       return value;
     };
     const requireRole = allowed => {
-      if (!(isPlatform || (isInstitutionMember && allowed.includes(role)))) {
+      if (!(isPlatform || (isInstitutionMember && allowed.includes(role)) || (isScopedStudent && allowed.includes("student") && role === "student"))) {
         throw new Error("This action is not available to the current role in this institution.");
       }
     };
