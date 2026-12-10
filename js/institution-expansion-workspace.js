@@ -86,8 +86,19 @@
     fillSelect("assessmentSubject", subjects, subjects.length ? "Choose Campus subject" : "No subject mapped to this class");
   }
   function classRows() {
-    return (tenant.classes || []).filter(row => row.status !== "inactive")
-      .map(row => ({ value: row.classId, label: row.name || row.label || row.classId }));
+    let rows = (tenant.classes || []).filter(row => row.status !== "inactive");
+    const membershipId = text(actor?.teacherMembershipId || actor?.membershipId);
+    if (service?.role === "teacher") {
+      const assigned = new Set((tenant.assignments || []).filter(row =>
+        row.status !== "inactive" && row.teacherMembershipId === membershipId).map(row => row.classId));
+      rows = rows.filter(row => assigned.has(row.classId));
+    } else if (service?.role === "hod") {
+      const departments = (tenant.departments || []).filter(row => row.status !== "inactive" && row.hodMembershipId === membershipId);
+      const departmentIds = new Set(departments.map(row => row.departmentId));
+      const assigned = new Set(departments.flatMap(row => row.classIds || []));
+      rows = rows.filter(row => assigned.has(row.classId) || departmentIds.has(row.departmentId));
+    }
+    return rows.map(row => ({ value: row.classId, label: row.name || row.label || row.classId }));
   }
   function studentRows(classId) {
     const enrolments = (tenant.enrolments || []).filter(row => row.status !== "inactive" && (!classId || row.classId === classId));
@@ -195,7 +206,8 @@
   }
   function renderAssessments() {
     const host = $("assessmentList"); if (!host) return;
-    assessmentRows = service.listAssessments();
+    const visibleClassIds = new Set(classRows().map(row => row.value));
+    assessmentRows = service.listAssessments().filter(row => visibleClassIds.has(row.classId));
     if (!assessmentRows.length) empty(host, "No offline assessments have been created yet.");
     else {
       host.replaceChildren();
@@ -215,7 +227,8 @@
   }
   function renderResults() {
     const host = $("resultList"); if (!host) return;
-    const rows = service.getState().results;
+    const visibleClassIds = new Set(classRows().map(row => row.value));
+    const rows = service.getState().results.filter(row => visibleClassIds.has(row.classId));
     if (!rows.length) return empty(host, "No marks have been entered yet.");
     host.replaceChildren();
     rows.slice().reverse().forEach(row => {
@@ -259,7 +272,7 @@
         });
       }
     }
-    relationships = state.mentoringRelationships.filter(row => actor.role !== "student" || row.studentMembershipId === studentId);
+    relationships = state.mentoringRelationships.filter(row => actor.role === "student" ? row.studentMembershipId === studentId : service.role === "teacher" ? row.mentorMembershipId === text(actor.teacherMembershipId || actor.membershipId) : true);
     fillSelect("mentorRelationship", relationships.filter(row => row.status === "active").map(row => ({ value:row.relationshipId, label:nameForMembership(row.studentMembershipId)+" · "+nameForMembership(row.mentorMembershipId) })), "Choose relationship");
     const mentorHost = actor.role === "student" ? $("mentoringListStudent") : $("mentoringList");
     if (mentorHost) {
@@ -463,8 +476,22 @@
       document.querySelectorAll("[data-staff-only]").forEach(node => { node.hidden = true; });
       document.querySelectorAll("[data-student-only]").forEach(node => { node.hidden = false; });
     }
+    const canGovern = ["platform_admin","school_admin","principal"].includes(service.role);
+    const canAcademicManage = ["platform_admin","school_admin","principal","hod"].includes(service.role);
+    const canPublishResults = ["platform_admin","school_admin","principal"].includes(service.role);
+    const canManagePlacements = ["platform_admin","school_admin","principal","hod"].includes(service.role);
+    const canAssignMentors = ["platform_admin","school_admin","principal","hod"].includes(service.role);
+    const canContributeEvidence = ["platform_admin","school_admin","principal","hod","teacher"].includes(service.role);
+    const canCirculateLibrary = ["platform_admin","school_admin","principal","hod","teacher"].includes(service.role);
+    const canPublishCommunications = ["platform_admin","school_admin","principal","hod"].includes(service.role);
+    document.querySelectorAll("[data-assessment-manager]").forEach(node => { node.hidden = !canAcademicManage; });
+    document.querySelectorAll("[data-results-publisher]").forEach(node => { node.hidden = !canPublishResults; });
+    document.querySelectorAll("[data-placement-manager]").forEach(node => { node.hidden = !canManagePlacements; });
+    document.querySelectorAll("[data-mentor-manager]").forEach(node => { node.hidden = !canAssignMentors; });
+    document.querySelectorAll("[data-evidence-contributor]").forEach(node => { node.hidden = !canContributeEvidence; });
+    document.querySelectorAll("[data-library-circulator]").forEach(node => { node.hidden = !canCirculateLibrary; });
+    document.querySelectorAll("[data-communication-manager]").forEach(node => { node.hidden = !canPublishCommunications; });
     if (page === "excellence") {
-      const canGovern = ["platform_admin","school_admin","principal"].includes(service.role);
       document.querySelectorAll("[data-governance-only]").forEach(node => { node.hidden = !canGovern; });
     }
     if (page === "evaluation") bindForms();
