@@ -164,6 +164,8 @@ const deployWorkflow=fs.readFileSync(".github/workflows/pages.yml","utf8");
 assert.ok(deployWorkflow.includes("cp clat-login.html _site/clat-login.html"),"Pages packaging includes the dedicated CLAT login page");
 assert.ok(deployWorkflow.includes("cp css/theme-roles-v2.css _site/css/theme-roles-v2.css"),"Pages packaging includes the role stylesheet");
 assert.ok(deployWorkflow.includes("'css/theme-roles-v2.css'"),"deployed asset validation includes the role stylesheet");
+assert.ok(deployWorkflow.includes("app-shell.css?v=20261210-persistent-sidebar-v1")&&deployWorkflow.includes("theme-soft-spectrum.css?v=20261210-persistent-sidebar-v1")&&deployWorkflow.includes("udbhava-signature-system.css?v=20261210-persistent-sidebar-v1"),"Pages deployment refreshes all shared shell CSS cache keys for the persistent-sidebar release");
+assert.ok(softSpectrum.includes("@media(max-width:700px)")&&softSpectrum.includes("padding-left:0!important"),"the themed shell switches to a slide-in sidebar only at narrow phone widths");
 assert.ok(roleTheme.includes("body.c10-theme-quest"),"student-facing pages have a dedicated Quest theme");
 assert.ok(roleTheme.includes("body.c10-theme-admin"),"Admin Workspace has a dedicated Lavender theme");
 assert.ok(roleTheme.includes("#f0a82e"),"Quest quiz primary action uses the yellow-orange accent");
