@@ -246,7 +246,7 @@
     }
     function listPublishedResultsForStudent(studentMembershipId) {
       const id = text(studentMembershipId);
-      if (!id || ((actor.role === "student" || role === "student") && actor.membershipId && actor.membershipId !== id)) return [];
+      if (!id || ((actor.role === "student" || role === "student") && (!actor.membershipId || actor.membershipId !== id))) return [];
       if (memberships().length && !membership(id, "student")) return [];
       return read().results.filter(row => row.studentMembershipId === id && row.status === "published")
         .map(row => {
@@ -280,7 +280,7 @@
       const row = read().placementOpportunities.find(item => item.opportunityId === opportunityId && item.status === "open");
       if (!row) throw new Error("This placement opportunity is not open.");
       if (actor.role !== "student" && role !== "student" && !isPlatform) throw new Error("Only a student can apply for a placement opportunity.");
-      if ((actor.role === "student" || role === "student") && actor.membershipId && actor.membershipId !== studentMembershipId) throw new Error("You can apply only for your own student membership.");
+      if ((actor.role === "student" || role === "student") && (!actor.membershipId || actor.membershipId !== studentMembershipId)) throw new Error("Your active student membership could not be resolved; you can apply only for your own student membership.");
       if (isInstitutionMember && actor.membershipId && actor.membershipId !== studentMembershipId) throw new Error("You can apply only for your own student membership.");
       if (memberships().length && !membership(studentMembershipId, "student")) throw new Error("Choose your own active student membership.");
       if (read().placementApplications.some(item => item.opportunityId === opportunityId && item.studentMembershipId === studentMembershipId)) {
@@ -395,7 +395,7 @@
     function issueLibraryItem(input) {
       const data = input || {}, itemId = text(data.itemId), borrowerMembershipId = text(data.borrowerMembershipId);
       requireRole(["school_admin", "principal", "hod", "teacher", "student"]);
-      if (role === "student" && actor.membershipId && actor.membershipId !== borrowerMembershipId) throw new Error("Students can issue items only against their own membership.");
+      if (role === "student" && (!actor.membershipId || actor.membershipId !== borrowerMembershipId)) throw new Error("Your active student membership could not be resolved; students can issue items only against their own membership.");
       const state = read(), item = state.libraryItems.find(row => row.itemId === itemId && row.status === "active");
       if (!item) throw new Error("Choose an active library item.");
       if (memberships().length && !membership(borrowerMembershipId)) throw new Error("Choose a borrower membership in this institution.");
@@ -445,7 +445,7 @@
       if (!id || !memberId) throw new Error("A communication and recipient membership are required.");
       const state = read();
       if (memberships().length && !membership(memberId)) throw new Error("Choose an active recipient membership in this institution.");
-      if ((actor.role === "student" || role === "student") && actor.membershipId && actor.membershipId !== memberId) throw new Error("Students can mark notices as read only for their own membership.");
+      if ((actor.role === "student" || role === "student") && (!actor.membershipId || actor.membershipId !== memberId)) throw new Error("Your active student membership could not be resolved; students can mark notices as read only for their own membership.");
       if (!listAnnouncements().some(row => row.communicationId === id)) throw new Error("This announcement is not available to the current audience.");
       const existing = state.communicationReads.find(row => row.communicationId === id && row.membershipId === memberId);
       if (existing) return clone(existing);
