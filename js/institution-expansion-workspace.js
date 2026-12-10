@@ -252,7 +252,7 @@
     }
     relationships = state.mentoringRelationships.filter(row => actor.role !== "student" || row.studentMembershipId === studentId);
     fillSelect("mentorRelationship", relationships.filter(row => row.status === "active").map(row => ({ value:row.relationshipId, label:nameForMembership(row.studentMembershipId)+" · "+nameForMembership(row.mentorMembershipId) })), "Choose relationship");
-    const mentorHost = $("mentoringList") || $("mentoringListStudent");
+    const mentorHost = actor.role === "student" ? $("mentoringListStudent") : $("mentoringList");
     if (mentorHost) {
       if (!relationships.length) empty(mentorHost, "No mentoring relationships have been assigned.");
       else {
