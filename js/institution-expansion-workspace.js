@@ -319,6 +319,50 @@
       }
     }
   }
+  function renderStudentCampus() {
+    const state = service.getState(), memberId = actor.membershipId || resolveStudentMembership();
+    const messagesHost = $("studentAnnouncements");
+    if (messagesHost) {
+      const messages = service.listAnnouncements();
+      if (!messages.length) empty(messagesHost, "No institution announcements have been published for students.");
+      else {
+        messagesHost.replaceChildren();
+        messages.forEach(row => {
+          const item = card(messagesHost, row.title, row.message, row.publishedAt?.slice(0,10) || "Notice");
+          addButton(item, "Mark as read", () => {
+            try { service.markAnnouncementRead(row.communicationId, memberId); status("Announcement marked as read."); }
+            catch (error) { status(error.message, true); }
+          }, "secondary");
+        });
+      }
+    }
+    const itemsHost = $("studentLibraryList");
+    const activeItems = state.libraryItems.filter(row => row.status === "active");
+    if (itemsHost) {
+      if (!activeItems.length) empty(itemsHost, "The institution library catalogue is empty.");
+      else {
+        itemsHost.replaceChildren();
+        activeItems.forEach(row => {
+          const issued = state.libraryLoans.filter(loan => loan.itemId === row.itemId && loan.status === "issued").length;
+          card(itemsHost, row.title, [row.author, row.category, Math.max(0,row.totalCopies-issued)+" of "+row.totalCopies+" copies available"].filter(Boolean).join(" · "), "Library");
+        });
+      }
+    }
+    fillSelect("studentLibraryItem", activeItems.filter(row => state.libraryLoans.filter(loan => loan.itemId === row.itemId && loan.status === "issued").length < Number(row.totalCopies))
+      .map(row => ({value:row.itemId,label:row.title})), "Choose available library item");
+    const loansHost = $("studentLibraryLoans");
+    const loans = state.libraryLoans.filter(row => row.borrowerMembershipId === memberId).sort((a,b) => String(b.issuedDate||"").localeCompare(String(a.issuedDate||"")));
+    if (loansHost) {
+      if (!loans.length) empty(loansHost, "You have no library loans recorded.");
+      else {
+        loansHost.replaceChildren();
+        loans.forEach(row => {
+          const item = state.libraryItems.find(entry => entry.itemId === row.itemId);
+          card(loansHost, item?.title || "Library item", "Issued "+row.issuedDate+" · Due "+row.dueDate, row.status);
+        });
+      }
+    }
+  }
   function renderStudentResults() {
     const host = $("studentResultList"); if (!host) return;
     const rows = service.listPublishedResultsForStudent(actor.membershipId || resolveStudentMembership());
@@ -372,6 +416,10 @@
     setForm("libraryForm", form => service.addLibraryItem({
       title:val(form,"title"), author:val(form,"author"), isbn:val(form,"isbn"), category:val(form,"category"), copies:val(form,"copies")
     }));
+    setForm("studentLibraryIssueForm", form => service.issueLibraryItem({
+      itemId:val(form,"itemId"), borrowerMembershipId:actor.membershipId,
+      issuedDate:dateToday(), dueDate:val(form,"dueDate")
+    }));
     setForm("libraryIssueForm", form => service.issueLibraryItem({
       itemId:val(form,"itemId"), borrowerMembershipId:val(form,"borrowerMembershipId"),
       issuedDate:val(form,"issuedDate"), dueDate:val(form,"dueDate")
@@ -394,7 +442,7 @@
   }
   function renderAll() {
     if (!service) return;
-    renderAttendanceRoster(); renderAssessments(); renderResults(); renderCareer(); renderExcellence(); renderStudentResults();
+    renderAttendanceRoster(); renderAssessments(); renderResults(); renderCareer(); renderExcellence(); renderStudentResults(); renderStudentCampus();
   }
   async function initialiseWorkspace() {
     if (!window.UdbhavaInstitutionExpansion || !window.C10Storage || !institutionDb()) {
@@ -431,6 +479,7 @@
     if (page === "evaluation") status("Academic Evaluation ready · Studio papers connect to offline Campus assessments and published Learn results.");
     else if (page === "career") status(actor.role === "student" ? "Career workspace ready · browse opportunities and your mentoring activity." : "Career Development ready · manage opportunities, applications and mentoring.");
     else if (page === "excellence") status("Institutional Excellence ready · accreditation, alumni, library and in-app communication.");
+    else if (page === "student-campus") status("Institution hub ready · institution announcements and library circulation.");
     else status("Published student results loaded from the active institution.");
   }
   function start(initialAuth) {
