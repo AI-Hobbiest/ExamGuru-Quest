@@ -231,7 +231,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
           admissionDate:"2026-04-01",dateOfBirth:(localIndex<20?"2015-":"2011-")+String((index%12)+1).padStart(2,"0")+"-"+String((index%26)+1).padStart(2,"0"),
           studentPhone:"+91 8000 "+String(index+1).padStart(4,"0"),guardianName:parent.displayName,
           guardianRelationship:"Parent / guardian",guardianPhone:"+91 9000 "+String(branchIndex+1).padStart(4,"0"),
-          guardianEmail:parent.username,address:branch.name+" · Demo Residential Area",
+          guardianEmail:parent.username,address:branches[branchIndex].name+" · Demo Residential Area",
           programme:"CBSE",studyYear:localIndex<20?"Class 6":"Class 10",departmentId:department.departmentId,status:"active"
         });
       });
