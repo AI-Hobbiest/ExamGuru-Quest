@@ -9,7 +9,7 @@
 <div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div>
 <div class="expansion-status" id="expansionStatus" role="status">Preparing Career Development…</div>
 <section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Employability</p><h2>Placement opportunities</h2><p>Publish opportunities and track each student's progress through the application stages.</p></div></div>
-<form id="placementForm" class="expansion-form" data-staff-only>
+<form id="placementForm" class="expansion-form" data-staff-only data-placement-manager>
 <label>Opportunity title<input name="title" maxlength="140" placeholder="Graduate trainee programme" required></label>
 <label>Organisation<input name="organisation" maxlength="140" placeholder="Organisation name" required></label>
 <label>Role / programme<input name="roleTitle" maxlength="120" placeholder="Analyst / Internship"></label>
@@ -22,7 +22,7 @@
 <div class="expansion-record-list" id="placementApplicationList"></div>
 </section>
 <section class="expansion-panel" data-staff-only><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Student support</p><h2>Student mentoring</h2><p>Assign a teacher mentor and maintain dated check-ins with follow-up actions.</p></div></div>
-<form id="mentorForm" class="expansion-form">
+<form id="mentorForm" class="expansion-form" data-mentor-manager>
 <label>Student<select id="mentorStudent" name="studentMembershipId" required></select></label>
 <label>Mentor / teacher<select id="mentorTeacher" name="mentorMembershipId" required></select></label>
 <label class="expansion-wide">Mentoring focus<input name="focus" maxlength="240" placeholder="Career direction, interview preparation, academic support"></label>
