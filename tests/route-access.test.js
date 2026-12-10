@@ -45,6 +45,7 @@ const roleMatrix=require("node:fs").readFileSync("js/rbac-role-experience.js","u
 assert.ok(roleMatrix.includes("hod:{label:\"Head of Department\"")&&roleMatrix.includes("./teacher-workspace.html"),"role matrix includes HOD and the actual Teacher workspace route");
 const nav= shell;
 const peopleController=require("node:fs").readFileSync("js/institution-people.js","utf8");
+const peoplePage=require("node:fs").readFileSync("institution-people.html","utf8");
 const peopleStore=require("node:fs").readFileSync("js/institution-data-store.js","utf8");
 const userManagementPage=require("node:fs").readFileSync("user-management.html","utf8");
 const userManagementController=require("node:fs").readFileSync("js/iam-user-management.js","utf8");
