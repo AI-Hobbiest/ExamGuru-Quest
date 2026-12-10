@@ -463,10 +463,8 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     try{routeAccess=await loadRouteAccess();}catch(error){location.replace("./index.html?access=policy-unavailable");return;}
     const decision=routeAccess.evaluate(current.file,auth,location.search);
     if(!decision.allowed){location.replace(decision.redirect||routeAccess.landingFor(auth));return;}
-    document.body.style.visibility="";
     document.title=document.title.replace(/ExamGuru(?: Quest)?/gi,"Udbhava");
     window.ExamGuruAuthState=auth;
-    window.dispatchEvent(new CustomEvent("examguru-auth-state-ready",{detail:auth}));
     if(!["guest","student_pending"].includes(auth.role))loadKnowledgeAssistant(auth);
     if(!auth.localTestMode&&auth.role==="institution"){try{sessionStorage.setItem("examguru_active_role_v1",auth.institutionRole||"institution_viewer");sessionStorage.setItem("examguru_active_institution_v1",auth.institutionId||"");}catch(_){}}
     if(!auth.localTestMode&&auth.role==="admin"){try{sessionStorage.setItem("examguru_active_role_v1","platform_admin");}catch(_){}}
@@ -668,6 +666,9 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     try{const notice=sessionStorage.getItem("examguru_student_access_notice_v1");if(notice&&current.file==="admin.html"){const banner=node("div","c10-access-notice",notice);banner.setAttribute("role","status");banner.style.cssText="position:fixed;z-index:10020;top:76px;left:50%;transform:translateX(-50%);width:min(760px,calc(100% - 28px));padding:14px 18px;border:1px solid #d5a54a;border-radius:12px;background:#fff4d8;color:#654600;box-shadow:0 10px 30px rgba(0,0,0,.14);font-weight:700";document.body.appendChild(banner);sessionStorage.removeItem("examguru_student_access_notice_v1");}}catch(_){}
 
     if(subjectConfig)applyConfiguredSubjectVisibility(subjectConfig);
+    /* Reveal the workspace only after its role shell is mounted; page modules then hydrate as one first paint. */
+    window.dispatchEvent(new CustomEvent("examguru-auth-state-ready",{detail:auth}));
+    document.body.style.visibility="";
     window.addEventListener("keydown",event=>{if(event.key==="Escape")closeMenu();});
     window.addEventListener("hashchange",()=>{if(sidebar.classList.contains("open"))closeMenu();applySectionFocus();});
   }
