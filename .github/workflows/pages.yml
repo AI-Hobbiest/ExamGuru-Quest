@@ -162,6 +162,7 @@ jobs:
           node --check js/institution-expansion-service.js
           node --check js/institution-expansion-workspace.js
           node tests/institution-expansion-service.test.js
+          node tests/institution-expansion-routes.test.js
       - name: Assemble website files
         run: |
           set -euxo pipefail
