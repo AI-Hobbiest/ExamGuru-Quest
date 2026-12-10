@@ -16,7 +16,7 @@
 <label class="expansion-wide">Description<textarea name="description" rows="2" maxlength="1000"></textarea></label>
 <button class="expansion-button" type="submit">Add accreditation criterion</button>
 </form>
-<form id="evidenceForm" class="expansion-form">
+<form id="evidenceForm" class="expansion-form" data-evidence-contributor>
 <label>Criterion<select id="evidenceCriterion" name="criterionId" required></select></label>
 <label>Evidence title<input name="title" maxlength="180" required></label>
 <label class="expansion-wide">Document reference / URL<input name="reference" maxlength="500" placeholder="Local file reference or document URL (not uploaded)"></label>
@@ -45,18 +45,18 @@
 <label>Number of copies<input name="copies" type="number" min="1" max="10000" value="1" required></label>
 <button class="expansion-button" type="submit">Add library item</button>
 </form>
-<form id="libraryIssueForm" class="expansion-form">
+<form id="libraryIssueForm" class="expansion-form" data-library-circulator>
 <label>Library item<select id="libraryItem" name="itemId" required></select></label>
 <label>Borrower<select id="issueBorrower" name="borrowerMembershipId" required></select></label>
 <label>Issue date<input name="issuedDate" type="date"></label>
 <label>Due date<input name="dueDate" type="date" required></label>
 <button class="expansion-button secondary" type="submit">Issue item</button>
 </form>
-<div class="expansion-action-row"><label class="expansion-inline-field">Active loan<select id="libraryLoan"></select></label><button class="expansion-button secondary" id="returnLibraryLoan" type="button">Record return</button></div>
+<div class="expansion-action-row" data-library-circulator><label class="expansion-inline-field">Active loan<select id="libraryLoan"></select></label><button class="expansion-button secondary" id="returnLibraryLoan" type="button">Record return</button></div>
 <div class="expansion-record-list" id="libraryList"></div>
 </section>
 <section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">04 · Institutional communication</p><h2>Announcements</h2><p>Publish notices in the Udbhava workspace. Email, SMS and push delivery are not enabled in this local-first release.</p></div></div>
-<form id="announcementForm" class="expansion-form" data-governance-only>
+<form id="announcementForm" class="expansion-form" data-communication-manager>
 <label>Announcement title<input name="title" maxlength="180" required></label>
 <label>Audience<select name="audience"><option value="institution">Entire institution</option><option value="students">Students</option><option value="staff">Staff</option><option value="parents">Parents / guardians</option></select></label>
 <label class="expansion-wide">Message<textarea name="message" rows="3" maxlength="3000" required></textarea></label>
