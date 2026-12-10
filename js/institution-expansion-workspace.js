@@ -550,7 +550,7 @@
     if (page === "excellence") {
       document.querySelectorAll("[data-governance-only]").forEach(node => { node.hidden = !canGovern; });
     }
-    if (page === "evaluation" || page === "assessment") bindForms();
+    if (page === "evaluation" || page === "attendance" || page === "assessment") bindForms();
     if (page === "career") bindForms();
     if (page === "excellence") bindForms();
     if (page === "student-campus") bindForms();
@@ -560,7 +560,7 @@
       fillSelect("mentorTeacher", membershipRows("teacher"), "Choose mentor");
     }
     renderAll();
-    if (page === "evaluation") status("Attendance ready · daily class registers are available to authorised staff.");
+    if (page === "evaluation" || page === "attendance") status("Attendance ready · daily class registers are available to authorised staff.");
     else if (page === "assessment") status("Assessments ready · create examinations, record results and review published performance.");
     else if (page === "career") status(actor.role === "student" ? "Career workspace ready · browse opportunities and your mentoring activity." : "Career Development ready · manage opportunities, applications and mentoring.");
     else if (page === "excellence") status("Institutional Excellence ready · accreditation, alumni, library and in-app communication.");
