@@ -30,6 +30,7 @@ let currentInstitution = "";
 let sequence = 0;
 const iam = {
   key:"examguru_iam_local_v1",
+  allUsers:()=>clone(state.users),
   institutions:()=>state.institutions.filter(x=>x.status==="active"),
   createInstitution({name,institutionType}) {
     const item={institutionId:"INST-DEMO-"+(++sequence),name,institutionType,status:"active"};
