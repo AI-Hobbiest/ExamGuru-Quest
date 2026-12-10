@@ -217,8 +217,28 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       [adminUser,viewerUser,...hodUsers,...teacherUsers.flat(2),...nonTeachingUsers,...parentUsers,...studentUsers].forEach(user=>env.userIds.push(user.userId));
       studentUsers.forEach((student,index)=>{
         const branchIndex=Math.floor(index/40),localIndex=index%40,classId=localIndex<20?classesByBranch[branchIndex].class6.classId:classesByBranch[branchIndex].class10.classId;
+        const departmentIndex=localIndex<20?0:1,department=departments[branchIndex*2+departmentIndex],parent=parentUsers[branchIndex];
         data.enrolStudent({studentMembershipId:studentMemberships[index],classId,academicYear:"2026–27"});
         data.linkGuardian({parentMembershipId:parentMemberships[branchIndex],studentMembershipId:studentMemberships[index],relationship:"Parent/guardian"});
+        data.saveStudentProfile({
+          membershipId:studentMemberships[index],admissionNo:"DEMO-"+String(index+1).padStart(3,"0"),
+          admissionDate:"2026-04-01",dateOfBirth:"2010-"+String((index%12)+1).padStart(2,"0")+"-"+String((index%26)+1).padStart(2,"0"),
+          studentPhone:"+65 8000 "+String(index+1).padStart(4,"0"),guardianName:parent.displayName,
+          guardianRelationship:"Parent / guardian",guardianPhone:"+65 9000 "+String(branchIndex+1).padStart(4,"0"),
+          guardianEmail:parent.username,address:branch.name+" · Demo Residential Area",
+          programme:"CBSE",studyYear:localIndex<20?"Class 6":"Class 10",departmentId:department.departmentId,status:"active"
+        });
+      });
+      hodUsers.forEach((user,index)=>{
+        const branchIndex=Math.floor(index/2),departmentIndex=index%2,department=departments[index];
+        data.saveStaffProfile({employeeCode:"DEMO-HOD-"+(branchIndex+1)+"-"+(departmentIndex+1),membershipId:user.roles.find(role=>role.role==="teacher").membershipId,staffCategory:"teaching",branchId:branches[branchIndex].branchId,departmentId:department.departmentId,designation:"Head of Department",employmentType:"full_time",qualification:"M.Ed.",expertise:departmentNames[departmentIndex],joinedDate:"2022-06-01",workEmail:user.username,workPhone:"+65 6000 "+String(index+1).padStart(4,"0"),status:"active"});
+      });
+      teacherUsers.forEach((branchRows,branchIndex)=>branchRows.forEach((faculty,departmentIndex)=>faculty.forEach((user,staffIndex)=>{
+        data.saveStaffProfile({employeeCode:"DEMO-FAC-"+(branchIndex+1)+"-"+(departmentIndex+1)+"-"+(staffIndex+1),membershipId:user.roles.find(role=>role.role==="teacher").membershipId,staffCategory:"teaching",branchId:branches[branchIndex].branchId,departmentId:departments[branchIndex*2+departmentIndex].departmentId,designation:"Teacher",employmentType:"full_time",qualification:"B.Ed.",expertise:departmentNames[departmentIndex],joinedDate:"2023-06-01",workEmail:user.username,workPhone:"+65 6100 "+String(branchIndex*10+departmentIndex*3+staffIndex+1).padStart(4,"0"),status:"active"});
+      })));
+      nonTeachingUsers.forEach((user,index)=>{
+        const branchIndex=Math.floor(index/2),departmentIndex=index%2;
+        data.saveStaffProfile({employeeCode:"DEMO-OPS-"+(branchIndex+1)+"-"+(departmentIndex+1),membershipId:user.roles.find(role=>role.role==="institution_viewer").membershipId,staffCategory:"non_teaching",branchId:branches[branchIndex].branchId,departmentId:departments[index].departmentId,designation:"Administrative Support",employmentType:"full_time",qualification:"Diploma",expertise:"Campus Administration",joinedDate:"2023-06-01",workEmail:user.username,workPhone:"+65 6200 "+String(index+1).padStart(4,"0"),status:"active"});
       });
       const student6Index=0,student10Index=20;
       env.accounts = {
