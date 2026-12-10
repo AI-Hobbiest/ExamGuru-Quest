@@ -55,7 +55,8 @@
 
   function ensureGenericTeacher(iam, institutionId, branchId, suffix, code, displayName) {
     const safeCode = clean(code).replace(/[^a-z0-9]/gi, "").toLowerCase().slice(0, 8) || "staff";
-    const username = ("demo.fac." + suffix + "." + safeCode).slice(0, 32);
+    const campusCode = clean(branchId).replace(/[^a-z0-9]/gi, "").toLowerCase().slice(-4) || "camp";
+    const username = ("demo.fac." + suffix + "." + safeCode + "." + campusCode).slice(0, 32);
     let user = iam.findUser(username);
     if (!user) {
       user = iam.createUser({
@@ -231,28 +232,35 @@
     const relevantSubjects = subjects.filter(subject => usedSubjectIds.has(subject.subjectId));
     const suffix = institutionSuffix(institutionId);
     const initialTeachers = institutionTeachers(iam, institutionId);
-    const teacherBySubject = {};
+    const teacherByCampusSubject = {};
     const usedTeacherMemberships = new Set();
 
-    relevantSubjects.forEach((subject, index) => {
+    pairs.forEach((pair, index) => {
+      const campusId = String(pair.classRow.branchId || "");
+      const key = campusId + "::" + pair.subject.subjectId;
+      if (teacherByCampusSubject[key]) return;
       const assignedRow = (state.assignments || []).find(row =>
-        active(row) && row.subjectId === subject.subjectId &&
+        active(row) && row.subjectId === pair.subject.subjectId &&
+        (state.classes || []).some(cls => cls.classId === row.classId && String(cls.branchId || "") === campusId) &&
         findTeacherByMembership(iam, institutionId, row.teacherMembershipId)
       );
       let teacher = assignedRow
         ? findTeacherByMembership(iam, institutionId, assignedRow.teacherMembershipId)
         : null;
+      if (teacher && teacher.membership.branchId && String(teacher.membership.branchId) !== campusId) teacher = null;
       if (!teacher) {
-        teacher = initialTeachers.find(item => !usedTeacherMemberships.has(item.membership.membershipId)) || null;
+        teacher = initialTeachers.map(item => findTeacherByMembership(iam, institutionId, item.membership.membershipId))
+          .find(item => item && !usedTeacherMemberships.has(item.membership.membershipId) &&
+            (!item.membership.branchId || String(item.membership.branchId) === campusId)) || null;
       }
       if (!teacher) {
-        const code = subject.code || subject.subjectId || ("subject" + (index + 1));
+        const code = pair.subject.code || pair.subject.subjectId || ("subject" + (index + 1));
         teacher = ensureGenericTeacher(
-          iam, institutionId, classes[0].branchId, suffix, code,
-          clean(subject.name) + " Faculty"
+          iam, institutionId, pair.classRow.branchId, suffix, code,
+          clean(pair.subject.name) + " Faculty"
         );
       }
-      teacherBySubject[subject.subjectId] = teacher;
+      teacherByCampusSubject[key] = teacher;
       usedTeacherMemberships.add(teacher.membership.membershipId);
     });
 
@@ -266,10 +274,8 @@
 
       state = data.getStateFor(institutionId);
       department = (state.departments || []).find(row => row.departmentId === department.departmentId);
-      const teacher = teacherBySubject[subject.subjectId];
-      if (!(department.memberIds || []).includes(teacher.membership.membershipId)) {
-        data.addDepartmentMember(department.departmentId, teacher.membership.membershipId);
-      }
+      const subjectTeachers = [...new Map(pairs.filter(pair => pair.subject.subjectId === subject.subjectId).map(pair => teacherByCampusSubject[String(pair.classRow.branchId || "") + "::" + subject.subjectId]).filter(Boolean).map(item => [item.membership.membershipId,item])).values()];
+      subjectTeachers.forEach(teacher => { if (!(department.memberIds || []).includes(teacher.membership.membershipId)) data.addDepartmentMember(department.departmentId, teacher.membership.membershipId); });
 
       const departmentClassIds = pairs
         .filter(pair => pair.subject.subjectId === subject.subjectId)
@@ -285,7 +291,7 @@
       department = state.departments.find(row => row.departmentId === department.departmentId);
       const existingHod = findTeacherByMembership(iam, institutionId, department.hodMembershipId);
       if (!existingHod || !(department.memberIds || []).includes(department.hodMembershipId)) {
-        data.appointHod(department.departmentId, teacher.membership.membershipId);
+        data.appointHod(department.departmentId, subjectTeachers[0]?.membership.membershipId || teacher.membership.membershipId);
       }
       departmentsBySubject[subject.subjectId] = department.departmentId;
     });
@@ -321,7 +327,7 @@
       state = data.getStateFor(institutionId);
       const classRow = pair.classRow;
       const subject = pair.subject;
-      const teacher = teacherBySubject[subject.subjectId];
+      const teacher = teacherByCampusSubject[String(classRow.branchId || "") + "::" + subject.subjectId];
       const assigned = (state.assignments || []).some(row =>
         active(row) && row.classId === classRow.classId &&
         row.subjectId === subject.subjectId &&
@@ -395,7 +401,7 @@
           row.subjectId === subject.subjectId && row.sessionType === "lab"
         );
         if (existingLab) return;
-        const teacher = teacherBySubject[subject.subjectId];
+        const teacher = teacherByCampusSubject[String(classRow.branchId || "") + "::" + subject.subjectId];
         let saved = false;
         for (const size of labSizes) {
           for (const dayOfWeek of workingDays) {
@@ -428,7 +434,7 @@
     if (policy.minWeeklyHours == null && policy.maxWeeklyHours == null) {
       data.saveWorkloadPolicy({ minWeeklyHours: 2, maxWeeklyHours: 12 });
     }
-    const allStaff = [...Object.values(teacherBySubject), supportTeacher];
+    const allStaff = [...Object.values(teacherByCampusSubject), supportTeacher];
     const staffMemberships = [...new Map(allStaff.map(item =>
       [item.membership.membershipId, item]
     )).values()];
