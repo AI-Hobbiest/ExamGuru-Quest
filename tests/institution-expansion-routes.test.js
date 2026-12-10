@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const service = require("../js/institution-expansion-service.js");
 const files = {
-  evaluation:"institution-evaluation.html",
+  attendance:"institution-evaluation.html",
   assessment:"institution-assessments.html",
   career:"institution-career.html",
   excellence:"institution-excellence.html",
