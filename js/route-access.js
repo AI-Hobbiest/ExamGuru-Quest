@@ -33,6 +33,7 @@
     "institution-people.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "institution-content.html":["platform_admin","school_admin"],
     "institution-evaluation.html":["platform_admin","school_admin","principal","hod","teacher"],
+    "institution-assessments.html":["platform_admin","school_admin","principal","hod","teacher"],
     "institution-career.html":["platform_admin","school_admin","principal","hod","teacher","student"],
     "institution-excellence.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "student-results.html":["student"],
