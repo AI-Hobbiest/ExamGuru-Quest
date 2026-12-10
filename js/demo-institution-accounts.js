@@ -273,17 +273,31 @@
     });
 
     const teacher = iam.findUser("BhanuProf"), teacherMembership = membership(teacher,"teacher",tenant.institution.institutionId);
-    state = data.getStateFor(tenant.institution.institutionId);
-    const department = (state.departments || []).find(row => row.code === "SCI");
-    if (!department) throw new Error("The Science department could not be found.");
-    data.setDepartmentClasses(department.departmentId, classes.map(row => row.classId));
-    state = data.getStateFor(tenant.institution.institutionId);
-    for (const cls of classes) {
-      if (!(state.assignments || []).some(row => row.teacherMembershipId === teacherMembership.membershipId && row.classId === cls.classId && row.subjectId === subjects[0].subjectId && row.status !== "inactive")) {
-        data.assignTeacher({teacherMembershipId:teacherMembership.membershipId,classId:cls.classId,subjectId:subjects[0].subjectId});
-        state = data.getStateFor(tenant.institution.institutionId);
+    const teacherByBranch = branches.map((branch,index) => index===0
+      ? {user:teacher,membership:teacherMembership}
+      : (() => {
+          const user=ensureUser(iam,{username:"demo.faculty."+String(branch.code).toLowerCase(),displayName:"Demo Faculty · "+branch.name,role:"teacher",institutionId:tenant.institution.institutionId,branchId:branch.branchId});
+          return {user,membership:membership(user,"teacher",tenant.institution.institutionId)};
+        })()
+    );
+    branches.forEach((branch,index)=>{
+      state=data.getStateFor(tenant.institution.institutionId);
+      const code="SCI-"+branch.code;
+      let department=(state.departments||[]).find(row=>row.code===code||index===0&&row.code==="SCI");
+      if(!department)department=data.createDepartment("Science · "+branch.name,code);
+      state=data.getStateFor(tenant.institution.institutionId);
+      department=state.departments.find(row=>row.departmentId===department.departmentId);
+      const staffMembership=teacherByBranch[index].membership.membershipId;
+      if(!(department.memberIds||[]).includes(staffMembership))data.addDepartmentMember(department.departmentId,staffMembership);
+      data.setDepartmentClasses(department.departmentId,[classes[index].classId]);
+      state=data.getStateFor(tenant.institution.institutionId);
+      department=state.departments.find(row=>row.departmentId===department.departmentId);
+      if(!department.hodMembershipId)data.appointHod(department.departmentId,staffMembership);
+      state=data.getStateFor(tenant.institution.institutionId);
+      if(!(state.assignments||[]).some(row=>row.teacherMembershipId===staffMembership&&row.classId===classes[index].classId&&row.subjectId===subjects[0].subjectId&&row.status!=="inactive")){
+        data.assignTeacher({teacherMembershipId:staffMembership,classId:classes[index].classId,subjectId:subjects[0].subjectId});
       }
-    }
+    });
 
     for (let number = 1; number <= 200; number++) {
       const branchIndex = Math.floor((number - 1) / 40);
