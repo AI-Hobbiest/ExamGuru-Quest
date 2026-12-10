@@ -1,31 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Attendance | Udbhava</title><link rel="stylesheet" href="./css/app-shell.css">
-<link rel="stylesheet" href="./css/udbhava-signature.css">
-<link rel="stylesheet" href="./css/udbhava-signature-system.css">
-<link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-campus-feedback-v1"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Attendance | Udbhava</title><link rel="stylesheet" href="./css/app-shell.css"><link rel="stylesheet" href="./css/udbhava-signature.css"><link rel="stylesheet" href="./css/udbhava-signature-system.css"><link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-campus-feedback-v1"></head>
 <body data-expansion-page="attendance">
 <main class="expansion-shell">
-<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus · Phase 3</p><h1>Attendance</h1><p>Manage daily attendance for each class and review attendance history.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
-<div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div>
-<div class="expansion-status" id="expansionStatus" role="status">Preparing Academic Evaluation…</div>
-
-<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">03 · Evaluation & publishing</p><h2>Record student results</h2><p>Enter marks from handwritten answer booklets. Publish results to make them visible in the student's Learn workspace.</p></div><a class="expansion-text-link" href="./student-results.html">Learn results ↗</a></div>
-<form id="resultForm" class="expansion-form">
-<label>Assessment<select id="resultAssessment" name="assessmentId" required></select></label>
-<label>Student<select id="resultStudent" name="studentMembershipId" required></select></label>
-<label>Marks awarded<input name="marks" type="number" min="0" step="0.5" required></label>
-<label>Grade / band<input name="grade" maxlength="12" placeholder="A / Distinction"></label>
-<label class="expansion-wide">Feedback<textarea name="feedback" rows="2" maxlength="500" placeholder="Feedback for the student (optional)"></textarea></label>
-<button class="expansion-button" type="submit">Save result</button>
-<button class="expansion-button secondary" id="publishResults" data-results-publisher type="button">Publish results to Learn</button>
+<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus · Academic Operations</p><h1>Attendance</h1><p>Record and review daily attendance by class and date. Assessment creation and examination reporting have their own dedicated workspace.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
+<div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div><div class="expansion-status" id="expansionStatus" role="status">Preparing Attendance…</div>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Daily operations</p><h2>Attendance</h2><p>Mark the enrolled roster against a class and date. Re-saving updates the same daily register.</p></div></div>
+<form id="attendanceForm" class="expansion-form">
+<label>Class / cohort<select id="attendanceClass" name="classId" required></select></label>
+<label>Date<input id="attendanceDate" name="date" type="date" required></label>
+<div class="expansion-roster" id="attendanceRoster"><p class="expansion-empty">Choose a class to load its enrolled students.</p></div>
+<button class="expansion-button" type="submit">Save attendance</button>
 </form>
-<div class="expansion-record-list" id="resultList"></div>
 </section>
-</main><script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script>
-<script src="./js/storage.js"></script>
-<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
-<script src="./js/institution-data-store.js?v=20261209-leave-balances-v1"></script>
-<script src="./js/institution-content-store.js?v=20261127-demo-lifecycle-v1"></script>
-<script src="./js/institution-expansion-service.js?v=20261210-phases-3-5-v1"></script>
-<script src="./js/institution-expansion-workspace.js?v=20261210-phases-3-5-v1"></script>
-<script src="./js/app-shell.js?v=20261210-phases-3-5-v1"></script></body></html>
+</main>
+<script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script><script src="./js/storage.js"></script>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script><script src="./js/institution-data-store.js?v=20261209-leave-balances-v1"></script>
+<script src="./js/institution-expansion-service.js?v=20261210-campus-feedback-v1"></script><script src="./js/institution-expansion-workspace.js?v=20261210-campus-feedback-v1"></script><script src="./js/app-shell.js?v=20261210-campus-feedback-v1"></script></body></html>
