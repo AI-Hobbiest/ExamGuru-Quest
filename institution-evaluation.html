@@ -17,7 +17,7 @@
 </form>
 </section>
 <section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Studio → Campus</p><h2>Offline examinations</h2><p>Choose a saved question-paper snapshot from Exam Paper Studio. The selected version is frozen into the institution assessment.</p></div><a class="expansion-text-link" href="./admin.html#tab-exam-papers">Open Studio ↗</a></div>
-<form id="assessmentForm" class="expansion-form">
+<form id="assessmentForm" class="expansion-form" data-assessment-manager>
 <label>Class / cohort<select id="assessmentClass" name="classId" required></select></label>
 <label>Campus subject<select id="assessmentSubject" name="subjectId" required></select></label>
 <label>Exam date<input name="examDate" type="date"></label>
@@ -36,7 +36,7 @@
 <label>Grade / band<input name="grade" maxlength="12" placeholder="A / Distinction"></label>
 <label class="expansion-wide">Feedback<textarea name="feedback" rows="2" maxlength="500" placeholder="Feedback for the student (optional)"></textarea></label>
 <button class="expansion-button" type="submit">Save result</button>
-<button class="expansion-button secondary" id="publishResults" type="button">Publish results to Learn</button>
+<button class="expansion-button secondary" id="publishResults" data-results-publisher type="button">Publish results to Learn</button>
 </form>
 <div class="expansion-record-list" id="resultList"></div>
 </section>
