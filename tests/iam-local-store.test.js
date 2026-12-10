@@ -104,15 +104,15 @@ function legacyState(users) {
   assert.throws(()=>context.iam.createUser({
     username:"multi.campus.teacher",displayName:"Multi Campus Teacher",
     roles:[
-      {role:"teacher",institutionId:"INST-LEGACY",branchId:"BR-ONE"},
-      {role:"teacher",institutionId:"INST-SECOND",branchId:"BR-TWO"}
+      {role:"teacher",institutionId:"INST-LEGACY"},
+      {role:"teacher",institutionId:"INST-SECOND"}
     ]
   }),/only one campus/i,"a new Teacher account cannot be registered to two campuses");
   const teacher=context.iam.createUser({
     username:"single.campus.teacher",displayName:"Single Campus Teacher",
-    roles:[{role:"teacher",institutionId:"INST-LEGACY",branchId:"BR-ONE"}]
+    roles:[{role:"teacher",institutionId:"INST-LEGACY"}]
   });
-  assert.throws(()=>context.iam.assignRole(teacher.userId,"teacher","INST-SECOND",{branchId:"BR-TWO"}),/only one campus/i,
+  assert.throws(()=>context.iam.assignRole(teacher.userId,"teacher","INST-SECOND",{}),/only one campus/i,
     "an existing Teacher cannot receive a second campus membership");
 }
 
