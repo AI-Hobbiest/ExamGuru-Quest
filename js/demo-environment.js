@@ -143,48 +143,82 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       env.classes = {class6:class6.classId,class10:class10.classId,byBranch:classesByBranch.map(row=>({branchId:row.branch.branchId,class6:row.class6.classId,class10:row.class10.classId}))};
       const username = text(options.accountUsername);
       if (username && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username) && !/^[a-z0-9._-]{3,32}$/i.test(username)) throw new Error("Enter a valid demo-account username using the normal account format.");
-      const hodUsers = [], teacherUsers = [[],[]], nonTeachingUsers = [], parentUsers = [], studentUsers = [];
-      const adminUser = iam.createUser({username:username||("demo.admin."+suffix+"@examguru.demo"),displayName:"Ananya Menon",roles:[{role:"school_admin",institutionId:env.institutionId,branchId:branches[0].branchId}],branchId:branches[0].branchId});
-      const viewerUser = iam.createUser({username:"demo.viewer."+suffix+"@examguru.demo",displayName:"Arjun Menon",roles:[{role:"institution_viewer",institutionId:env.institutionId}],branchId:branches[0].branchId});
-      const departmentNames=["Science","Mathematics"], hodNames=["Kavya Nair","Meera Iyer"];
-      const teacherNames=[["Rohan Iyer","Vikram Das","Neha Patel"],["Arjun Kumar","Ishita Roy","Rahul Rao"]];
-      const nonTeachingNames=["Sanjay Menon","Priya Shah"];
-      departmentNames.forEach((department,index)=>{
-        hodUsers.push(iam.createUser({username:"demo.hod"+(index+1)+"."+suffix+"@examguru.demo",displayName:hodNames[index],roles:[{role:"teacher",institutionId:env.institutionId}]}));
-        teacherUsers[index]=teacherNames[index].map((displayName,staffIndex)=>iam.createUser({username:"demo.teacher"+(index+1)+"."+(staffIndex+1)+"."+suffix+"@examguru.demo",displayName,roles:[{role:"teacher",institutionId:env.institutionId}]}));
-        nonTeachingUsers.push(iam.createUser({username:"demo.nonteaching"+(index+1)+"."+suffix+"@examguru.demo",displayName:nonTeachingNames[index],roles:[{role:"institution_viewer",institutionId:env.institutionId}]}));
-      });
-      branches.forEach((branch,index)=>{
-        parentUsers.push(iam.createUser({username:"demo.parent"+(index+1)+"."+suffix+"@examguru.demo",displayName:["Meera Sharma","Sanjay Nair","Priya Menon","Rahul Rao","Kiran Shah"][index],roles:[{role:"parent",institutionId:env.institutionId,branchId:branch.branchId}],branchId:branch.branchId}));
+      const hodUsers = [], teacherUsers = [], nonTeachingUsers = [], parentUsers = [], studentUsers = [], departments = [];
+      const departmentNames=["Science","Mathematics"];
+      const teacherNames=["Faculty One","Faculty Two","Faculty Three"];
+      branches.forEach((branch,branchIndex)=>{
+        teacherUsers[branchIndex]=[];
+        departmentNames.forEach((departmentName,departmentIndex)=>{
+          const code=(departmentIndex===0?"SCI":"MAT")+"-"+branch.code;
+          const hod=iam.createUser({
+            username:"demo.hod"+(branchIndex+1)+"."+(departmentIndex+1)+"."+suffix+"@examguru.demo",
+            displayName:"HOD · "+departmentName+" · "+branch.name,
+            roles:[{role:"teacher",institutionId:env.institutionId,branchId:branch.branchId}],
+            branchId:branch.branchId
+          });
+          hodUsers.push(hod);
+          const faculty=teacherNames.map((name,staffIndex)=>iam.createUser({
+            username:"demo.teacher"+(branchIndex+1)+"."+(departmentIndex+1)+"."+(staffIndex+1)+"."+suffix+"@examguru.demo",
+            displayName:name+" · "+departmentName+" · "+branch.name,
+            roles:[{role:"teacher",institutionId:env.institutionId,branchId:branch.branchId}],
+            branchId:branch.branchId
+          }));
+          teacherUsers[branchIndex][departmentIndex]=faculty;
+          const nonTeaching=iam.createUser({
+            username:"demo.nonteaching"+(branchIndex+1)+"."+(departmentIndex+1)+"."+suffix+"@examguru.demo",
+            displayName:"Campus Support · "+departmentName+" · "+branch.name,
+            roles:[{role:"institution_viewer",institutionId:env.institutionId,branchId:branch.branchId}],
+            branchId:branch.branchId
+          });
+          nonTeachingUsers.push(nonTeaching);
+          const department=data.createDepartment(departmentName+" · "+branch.name,code);
+          departments.push(department);
+          const hodMembership=hod.roles.find(role=>role.role==="teacher").membershipId;
+          const teacherMemberships=faculty.map(user=>user.roles.find(role=>role.role==="teacher").membershipId);
+          const members=[hodMembership,...teacherMemberships];
+          members.forEach(membershipId=>data.addDepartmentMember(department.departmentId,membershipId));
+          data.appointHod(department.departmentId,hodMembership);
+          const classRow=departmentIndex===0?classesByBranch[branchIndex].class6:classesByBranch[branchIndex].class10;
+          data.setDepartmentClasses(department.departmentId,[classRow.classId]);
+          data.assignTeacher({teacherMembershipId:hodMembership,classId:classRow.classId,subjectId:subjects[departmentIndex].subjectId});
+          faculty.forEach(user=>data.assignTeacher({
+            teacherMembershipId:user.roles.find(role=>role.role==="teacher").membershipId,
+            classId:classRow.classId,subjectId:subjects[departmentIndex].subjectId
+          }));
+        });
+        parentUsers.push(iam.createUser({
+          username:"demo.parent"+(branchIndex+1)+"."+suffix+"@examguru.demo",
+          displayName:"Parent / Guardian · "+branch.name,
+          roles:[{role:"parent",institutionId:env.institutionId,branchId:branch.branchId}],
+          branchId:branch.branchId
+        }));
         for(let localIndex=0;localIndex<40;localIndex++){
-          const classId=localIndex<20?classesByBranch[index].class6.classId:classesByBranch[index].class10.classId;
-          const classLabel=localIndex<20?"6":"10", number=index*40+localIndex+1;
-          studentUsers.push(iam.createUser({username:"demo.student"+String(number).padStart(3,"0")+"."+suffix+"@examguru.demo",displayName:"Learner "+String(number).padStart(3,"0"),roles:[{role:"student",institutionId:env.institutionId,branchId:branch.branchId}],classId,branchId:branch.branchId,category:"school",contentClassId:classLabel}));
+          const classId=localIndex<20?classesByBranch[branchIndex].class6.classId:classesByBranch[branchIndex].class10.classId;
+          const classLabel=localIndex<20?"6":"10", number=branchIndex*40+localIndex+1;
+          studentUsers.push(iam.createUser({
+            username:"demo.student"+String(number).padStart(3,"0")+"."+suffix+"@examguru.demo",
+            displayName:"Learner "+String(number).padStart(3,"0"),
+            roles:[{role:"student",institutionId:env.institutionId,branchId:branch.branchId}],
+            classId,branchId:branch.branchId,category:"school",contentClassId:classLabel
+          }));
         }
       });
-      [adminUser,viewerUser,...hodUsers,...teacherUsers.flat(),...nonTeachingUsers,...parentUsers,...studentUsers].forEach(user=>env.userIds.push(user.userId));
+      const viewerUser=iam.createUser({
+        username:"demo.viewer."+suffix+"@examguru.demo",displayName:"Institution Viewer",
+        roles:[{role:"institution_viewer",institutionId:env.institutionId,branchId:branches[0].branchId}],
+        branchId:branches[0].branchId
+      });
       const adminMembership=adminUser.roles.find(role=>role.role==="school_admin").membershipId;
       const hodMemberships=hodUsers.map(user=>user.roles.find(role=>role.role==="teacher").membershipId);
-      const teacherMemberships=teacherUsers.map(group=>group.map(user=>user.roles.find(role=>role.role==="teacher").membershipId));
+      const teacherMemberships=teacherUsers.map(branch=>branch.map(department=>department.map(user=>user.roles.find(role=>role.role==="teacher").membershipId)));
       const nonTeachingMemberships=nonTeachingUsers.map(user=>user.roles.find(role=>role.role==="institution_viewer").membershipId);
       const parentMemberships=parentUsers.map(user=>user.roles.find(role=>role.role==="parent").membershipId);
       const studentMemberships=studentUsers.map(user=>user.roles.find(role=>role.role==="student").membershipId);
+      [adminUser,viewerUser,...hodUsers,...teacherUsers.flat(2),...nonTeachingUsers,...parentUsers,...studentUsers].forEach(user=>env.userIds.push(user.userId));
       studentUsers.forEach((student,index)=>{
         const branchIndex=Math.floor(index/40),localIndex=index%40,classId=localIndex<20?classesByBranch[branchIndex].class6.classId:classesByBranch[branchIndex].class10.classId;
         data.enrolStudent({studentMembershipId:studentMemberships[index],classId,academicYear:"2026–27"});
         data.linkGuardian({parentMembershipId:parentMemberships[branchIndex],studentMembershipId:studentMemberships[index],relationship:"Parent/guardian"});
-      });
-      const departments=departmentNames.map((name,index)=>data.createDepartment(name,index===0?"SCI":"MAT"));
-      departments.forEach((department,index)=>{
-        const members=[hodMemberships[index],...teacherMemberships[index]];
-        members.forEach(membershipId=>data.addDepartmentMember(department.departmentId,membershipId));
-        data.appointHod(department.departmentId,hodMemberships[index]);
-        const classKey=index===0?"class6":"class10";
-        data.setDepartmentClasses(department.departmentId,classesByBranch.map(row=>row[classKey].classId));
-        classesByBranch.forEach((row,branchIndex)=>{
-          const teacherMembershipId=branchIndex===0?hodMemberships[index]:teacherMemberships[index][(branchIndex-1)%3];
-          data.assignTeacher({teacherMembershipId,classId:row[classKey].classId,subjectId:subjects[index].subjectId});
-        });
       });
       const student6Index=0,student10Index=20;
       env.accounts = {
