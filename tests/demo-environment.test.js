@@ -53,7 +53,7 @@ const iam = {
 function persistIam(){localStorage.setItem(iam.key,JSON.stringify(state));}
 const data = {
   key:"examguru_institution_data_v1",
-  setInstitution(id){currentInstitution=id;sessionStorage.setItem("examguru_active_institution_v1",id);institutionData[id] ||= {branches:[],grades:[],subjects:[],classes:[],departments:[],assignments:[],enrolments:[],guardianLinks:[]};persistData();},
+  setInstitution(id){currentInstitution=id;sessionStorage.setItem("examguru_active_institution_v1",id);institutionData[id] ||= {branches:[],grades:[],subjects:[],classes:[],departments:[],assignments:[],enrolments:[],guardianLinks:[],studentProfiles:[],staffProfiles:[]};persistData();},
   createBranch(name,code){const x={branchId:"BR-"+(++sequence),name,code};institutionData[currentInstitution].branches.push(x);persistData();return x;},
   createGrade(name,code){const x={gradeId:"GR-"+(++sequence),name,code};institutionData[currentInstitution].grades.push(x);persistData();return x;},
   createSubject(name,code){const x={subjectId:"SUB-"+(++sequence),name,code};institutionData[currentInstitution].subjects.push(x);persistData();return x;},
@@ -65,6 +65,8 @@ const data = {
   enrolStudent(args){institutionData[currentInstitution].enrolments.push(args);persistData();},
   assignTeacher(args){institutionData[currentInstitution].assignments.push(args);persistData();},
   linkGuardian(args){institutionData[currentInstitution].guardianLinks.push(args);persistData();},
+  saveStudentProfile(args){institutionData[currentInstitution].studentProfiles.push(args);persistData();return args;},
+  saveStaffProfile(args){institutionData[currentInstitution].staffProfiles.push(args);persistData();return args;},
   getStateFor(id){return clone(institutionData[id]||{});},
   removeDemoEnvironment(id,environmentId){if(state.institutions.find(x=>x.institutionId===id)?.demoEnvironmentId!==environmentId)return false;delete institutionData[id];persistData();return true;}
 };
@@ -123,6 +125,8 @@ assert.equal(created.accounts.students.length,200,"two hundred student profiles 
 assert.equal(created.accounts.branches.length,5,"five branch profiles are created");
 assert.equal(api.previewOptions().length,55,"Institution Admin, campus-scoped HODs and teachers, non-teaching staff, Viewer, Parent and Student previews are available");
 assert.equal(data.getStateFor(created.institutionId).guardianLinks.length,200,"each demo learner is linked to a branch parent");
+assert.equal(data.getStateFor(created.institutionId).studentProfiles.length,200,"every demo student has an editable master profile");
+assert.equal(data.getStateFor(created.institutionId).staffProfiles.length,50,"every demo HOD, teacher and non-teaching staff member has an editable profile");
 assert.equal(data.getStateFor(created.institutionId).departments.length,10,"each campus receives its own Science and Mathematics departments");
 assert.ok(data.getStateFor(created.institutionId).departments.every(department=>department.memberIds.length===4&&department.hodMembershipId&&department.classIds.length===1),"each campus department has three teachers plus one HOD and its own class cohort");
 assert.equal(data.getStateFor(created.institutionId).assignments.length,40,"each campus HOD and its three teachers are assigned within that campus");
