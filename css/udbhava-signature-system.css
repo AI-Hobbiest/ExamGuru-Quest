@@ -368,8 +368,6 @@ body.c10-shell-ready .c10-header-signout{display:inline-flex!important;align-ite
  body.c10-shell-ready .c10-mobilebar.has-workspace-switcher{
   grid-template-columns:44px 34px minmax(120px,1fr) minmax(112px,170px) 44px max-content!important;
  }
- body.c10-shell-ready .c10-sidebar{top:68px!important}
- body.c10-shell-ready .c10-nav-scrim{top:68px!important}
  body.c10-shell-ready .c10-theme-toggle{justify-self:center!important}
  body.c10-shell-ready .c10-header-signout{justify-self:end!important}
 }
@@ -461,5 +459,42 @@ body.c10-shell-ready .c10-mobilebar > .c10-approval-action{
  }
  body.c10-shell-ready .c10-mobilebar.has-workspace-switcher.has-approval-action{
   grid-template-columns:36px minmax(0,1fr) 76px 32px 34px max-content!important;
+ }
+}
+
+/* Desktop and iPad: navigation remains pinned open; only phone widths use the drawer. */
+@media(min-width:701px){
+ body.c10-shell-ready .c10-menu-toggle{display:none!important}
+ body.c10-shell-ready .c10-sidebar{
+  top:0!important;left:0!important;bottom:0!important;
+  width:var(--c10-sidebar-width)!important;transform:none!important;
+ }
+ body.c10-shell-ready .c10-nav-scrim{display:none!important}
+ body.c10-shell-ready .c10-mobilebar{
+  grid-template-columns:36px minmax(90px,1fr) 44px max-content!important;
+ }
+ body.c10-shell-ready .c10-mobilebar.has-workspace-switcher{
+  grid-template-columns:36px minmax(90px,1fr) minmax(112px,170px) 44px max-content!important;
+ }
+ body.c10-shell-ready .c10-mobilebar.has-approval-action{
+  grid-template-columns:36px minmax(90px,1fr) 40px 44px max-content!important;
+ }
+ body.c10-shell-ready .c10-mobilebar.has-workspace-switcher.has-approval-action{
+  grid-template-columns:36px minmax(70px,1fr) minmax(96px,140px) 40px 44px max-content!important;
+ }
+}
+@media(min-width:701px) and (max-width:900px){
+ body.c10-shell-ready .c10-mobilebar{gap:6px!important;padding:0 8px!important}
+ body.c10-shell-ready .c10-mobilebar{
+  grid-template-columns:30px minmax(50px,1fr) 36px max-content!important;
+ }
+ body.c10-shell-ready .c10-mobilebar.has-workspace-switcher{
+  grid-template-columns:30px minmax(40px,1fr) minmax(85px,110px) 36px max-content!important;
+ }
+ body.c10-shell-ready .c10-mobilebar.has-approval-action{
+  grid-template-columns:30px minmax(40px,1fr) 34px 36px max-content!important;
+ }
+ body.c10-shell-ready .c10-mobilebar.has-workspace-switcher.has-approval-action{
+  grid-template-columns:30px minmax(0,1fr) minmax(78px,100px) 34px 36px max-content!important;
  }
 }

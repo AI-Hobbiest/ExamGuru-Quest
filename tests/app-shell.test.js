@@ -159,11 +159,13 @@ assert.ok(dashboard.includes('id="subjects"')&&dashboard.includes('practice.html
 assert.ok(nav.includes("aria-expanded")&&nav.includes("c10-nav-group-trigger")&&nav.includes("c10-nav-submenu"),"sidebar groups use accessible expandable submenu controls");
 assert.ok(nav.includes('event.key==="Escape"'));
 assert.ok(nav.includes('const file=last.includes(".")?last:"index.html"'),"GitHub Pages project root resolves as index");
-assert.ok(css.includes("@media(max-width:1280px)"),"tablet-sized viewports, including landscape iPad layouts, use the compact slide-in menu");
+assert.ok(css.includes("@media(max-width:700px)")&&css.includes("@media(min-width:701px)")&&css.includes(".c10-sidebar{inset:0 auto 0 0;width:var(--c10-sidebar-width);transform:none!important}")&&css.includes(".c10-menu-toggle{display:none!important}"),"desktop and iPad keep a fixed visible sidebar; only narrow phone widths use the slide-in drawer");
 const deployWorkflow=fs.readFileSync(".github/workflows/pages.yml","utf8");
 assert.ok(deployWorkflow.includes("cp clat-login.html _site/clat-login.html"),"Pages packaging includes the dedicated CLAT login page");
 assert.ok(deployWorkflow.includes("cp css/theme-roles-v2.css _site/css/theme-roles-v2.css"),"Pages packaging includes the role stylesheet");
 assert.ok(deployWorkflow.includes("'css/theme-roles-v2.css'"),"deployed asset validation includes the role stylesheet");
+assert.ok(deployWorkflow.includes("app-shell.css?v=20261210-persistent-sidebar-v1")&&deployWorkflow.includes("theme-soft-spectrum.css?v=20261210-persistent-sidebar-v1")&&deployWorkflow.includes("udbhava-signature-system.css?v=20261210-persistent-sidebar-v1"),"Pages deployment refreshes all shared shell CSS cache keys for the persistent-sidebar release");
+assert.ok(softSpectrum.includes("@media(max-width:700px)")&&softSpectrum.includes("padding-left:0!important"),"the themed shell switches to a slide-in sidebar only at narrow phone widths");
 assert.ok(roleTheme.includes("body.c10-theme-quest"),"student-facing pages have a dedicated Quest theme");
 assert.ok(roleTheme.includes("body.c10-theme-admin"),"Admin Workspace has a dedicated Lavender theme");
 assert.ok(roleTheme.includes("#f0a82e"),"Quest quiz primary action uses the yellow-orange accent");
@@ -360,7 +362,7 @@ assert.ok(!admin.includes("theme-roles-v2.css")&&!admin.includes("ExamGuru Quest
 assert.ok(nav.includes('mobileBar.classList.add("has-workspace-switcher")'),"shared header applies the workspace grid only when the selector exists");
 assert.ok(nav.includes('mobileBar.classList.add("has-approval-action")'),"institution approval controls opt into a dedicated responsive header layout");
 assert.ok(canonicalSignature.includes(".c10-mobilebar.has-approval-action")&&canonicalSignature.includes(".c10-mobilebar.has-workspace-switcher.has-approval-action"),"approval bell has explicit grid columns alongside optional workspace selector and sign-out");
-assert.ok(canonicalSignature.includes("@media(max-width:1280px)")&&canonicalSignature.includes("@media(max-width:700px)")&&canonicalSignature.includes("@media(max-width:390px)")&&canonicalSignature.includes("@media(max-width:360px)")&&canonicalSignature.includes(".c10-mobilebar > .c10-approval-action"),"approval and exit/sign-out controls have responsive header layouts through tablet and compact phone widths");
+assert.ok(canonicalSignature.includes("@media(min-width:701px)")&&canonicalSignature.includes("grid-template-columns:36px minmax(90px,1fr) 44px max-content!important")&&canonicalSignature.includes("@media(max-width:700px)")&&canonicalSignature.includes("@media(max-width:390px)")&&canonicalSignature.includes("@media(max-width:360px)")&&canonicalSignature.includes(".c10-mobilebar > .c10-approval-action"),"persistent-sidebar desktop and iPad headers omit the menu button while phone headers retain compact controls");
 assert.ok(canonicalSignature.includes(".c10-mobilebar > .c10-header-signout")&&canonicalSignature.includes("position:static!important;inset:auto!important;top:auto!important;right:auto!important;")&&canonicalSignature.includes("justify-self:end!important"),"shared top-bar sign-out is reset from branding.css absolute page-header positioning");
 assert.ok(canonicalSignature.includes(".c10-mobilebar > .c10-theme-toggle")&&canonicalSignature.includes(".c10-mobilebar > .c10-role-switcher")&&canonicalSignature.includes("justify-self:stretch!important"),"demo workspace dropdown, theme toggle and sign-out remain distinct top-bar grid items");
 assert.ok(canonicalSignature.includes("grid-template-columns:repeat(2,minmax(0,1fr))!important")&&!canonicalSignature.includes("@container (max-width:239px)"),"module launcher keeps two columns at every supported sidebar width");
