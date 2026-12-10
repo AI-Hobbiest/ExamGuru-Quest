@@ -28,7 +28,7 @@
     "institution-academic-operations.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "institution-timetable.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "institution-workload.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
-    "institution-leave.html":["platform_admin","school_admin","principal","hod","teacher"],
+    "institution-leave.html":["platform_admin","school_admin","principal","hod"],
     "institution-enrolments.html":["platform_admin","school_admin"],
     "institution-people.html":["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],
     "institution-content.html":["platform_admin","school_admin"],
