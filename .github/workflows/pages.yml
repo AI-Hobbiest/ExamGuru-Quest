@@ -159,6 +159,9 @@ jobs:
           node tests/lms-application-services.test.js
           node tests/institution-content-store.test.js
           node tests/m5-integration-services.test.js
+          node --check js/institution-expansion-service.js
+          node --check js/institution-expansion-workspace.js
+          node tests/institution-expansion-service.test.js
       - name: Assemble website files
         run: |
           set -euxo pipefail
@@ -192,6 +195,10 @@ jobs:
           cp institution-leave.html _site/institution-leave.html
           cp institution-enrolments.html _site/institution-enrolments.html
           cp institution-people.html _site/institution-people.html
+          cp institution-evaluation.html _site/institution-evaluation.html
+          cp institution-career.html _site/institution-career.html
+          cp institution-excellence.html _site/institution-excellence.html
+          cp student-results.html _site/student-results.html
           cp user-management.html _site/user-management.html
           cp platform-entitlements.html _site/platform-entitlements.html
           cp platform-demo-management.html _site/platform-demo-management.html
@@ -206,7 +213,7 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261209-modules-two-column-v2|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261210-phases-3-5-v1|g' _site/*.html
           # Load the storage adapter before page scripts so localStorage restrictions can fall back to same-tab sessionStorage.
           for file in _site/*.html; do
             if ! grep -q 'js/browser-memory.js' "$file"; then
@@ -241,6 +248,7 @@ jobs:
           cp css/institution-operations.css _site/css/institution-operations.css
           cp css/academic-operations.css _site/css/academic-operations.css
           cp css/institution-dashboard.css _site/css/institution-dashboard.css
+          cp css/institution-expansion.css _site/css/institution-expansion.css
           cp css/admin.css _site/css/admin.css
           cp css/question-media.css _site/css/question-media.css
           cp css/chapter-reference-hub.css _site/css/chapter-reference-hub.css
@@ -288,6 +296,8 @@ jobs:
           cp js/m4-operations.js _site/js/m4-operations.js
           cp js/iam-local-store.js _site/js/iam-local-store.js
           cp js/institution-data-store.js _site/js/institution-data-store.js
+          cp js/institution-expansion-service.js _site/js/institution-expansion-service.js
+          cp js/institution-expansion-workspace.js _site/js/institution-expansion-workspace.js
           cp js/institution-feedback.js _site/js/institution-feedback.js
           test -s _site/js/institution-feedback.js
           cp js/institution-people.js _site/js/institution-people.js
