@@ -75,7 +75,7 @@ body.c10-shell-ready{padding-left:var(--c10-sidebar-width)}
 .c10-sidebar{scrollbar-color:rgba(105,94,170,.35) transparent}.c10-sidebar::-webkit-scrollbar-thumb{background:rgba(105,94,170,.3);background-clip:padding-box}.c10-sidebar::-webkit-scrollbar-thumb:hover{background:rgba(105,94,170,.55);background-clip:padding-box}
 
 
-/* Persistent Udbhava top bar: shares an exact responsive boundary with the sidebar. */
+/* Persistent ExamGuru top bar: stays visible alongside the fixed sidebar. */
 body.c10-shell-ready{padding-top:64px}
 .c10-mobilebar{
   position:fixed;inset:0 0 auto var(--c10-sidebar-width);height:64px;z-index:1001;
