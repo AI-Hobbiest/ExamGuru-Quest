@@ -22,8 +22,8 @@
   };
   const resolveStudentMembership = () => {
     const all = iam()?.allUsers?.() || [];
-    const byUser = all.find(user => String(user.username || "").toLowerCase() === String(auth?.username || "").toLowerCase() ||
-      String(user.userId || "") === String(auth?.userId || ""));
+    const identities = [auth?.username, auth?.userId, auth?.studentId].map(value => String(value || "").trim().toLowerCase()).filter(Boolean);
+    const byUser = all.find(user => [user.username, user.userId, user.studentId].some(value => identities.includes(String(value || "").trim().toLowerCase())));
     const membership = (byUser?.roles || []).find(row => row.role === "student" && row.institutionId === institutionId);
     return auth?.membershipId || membership?.membershipId || auth?.studentMembershipId || "";
   };
@@ -53,8 +53,8 @@
       institutionId = text(auth.institutionId);
       if (!institutionId) {
         const all = iam()?.allUsers?.() || [];
-        const user = all.find(item => String(item.username || "").toLowerCase() === String(auth.username || "").toLowerCase() ||
-          String(item.userId || "") === String(auth.userId || ""));
+        const identities = [auth.username, auth.userId, auth.studentId].map(value => String(value || "").trim().toLowerCase()).filter(Boolean);
+        const user = all.find(item => [item.username, item.userId, item.studentId].some(value => identities.includes(String(value || "").trim().toLowerCase())));
         institutionId = (user?.roles || []).find(row => row.role === "student")?.institutionId || "";
       }
       if (institutionId) try { institutionDb()?.setInstitution(institutionId); } catch (_) {}
