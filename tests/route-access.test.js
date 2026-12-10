@@ -15,7 +15,7 @@ assert.deepEqual(access.routeRules["institution-people.html"],["platform_admin",
 assert.deepEqual(access.routeRules["institution-academic-operations.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Academic Operations is available to institution management and teaching roles, including Principal, but not learners or parents");
 assert.deepEqual(access.routeRules["institution-timetable.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Timetable matrix allows institution managers, Principal, HOD, Teacher and Institution Viewer");
 assert.deepEqual(access.routeRules["institution-workload.html"],["platform_admin","school_admin","principal","hod","teacher","institution_viewer"],"Workload and academic norms are available for review by institution roles");
-assert.deepEqual(access.routeRules["institution-leave.html"],["platform_admin","school_admin","principal","hod","teacher"],"Leave workflow is limited to faculty, HOD, Principal and Institution Admin");
+assert.deepEqual(access.routeRules["institution-leave.html"],["platform_admin","school_admin","principal","hod"],"Campus Leave is for institutional approvals and substitution; teachers request personal leave from My Space");
 assert.equal(access.roleFor(auth("principal")),"principal","Principal is a supported institution role");
 assert.equal(access.landingFor(auth("principal")),"./institution-operations.html","Principal sign-in lands in Institution Operations");
 assert.ok(access.routeRules["institution-operations.html"].includes("principal"),"Principal landing page is authorised");
