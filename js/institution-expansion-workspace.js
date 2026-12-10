@@ -78,6 +78,13 @@
       .filter(item => item.institutionId === institutionId && item.role === role && item.membershipId)
       .map(item => ({ value: item.membershipId, label: (user.displayName || user.username || item.membershipId) + " · " + item.membershipId })));
   }
+  function fillSubjectsForClass(classId) {
+    const row = (tenant.classes || []).find(item => item.classId === classId);
+    const ids = row?.subjectIds || [];
+    const subjects = (tenant.subjects || []).filter(subject => ids.includes(subject.subjectId))
+      .map(subject => ({ value:subject.subjectId, label:subject.name || subject.subjectId }));
+    fillSelect("assessmentSubject", subjects, subjects.length ? "Choose Campus subject" : "No subject mapped to this class");
+  }
   function classRows() {
     return (tenant.classes || []).filter(row => row.status !== "inactive")
       .map(row => ({ value: row.classId, label: row.name || row.label || row.classId }));
@@ -155,6 +162,8 @@
     ["attendanceClass", "assessmentClass", "resultAssessmentClass"].forEach(id => fillSelect(id, classes, "Choose class"));
     const students = studentRows();
     fillSelect("resultStudent", students, "Choose student");
+    const initialClass = classRows()[0]?.value || "";
+    fillSubjectsForClass(initialClass);
     fillSelect("mentorStudent", students, "Choose student");
     fillSelect("issueBorrower", [...studentRows(), ...membershipRows("teacher")], "Choose borrower");
     fillSelect("mentorTeacher", membershipRows("teacher"), "Choose mentor / teacher");
@@ -333,7 +342,7 @@
     setForm("assessmentForm", form => {
       const source = papers[Number(val(form,"paperIndex"))];
       if (!source) throw new Error("Select a question paper generated in Studio.");
-      const created = service.createAssessment({ title:val(form,"title"), classId:val(form,"classId"), examDate:val(form,"examDate"), paperSnapshot:source.paper });
+      const created = service.createAssessment({ title:val(form,"title"), classId:val(form,"classId"), subjectId:val(form,"subjectId"), examDate:val(form,"examDate"), paperSnapshot:source.paper });
       status("Offline assessment created from Studio paper "+created.paperId+".");
     });
     setForm("resultForm", form => service.recordResult({
@@ -381,6 +390,7 @@
     bindOnce("attendanceClass", "change", renderAttendanceRoster);
     bindOnce("attendanceDate", "change", renderAttendanceRoster);
     bindOnce("resultAssessment", "change", updateResultStudents);
+    bindOnce("assessmentClass", "change", () => fillSubjectsForClass($("assessmentClass").value));
   }
   function renderAll() {
     if (!service) return;
