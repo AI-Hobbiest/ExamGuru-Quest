@@ -470,6 +470,7 @@
     if (page === "evaluation") bindForms();
     if (page === "career") bindForms();
     if (page === "excellence") bindForms();
+    if (page === "student-campus") bindForms();
     if (page === "student-results") renderStudentResults();
     if (page === "career") {
       fillSelect("mentorStudent", studentRows(), "Choose student");
