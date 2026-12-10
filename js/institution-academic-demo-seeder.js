@@ -276,6 +276,7 @@
       const code = (subjectCode + "-" + branchCode).slice(0,24);
       state = data.getStateFor(institutionId);
       let department = (state.departments || []).find(row => active(row) && row.code === code);
+      if (!department) department = (state.departments || []).find(row => active(row) && row.code === subjectCode && (row.classIds || []).includes(pair.classRow.classId));
       if (!department) department = data.createDepartment(clean(pair.subject.name) + " · " + (branch?.name || "Campus"), code);
       state = data.getStateFor(institutionId);
       department = state.departments.find(row => row.departmentId === department.departmentId);
