@@ -1,33 +1,14 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Academic Evaluation | Udbhava</title><link rel="stylesheet" href="./css/app-shell.css">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Attendance | Udbhava</title><link rel="stylesheet" href="./css/app-shell.css">
 <link rel="stylesheet" href="./css/udbhava-signature.css">
 <link rel="stylesheet" href="./css/udbhava-signature-system.css">
-<link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-phases-3-5-v1"></head>
-<body data-expansion-page="evaluation">
+<link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-campus-feedback-v1"></head>
+<body data-expansion-page="attendance">
 <main class="expansion-shell">
-<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus · Phase 3</p><h1>Academic Evaluation</h1><p>Bring Studio question papers into Campus examinations, capture attendance and publish evaluated results to Learn.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
+<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus · Phase 3</p><h1>Attendance</h1><p>Manage daily attendance for each class and review attendance history.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
 <div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div>
 <div class="expansion-status" id="expansionStatus" role="status">Preparing Academic Evaluation…</div>
-<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Daily operations</p><h2>Attendance</h2><p>Mark the enrolled roster against a class and date. Re-saving updates the same daily register.</p></div></div>
-<form id="attendanceForm" class="expansion-form">
-<label>Class / cohort<select id="attendanceClass" name="classId" required></select></label>
-<label>Date<input id="attendanceDate" name="date" type="date" required></label>
-<div class="expansion-roster" id="attendanceRoster"><p class="expansion-empty">Choose a class to load its enrolled students.</p></div>
-<button class="expansion-button" type="submit">Save attendance</button>
-</form>
-</section>
-<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Studio → Campus</p><h2>Offline examinations</h2><p>Choose a saved question-paper snapshot from Exam Paper Studio. The selected version is frozen into the institution assessment.</p></div><a class="expansion-text-link" href="./admin.html#tab-exam-papers">Open Studio ↗</a></div>
-<form id="assessmentForm" class="expansion-form" data-assessment-manager>
-<label>Class / cohort<select id="assessmentClass" name="classId" required></select></label>
-<label>Campus subject<select id="assessmentSubject" name="subjectId" required></select></label>
-<label>Exam date<input name="examDate" type="date"></label>
-<label>Question paper<select id="assessmentPaper" name="paperIndex" required></select></label>
-<label>Assessment title<input name="title" maxlength="140" placeholder="Term assessment / unit test"></label>
-<p class="expansion-hint" id="studioPaperHint">Loading Studio paper snapshots…</p>
-<button class="expansion-button" type="submit">Create Campus examination</button>
-</form>
-<div class="expansion-record-list" id="assessmentList"></div>
-</section>
+
 <section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">03 · Evaluation & publishing</p><h2>Record student results</h2><p>Enter marks from handwritten answer booklets. Publish results to make them visible in the student's Learn workspace.</p></div><a class="expansion-text-link" href="./student-results.html">Learn results ↗</a></div>
 <form id="resultForm" class="expansion-form">
 <label>Assessment<select id="resultAssessment" name="assessmentId" required></select></label>
