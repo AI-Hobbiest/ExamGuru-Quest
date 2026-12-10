@@ -208,6 +208,8 @@
       const department = departments.find(item => (item.classIds || []).includes(assessment?.classId));
       return {...result,assessment,classRow,department};
     }).filter(row => row.assessment && row.classRow);
+    const visibleClassIds = new Set(classRows().map(row => row.value));
+    rows = rows.filter(row => visibleClassIds.has(row.assessment.classId));
     if (level === "campus") rows = rows.filter(row => row.classRow.branchId === $("assessmentReportCampus")?.value);
     if (level === "department") rows = rows.filter(row => row.department?.departmentId === $("assessmentReportDepartment")?.value);
     if (level === "class") rows = rows.filter(row => row.assessment.classId === $("assessmentReportClass")?.value);
