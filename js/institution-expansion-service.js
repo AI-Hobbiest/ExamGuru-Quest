@@ -170,6 +170,8 @@
       }
       const subjectId = text(data.subjectId || paper.subjectId);
       if (!subjectId) throw new Error("The paper must have a subject.");
+      if (!(currentTenant().subjects || []).some(subject => subject.subjectId === subjectId && subject.status !== "inactive")) throw new Error("Choose a subject configured by this institution.");
+      if (!text(paper.paperId)) throw new Error("The Studio paper snapshot must have a paper ID.");
       if (Array.isArray(classRow.subjectIds) && !classRow.subjectIds.includes(subjectId)) throw new Error("The selected subject is not assigned to this class.");
       if (data.examDate && !validDate(data.examDate)) throw new Error("Choose a valid examination date.");
       const maximum = Number(data.maxMarks || paper.totalMarks);
@@ -209,6 +211,7 @@
     function recordResult(input) {
       const data = input || {}, state = read(), assessment = state.assessments.find(row => row.assessmentId === text(data.assessmentId));
       if (!assessment || assessment.status === "cancelled") throw new Error("Choose an active assessment.");
+      if (assessment.status !== "published") throw new Error("Publish the examination before entering student marks.");
       canRecordAcademic(assessment.classId);
       const studentMembershipId = text(data.studentMembershipId);
       studentEnrolled(assessment.classId, studentMembershipId);
@@ -243,7 +246,8 @@
     }
     function listPublishedResultsForStudent(studentMembershipId) {
       const id = text(studentMembershipId);
-      if (!id) return [];
+      if (!id || ((actor.role === "student" || role === "student") && actor.membershipId && actor.membershipId !== id)) return [];
+      if (memberships().length && !membership(id, "student")) return [];
       return read().results.filter(row => row.studentMembershipId === id && row.status === "published")
         .map(row => {
           const assessment = read().assessments.find(item => item.assessmentId === row.assessmentId);
@@ -276,6 +280,7 @@
       const row = read().placementOpportunities.find(item => item.opportunityId === opportunityId && item.status === "open");
       if (!row) throw new Error("This placement opportunity is not open.");
       if (actor.role !== "student" && role !== "student" && !isPlatform) throw new Error("Only a student can apply for a placement opportunity.");
+      if ((actor.role === "student" || role === "student") && actor.membershipId && actor.membershipId !== studentMembershipId) throw new Error("You can apply only for your own student membership.");
       if (isInstitutionMember && actor.membershipId && actor.membershipId !== studentMembershipId) throw new Error("You can apply only for your own student membership.");
       if (memberships().length && !membership(studentMembershipId, "student")) throw new Error("Choose your own active student membership.");
       if (read().placementApplications.some(item => item.opportunityId === opportunityId && item.studentMembershipId === studentMembershipId)) {
@@ -418,10 +423,12 @@
       requireRole(["school_admin", "principal", "hod"]);
       const data = input || {}, title = text(data.title), message = text(data.message);
       if (!title || !message) throw new Error("Enter an announcement title and message.");
+      const audience = text(data.audience || "institution");
+      if (!["institution","students","staff","parents"].includes(audience)) throw new Error("Choose a valid institution announcement audience.");
       const state = read();
       const row = createRecord(state, "communications", "MSG", {
         communicationId: idFactory("MSG"), title: title.slice(0, 180),
-        message: message.slice(0, 3000), audience: text(data.audience || "institution").slice(0, 80),
+        message: message.slice(0, 3000), audience,
         status: "published", delivery: "in-app-local-only", publishedAt: now()
       });
       commit(state, "publish", "communications", row.communicationId);
@@ -430,14 +437,16 @@
     function listAnnouncements() {
       const audience = role === "student" ? "students" : ["school_admin","principal","hod","teacher","institution_viewer"].includes(role) ? "staff" : "";
       return read().communications.filter(row => row.status === "published" &&
-        (isPlatform || row.audience === "institution" || row.audience === audience || !audience))
+        (isPlatform || row.audience === "institution" || (!!audience && row.audience === audience)))
         .sort((a, b) => String(b.publishedAt || "").localeCompare(String(a.publishedAt || ""))).map(clone);
     }
     function markAnnouncementRead(communicationId, membershipId) {
       const id = text(communicationId), memberId = text(membershipId);
       if (!id || !memberId) throw new Error("A communication and recipient membership are required.");
       const state = read();
-      if (!state.communications.some(row => row.communicationId === id && row.status === "published")) throw new Error("Announcement not found.");
+      if (memberships().length && !membership(memberId)) throw new Error("Choose an active recipient membership in this institution.");
+      if ((actor.role === "student" || role === "student") && actor.membershipId && actor.membershipId !== memberId) throw new Error("Students can mark notices as read only for their own membership.");
+      if (!listAnnouncements().some(row => row.communicationId === id)) throw new Error("This announcement is not available to the current audience.");
       const existing = state.communicationReads.find(row => row.communicationId === id && row.membershipId === memberId);
       if (existing) return clone(existing);
       const row = createRecord(state, "communicationReads", "READ", { readId: idFactory("READ"), communicationId: id, membershipId: memberId, readAt: now() });
