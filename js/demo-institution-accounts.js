@@ -115,9 +115,9 @@
     });
 
     ensureEntitlement(iam, institutionId);
-    const admin = ensureUser(iam, {username:"Bhanu",displayName:"Bhanu",role:"school_admin",institutionId,branchId:main.branchId});
-    const teacher = ensureUser(iam, {username:"BhanuProf",displayName:"BhanuProf",role:"teacher",institutionId,branchId:main.branchId});
-    const student = ensureUser(iam, {username:"BhanuStudent",displayName:"Bhanu Student",role:"student",institutionId,branchId:main.branchId,classId:class10.classId});
+    const admin = ensureUser(iam, {username:"Bhanu",displayName:"Demo Institution Admin",role:"school_admin",institutionId,branchId:main.branchId});
+    const teacher = ensureUser(iam, {username:"BhanuProf",displayName:"Demo Faculty",role:"teacher",institutionId,branchId:main.branchId});
+    const student = ensureUser(iam, {username:"BhanuStudent",displayName:"Demo Student",role:"student",institutionId,branchId:main.branchId,classId:class10.classId});
     const adminMembership = membership(admin, "school_admin", institutionId);
     const teacherMembership = membership(teacher, "teacher", institutionId);
     const studentMembership = membership(student, "student", institutionId);
@@ -302,7 +302,7 @@
     for (let number = 1; number <= 200; number++) {
       const branchIndex = Math.floor((number - 1) / 40);
       const username = number === 1 ? "BhanuStudent" : "demo.student." + String(number).padStart(3,"0");
-      const displayName = number === 1 ? "Bhanu Student" : "Demo Student " + String(number).padStart(3,"0");
+      const displayName = "Demo Student " + String(number).padStart(3,"0");
       const branch = branches[branchIndex], cls = classes[branchIndex];
       let student = iam.findUser(username);
       if (!student) student = iam.createUser({
