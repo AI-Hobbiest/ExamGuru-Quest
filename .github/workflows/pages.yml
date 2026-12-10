@@ -364,7 +364,8 @@ jobs:
           grep -q "js/academic-timetable.js" _site/institution-timetable.html
           grep -q "js/academic-workload.js" _site/institution-workload.html
           grep -q "js/academic-leave.js" _site/institution-leave.html
-          for file in institution-timetable.html institution-workload.html institution-leave.html; do grep -q 'id="academicInstitutionField"' "_site/$file" || { echo "::error::Platform Admin institution selector missing in $file"; exit 1; }; done
+          for file in institution-timetable.html institution-workload.html institution-leave.html; do ! grep -q 'id="academicInstitutionField"' "_site/$file" || { echo "::error::Redundant institution context selector remains in $file"; exit 1; }; done
+          for file in js/academic-timetable.js js/academic-workload.js js/academic-leave.js; do grep -q 'sessionStorage.getItem("examguru_active_institution_v1")' "_site/$file" || { echo "::error::Authenticated institution context resolver missing in $file"; exit 1; }; done
           grep -q 'js/iam-local-store.js' _site/user-management.html
           grep -q 'js/iam-user-management.js' _site/user-management.html
           grep -q 'institution-data-store.js' _site/institution-academics.html
