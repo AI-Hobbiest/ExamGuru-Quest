@@ -22,7 +22,7 @@ body.c10-shell-ready{padding-left:var(--c10-sidebar-width)}
 .c10-nav-scrim{display:none}
 .c10-shell-credit{display:block;margin-top:5px;color:#fff;font-weight:800}
 .c10-page-anchor{scroll-margin-top:72px}
-@media(max-width:1100px){
+@media(max-width:1280px){
   body.c10-shell-ready{padding-left:0;padding-top:60px}
   .c10-mobilebar{position:fixed;inset:0 0 auto 0;height:60px;z-index:1001;display:flex;align-items:center;gap:12px;padding:0 14px;background:#211b48;color:#fff;box-shadow:0 6px 20px rgba(25,17,65,.18)}
   .c10-menu-toggle{display:inline-grid;place-items:center;height:40px;width:42px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(255,255,255,.09);color:#fff;font-size:1.35rem;cursor:pointer;flex:none}
@@ -51,7 +51,7 @@ body.c10-shell-ready{padding-left:var(--c10-sidebar-width)}
 .c10-mobilebar{background:linear-gradient(100deg,#eeeaff,#e5e0ff)!important;color:#211b48!important}
 .c10-mobile-sub{color:#655a9b!important}
 .c10-menu-toggle{border-color:rgba(83,64,160,.18)!important;background:rgba(255,255,255,.55)!important;color:#4533bd!important}
-@media(max-width:1100px){body.c10-shell-ready{padding-top:64px}.c10-mobilebar{height:64px}.c10-sidebar{inset:64px auto 0 0}.c10-nav-scrim{inset:64px 0 0}}
+@media(max-width:1280px){body.c10-shell-ready{padding-top:64px}.c10-mobilebar{height:64px}.c10-sidebar{inset:64px auto 0 0}.c10-nav-scrim{inset:64px 0 0}}
 
 /* Persistent learner identity directly below the product brand. */
 .c10-sidebar-top{position:sticky;top:-19px;z-index:5;margin:-19px -14px 10px;padding:19px 14px 0;background:linear-gradient(180deg,#211b48 0%,#2c245e 100%)}
@@ -75,7 +75,7 @@ body.c10-shell-ready{padding-left:var(--c10-sidebar-width)}
 .c10-sidebar{scrollbar-color:rgba(105,94,170,.35) transparent}.c10-sidebar::-webkit-scrollbar-thumb{background:rgba(105,94,170,.3);background-clip:padding-box}.c10-sidebar::-webkit-scrollbar-thumb:hover{background:rgba(105,94,170,.55);background-clip:padding-box}
 
 
-/* Persistent ExamGuru top bar: stays visible alongside the fixed sidebar. */
+/* Persistent Udbhava top bar: shares an exact responsive boundary with the sidebar. */
 body.c10-shell-ready{padding-top:64px}
 .c10-mobilebar{
   position:fixed;inset:0 0 auto var(--c10-sidebar-width);height:64px;z-index:1001;
@@ -95,7 +95,7 @@ body.c10-shell-ready{padding-top:64px}
 }
 .c10-header-signout:hover,.c10-header-signout:focus-visible{background:#fff;border-color:rgba(64,59,140,.38)}
 .c10-header-signout:disabled{opacity:.6;cursor:wait}
-@media(max-width:1100px){
+@media(max-width:1280px){
   body.c10-shell-ready{padding-left:0;padding-top:64px}
   .c10-mobilebar{left:0;padding:0 12px;gap:9px}
   .c10-menu-toggle{display:inline-grid;place-items:center;height:40px;width:42px;border:1px solid rgba(64,59,140,.18);border-radius:12px;background:rgba(255,255,255,.75);color:#403b8c;font-size:1.3rem;cursor:pointer;flex:none}
@@ -129,7 +129,7 @@ body.c10-shell-ready{padding-top:64px}
 .c10-nav-submenu .c10-nav-icon{width:19px;font-size:.94rem}
 .c10-nav-group-trigger:focus-visible,.c10-nav-submenu .c10-nav-link:focus-visible{outline:2px solid #796bc3;outline-offset:2px}
 .c10-nav-link-label{min-width:0}
-@media(max-width:1100px){.c10-nav-group-trigger{min-height:42px}}
+@media(max-width:1280px){.c10-nav-group-trigger{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.c10-nav-chevron{transition:none}}
 /* Disabled entrance-exam entries are informational only until their paper libraries are released. */
 .c10-sidebar .c10-nav-link.is-disabled{color:#85899e!important;cursor:not-allowed;opacity:.9;background:transparent!important;border-color:transparent!important}
@@ -150,3 +150,20 @@ body.eg-theme-dark.c10-shell-ready .c10-role-switcher{background:#354D61;color:#
 body.eg-theme-dark.c10-shell-ready .c10-approval-action{background:#354D61;color:#eef2f8;border-color:#526578}
 body.eg-theme-dark.c10-shell-ready .c10-approval-count{border-color:#354D61}
 @media(max-width:700px){.c10-approval-action{width:36px;height:36px;border-radius:10px;font-size:1rem}}
+
+
+/* Shared shell geometry: header and sidebar must never occupy the same horizontal space. */
+.c10-sidebar{box-sizing:border-box;width:var(--c10-sidebar-width)}
+.c10-mobilebar{box-sizing:border-box;right:0;width:auto}
+body.c10-shell-ready{box-sizing:border-box;min-width:0}
+body:not(.c10-shell-ready){visibility:hidden}
+@media(min-width:1281px){
+  body.c10-shell-ready{padding-left:var(--c10-sidebar-width);padding-top:64px}
+  .c10-mobilebar{left:var(--c10-sidebar-width);right:0}
+  .c10-sidebar{inset:0 auto 0 0}
+}
+@media(max-width:1280px){
+  body.c10-shell-ready{padding-left:0;padding-top:64px}
+  .c10-mobilebar{left:0;right:0;width:auto}
+  .c10-sidebar{inset:64px auto 0 0}
+}
