@@ -125,6 +125,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     const suffix = Date.now().toString(36).toLowerCase() + Math.random().toString(36).slice(2,5);
     const previousInstitution = sessionStorage.getItem("examguru_active_institution_v1") || "";
     const previousRole = sessionStorage.getItem("examguru_rbac_test_role_v1") || "platform_admin";
+    const previousAdminSession = sessionStorage.getItem("examguru_mvp_admin_session_v1") || "";
     const env = {environmentId:uid("DEMO"),institutionId:"",displayName:text(options.institutionName)||"Northstar Academy · Demo",createdAt:now(),cleanupOnLogout:true,userIds:[],studentIds:[],stores:[],accounts:{},classes:{},includeStudentActivity:options.includeStudentActivity !== false,source:options.source||"platform-admin"};
     try {
       const institution = iam.createInstitution({name:env.displayName,institutionType:"school"});
@@ -291,7 +292,8 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       try { if (previousInstitution) sessionStorage.setItem("examguru_active_institution_v1",previousInstitution); else sessionStorage.removeItem("examguru_active_institution_v1"); sessionStorage.setItem("examguru_rbac_test_role_v1",previousRole); } catch (_) {}
       return clone(record);
     } catch (error) {
-      removeEnvironment(env);
+      try { if(previousAdminSession)sessionStorage.setItem("examguru_mvp_admin_session_v1",previousAdminSession); } catch (_) {}
+      try { removeEnvironment(env); } catch (cleanupError) { error.cleanupError=cleanupError?.message||String(cleanupError); }
       try { if (previousInstitution) sessionStorage.setItem("examguru_active_institution_v1",previousInstitution); else sessionStorage.removeItem("examguru_active_institution_v1"); sessionStorage.setItem("examguru_rbac_test_role_v1",previousRole); } catch (_) {}
       throw error;
     }
