@@ -291,7 +291,7 @@
       department = state.departments.find(row => row.departmentId === department.departmentId);
       const existingHod = findTeacherByMembership(iam, institutionId, department.hodMembershipId);
       if (!existingHod || !(department.memberIds || []).includes(department.hodMembershipId)) {
-        data.appointHod(department.departmentId, subjectTeachers[0]?.membership.membershipId || teacher.membership.membershipId);
+        data.appointHod(department.departmentId, subjectTeachers[0].membership.membershipId);
       }
       departmentsBySubject[subject.subjectId] = department.departmentId;
     });
