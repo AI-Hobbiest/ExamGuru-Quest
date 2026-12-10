@@ -188,7 +188,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     {label:"My Space",group:"Personal",icon:"🏠",href:"./teacher-workspace.html",page:"teacher-workspace.html",auth:"institution",institutionRoles:["teacher","hod"]},
     {label:"Timetable & structure",group:"Academic administration",icon:"🗓️",href:"./institution-timetable.html",page:"institution-timetable.html",auth:"institution",institutionRoles:["hod","teacher"]},
     {label:"Workload & norms",group:"Academic administration",icon:"📊",href:"./institution-workload.html",page:"institution-workload.html",auth:"institution",institutionRoles:["hod"]},
-    {label:"Leave & substitution",group:"Academic administration",icon:"📝",href:"./institution-leave.html",page:"institution-leave.html",auth:"institution",institutionRoles:["hod","teacher"]},
+    {label:"Leave approvals & substitution",group:"Academic administration",icon:"📝",href:"./institution-leave.html",page:"institution-leave.html",auth:"institution",institutionRoles:["hod"]},
     {label:"Attendance",group:"Academic administration",icon:"📅",href:"./institution-evaluation.html",page:"institution-evaluation.html",auth:"institution",institutionRoles:["hod","teacher"]},
     {label:"Assessments",group:"Academic administration",icon:"📝",href:"./institution-assessments.html",page:"institution-assessments.html",auth:"institution",institutionRoles:["hod","teacher"]},
     {label:"Career Development",group:"People & insights",icon:"🌱",href:"./institution-career.html",page:"institution-career.html",auth:"institution",institutionRoles:["hod","teacher"]},
