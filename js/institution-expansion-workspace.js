@@ -317,6 +317,12 @@
     host.replaceChildren();
     rows.forEach(row => card(host, row.assessment.title, row.assessment.examDate+" · "+row.assessment.subjectId+" · "+row.marks+" / "+row.totalMarks+" ("+row.percentage+"%)"+(row.feedback?" · "+row.feedback:""), "Published"));
   }
+  function bindOnce(id, eventName, handler) {
+    const element = $(id);
+    if (!element || element.dataset.expansionBound === "1") return;
+    element.dataset.expansionBound = "1";
+    element.addEventListener(eventName, handler);
+  }
   function bindForms() {
     setForm("attendanceForm", form => {
       const records = Array.from($("attendanceRoster")?.querySelectorAll("select[data-student-membership-id]") || []).map(select => ({
@@ -337,9 +343,6 @@
     setForm("placementForm", form => service.createPlacementOpportunity({
       title:val(form,"title"), organisation:val(form,"organisation"), roleTitle:val(form,"roleTitle"),
       description:val(form,"description"), eligibility:val(form,"eligibility"), deadline:val(form,"deadline")
-    }));
-    setForm("placementApplyForm", form => service.applyForPlacement({
-      opportunityId:val(form,"opportunityId"), studentMembershipId:actor.membershipId, note:val(form,"note")
     }));
     setForm("mentorForm", form => service.assignMentor({
       studentMembershipId:val(form,"studentMembershipId"), mentorMembershipId:val(form,"mentorMembershipId"), focus:val(form,"focus")
@@ -367,31 +370,17 @@
     setForm("announcementForm", form => service.createAnnouncement({
       title:val(form,"title"), message:val(form,"message"), audience:val(form,"audience")
     }));
-    if ($("publishResults") && $("publishResults").dataset.expansionBound !== "1") {
-    $("publishResults").dataset.expansionBound = "1";
-    $("publishResults").addEventListener("click", () => {
+    bindOnce("publishResults", "click", () => {
       try { service.publishResults($("resultAssessment").value); status("Results published to Learn."); renderAll(); }
       catch (error) { status(error.message, true); }
     });
-    });
-    }
-    if ($("returnLibraryLoan") && $("returnLibraryLoan").dataset.expansionBound !== "1") {
-    $("returnLibraryLoan").dataset.expansionBound = "1";
-    $("returnLibraryLoan").addEventListener("click", () => {
+    bindOnce("returnLibraryLoan", "click", () => {
       try { service.returnLibraryItem($("libraryLoan").value); status("Library item returned."); renderAll(); }
       catch (error) { status(error.message, true); }
     });
-    });
-    }
-    if ($("attendanceClass") && $("attendanceClass").dataset.expansionBound !== "1") { $("attendanceClass").dataset.expansionBound = "1"; $("attendanceClass").addEventListener("change", renderAttendanceRoster); }
-    if ($("attendanceDate") && $("attendanceDate").dataset.expansionBound !== "1") { $("attendanceDate").dataset.expansionBound = "1"; $("attendanceDate").addEventListener("change", renderAttendanceRoster); }
-    if ($("resultAssessment") && $("resultAssessment").dataset.expansionBound !== "1") { $("resultAssessment").dataset.expansionBound = "1"; $("resultAssessment").addEventListener("change", updateResultStudents); }
-    if ($("assessmentClass") && $("assessmentClass").dataset.expansionBound !== "1") { $("assessmentClass").dataset.expansionBound = "1"; $("assessmentClass").addEventListener("change", () => {
-    }
-      const row = classRows().find(item => item.value === $("assessmentClass").value);
-      const selector = $("assessmentSubject");
-      if (selector) fillSelect("assessmentSubject", (tenant.subjects || []).filter(subject => (row && (tenant.classes.find(cls=>cls.classId===row.value)?.subjectIds||[]).includes(subject.subjectId))).map(subject => ({value:subject.subjectId,label:subject.name})), "Choose subject");
-    }); }
+    bindOnce("attendanceClass", "change", renderAttendanceRoster);
+    bindOnce("attendanceDate", "change", renderAttendanceRoster);
+    bindOnce("resultAssessment", "change", updateResultStudents);
   }
   function renderAll() {
     if (!service) return;
