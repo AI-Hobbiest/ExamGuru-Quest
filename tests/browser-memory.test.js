@@ -75,6 +75,7 @@ for(const file of [
   "js/iam-local-store.js",
   "js/institution-data-store.js",
   "js/institution-content-store.js",
+  "js/institution-academic-demo-seeder.js",
   "js/demo-environment.js"
 ]){
   vm.runInNewContext(fs.readFileSync(file,"utf8"),integrated,{filename:file});
@@ -102,5 +103,5 @@ for(const file of [
   vm.runInNewContext(fs.readFileSync(file,"utf8"),reopenedPage,{filename:file});
 }
 assert.equal(reopenedPage.ExamGuruDemoEnvironment.readManifest().length,1,"demo manifest survives a same-tab page reload");
-assert.equal(reopenedPage.ExamGuruDemoEnvironment.previewOptions().length,15,"all sample role workspaces load on the first destination page");
+assert.equal(reopenedPage.ExamGuruDemoEnvironment.previewOptions().length,55,"all campus-scoped sample role workspaces load on the first destination page");
 console.log("Browser-memory tests passed: localStorage fallback, same-tab persistence, C10Storage integration, graceful no-storage detection and Udbhava contrast.");

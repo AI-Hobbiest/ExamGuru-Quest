@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#F7F5ED">
 <meta name="description" content="Institution-scoped student, faculty and staff master records in Udbhava.">
 <title>Student & Staff Directory | Udbhava</title>
-<link rel="stylesheet" href="./css/branding.css">
+<link rel="stylesheet" href="./css/branding.css"><link rel="stylesheet" href="./css/udbhava-signature.css"><link rel="stylesheet" href="./css/udbhava-signature-system.css">
 <link rel="stylesheet" href="./css/app-shell.css">
 <link rel="stylesheet" href="./css/institution-operations.css?v=20261209-feedback-modal-v2">
 <style>
@@ -78,6 +78,7 @@ body.eg-theme-dark .people-dialog input:disabled,body.eg-theme-dark .people-dial
 <div class="field"><label for="studentAdmissionNo">Admission / registration number</label><input id="studentAdmissionNo" maxlength="60" placeholder="e.g. 2026/CS/014"></div>
 <div class="field"><label for="studentAdmissionDate">Admission date</label><input id="studentAdmissionDate" type="date"></div>
 <div class="field"><label for="studentDateOfBirth">Date of birth</label><input id="studentDateOfBirth" type="date"></div>
+<div class="field"><label for="studentPhone">Student contact number</label><input id="studentPhone" type="tel" maxlength="40" autocomplete="tel"></div>
 <div class="field"><label for="studentGuardianName">Parent / guardian name</label><input id="studentGuardianName" maxlength="120"></div>
 <div class="field"><label for="studentGuardianRelationship">Relationship</label><select id="studentGuardianRelationship"><option value="">Select relationship</option><option>Mother</option><option>Father</option><option>Guardian</option><option>Other</option></select></div>
 <div class="field"><label for="studentGuardianPhone">Guardian phone</label><input id="studentGuardianPhone" type="tel" maxlength="40"></div>
@@ -121,6 +122,10 @@ body.eg-theme-dark .people-dialog input:disabled,body.eg-theme-dark .people-dial
 <div class="field"><label for="staffJoinedDate">Date joined</label><input id="staffJoinedDate" type="date"></div>
 <div class="field"><label for="staffWorkEmail">Work email</label><input id="staffWorkEmail" type="email" maxlength="160"></div>
 <div class="field"><label for="staffWorkPhone">Work phone</label><input id="staffWorkPhone" type="tel" maxlength="40"></div>
+<div class="field"><label for="staffDateOfBirth">Date of birth</label><input id="staffDateOfBirth" type="date"></div>
+<div class="field"><label for="staffPersonalEmail">Personal email</label><input id="staffPersonalEmail" type="email" maxlength="160"></div>
+<div class="field"><label for="staffEmergencyContact">Emergency contact</label><input id="staffEmergencyContact" maxlength="160" placeholder="Name · relationship · phone"></div>
+<div class="field"><label for="staffAddress">Residential address</label><textarea id="staffAddress" rows="2" maxlength="500"></textarea></div>
 <div class="field"><label for="staffRecordStatus">Employment status</label><select id="staffRecordStatus"><option value="active">Active</option><option value="on_leave">On leave</option><option value="resigned">Resigned</option><option value="inactive">Inactive</option></select></div>
 </div>
 <div class="people-form-actions"><button class="btn" id="staffFormSubmit" type="submit">Save staff profile</button><button class="person-edit" id="staffFormCancel" type="button">Cancel</button></div>

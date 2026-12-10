@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Assessments | Udbhava</title><link rel="stylesheet" href="./css/app-shell.css"><link rel="stylesheet" href="./css/udbhava-signature.css"><link rel="stylesheet" href="./css/udbhava-signature-system.css"><link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-campus-feedback-v1"></head>
+<body data-expansion-page="assessment">
+<main class="expansion-shell">
+<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus · Academic Assessment</p><h1>Assessments & Examination Management</h1><p>Create offline examinations from Studio question papers, evaluate student performance and review results across class, department, campus and institution.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
+<div class="expansion-local-notice" id="expansionLocalNotice">Loading data boundary…</div>
+<div class="expansion-status" id="expansionStatus" role="status">Preparing Assessments…</div>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Assessment creation</p><h2>Create offline examination</h2><p>Choose a saved Studio question-paper snapshot and map it to the institution class and subject. The examination retains its own frozen paper version.</p></div><a class="expansion-text-link" href="./admin.html#tab-exam-papers">Open Studio ↗</a></div>
+<form id="assessmentForm" class="expansion-form" data-assessment-manager>
+<label>Class / cohort<select id="assessmentClass" name="classId" required></select></label>
+<label>Campus subject<select id="assessmentSubject" name="subjectId" required></select></label>
+<label>Exam date<input name="examDate" type="date"></label>
+<label>Question paper<select id="assessmentPaper" name="paperIndex" required></select></label>
+<label class="expansion-wide">Assessment title<input name="title" maxlength="140" placeholder="Term assessment / unit test"></label>
+<p class="expansion-hint" id="studioPaperHint">Loading Studio paper snapshots…</p>
+<button class="expansion-button" type="submit">Create examination</button>
+</form><div class="expansion-record-list" id="assessmentList"></div></section>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Student evaluation</p><h2>Record marks & publish results</h2><p>Enter marks from offline answer booklets. Results are published to the student Learn workspace after authorised review.</p></div><a class="expansion-text-link" href="./student-results.html">Learn results ↗</a></div>
+<form id="resultForm" class="expansion-form">
+<label>Assessment<select id="resultAssessment" name="assessmentId" required></select></label>
+<label>Student<select id="resultStudent" name="studentMembershipId" required></select></label>
+<label>Marks awarded<input name="marks" type="number" min="0" step="0.5" required></label>
+<label>Grade / band<input name="grade" maxlength="12" placeholder="A / Distinction"></label>
+<label class="expansion-wide">Feedback<textarea name="feedback" rows="3" maxlength="500" placeholder="Feedback for the student (optional)"></textarea></label>
+<button class="expansion-button" type="submit">Save result</button>
+<button class="expansion-button secondary" id="publishResults" data-results-publisher type="button">Publish results to Learn</button>
+</form><div class="expansion-record-list" id="resultList"></div></section>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">03 · Performance analytics</p><h2>Academic performance reports</h2><p>Summarise published assessment outcomes at institution, campus, department and class level.</p></div></div>
+<div class="expansion-form">
+<label>Report level<select id="assessmentReportLevel"><option value="institution">Institution</option><option value="campus">Campus / branch</option><option value="department">Department</option><option value="class">Class / cohort</option></select></label>
+<label id="assessmentReportCampusField" hidden>Campus<select id="assessmentReportCampus"></select></label>
+<label id="assessmentReportDepartmentField" hidden>Department<select id="assessmentReportDepartment"></select></label>
+<label id="assessmentReportClassField" hidden>Class<select id="assessmentReportClass"></select></label>
+</div>
+<div class="expansion-summary" id="assessmentReportSummary"></div>
+<div class="expansion-record-list" id="assessmentReportBreakdown"></div>
+</section>
+</main>
+<script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script><script src="./js/storage.js"></script>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script><script src="./js/institution-data-store.js?v=20261209-leave-balances-v1"></script><script src="./js/institution-content-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-expansion-service.js?v=20261210-campus-feedback-v1"></script><script src="./js/institution-expansion-workspace.js?v=20261210-campus-feedback-v1"></script><script src="./js/app-shell.js?v=20261210-campus-feedback-v1"></script></body></html>

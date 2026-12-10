@@ -31,6 +31,9 @@
     if (auth.role === "admin") {
       const list = iam()?.institutions?.() || [];
       const field = $("expansionInstitution");
+      if (!field) {
+        institutionId = sessionStorage.getItem("examguru_active_institution_v1") || institutionDb()?.currentInstitutionId?.() || "";
+      }
       if (field) {
         field.replaceChildren(new Option("Choose institution", ""));
         list.forEach(item => field.add(new Option(item.name + " · " + item.institutionType, item.institutionId)));
@@ -186,6 +189,66 @@
     fillSelect("libraryItem", [], "Choose library item");
     fillSelect("libraryLoan", [], "Choose active loan");
     fillSelect("resultAssessment", [], "Choose assessment");
+  }
+  function renderAssessmentReports() {
+    const level = $("assessmentReportLevel")?.value || "institution";
+    const branchField = $("assessmentReportCampusField"), departmentField = $("assessmentReportDepartmentField"), classField = $("assessmentReportClassField");
+    if (branchField) branchField.hidden = level !== "campus";
+    if (departmentField) departmentField.hidden = level !== "department";
+    if (classField) classField.hidden = level !== "class";
+    fillSelect("assessmentReportCampus", (tenant.branches || []).filter(row => row.status !== "inactive").map(row => ({value:row.branchId,label:row.name || row.branchId})), "Choose campus");
+    fillSelect("assessmentReportDepartment", (tenant.departments || []).filter(row => row.status !== "inactive").map(row => ({value:row.departmentId,label:row.name || row.departmentId})), "Choose department");
+    fillSelect("assessmentReportClass", (tenant.classes || []).filter(row => row.status !== "inactive").map(row => ({value:row.classId,label:row.name || row.classId})), "Choose class");
+    const state = service.getState(), assessments = state.assessments || [], published = (state.results || []).filter(row => row.status === "published");
+    const classesById = new Map((tenant.classes || []).map(row => [row.classId,row]));
+    const departments = tenant.departments || [];
+    let rows = published.map(result => {
+      const assessment = assessments.find(item => item.assessmentId === result.assessmentId);
+      const classRow = classesById.get(assessment?.classId);
+      const department = departments.find(item => (item.classIds || []).includes(assessment?.classId));
+      return {...result,assessment,classRow,department};
+    }).filter(row => row.assessment && row.classRow);
+    const visibleClassIds = new Set(classRows().map(row => row.value));
+    rows = rows.filter(row => visibleClassIds.has(row.assessment.classId));
+    if (level === "campus") rows = rows.filter(row => row.classRow.branchId === $("assessmentReportCampus")?.value);
+    if (level === "department") rows = rows.filter(row => row.department?.departmentId === $("assessmentReportDepartment")?.value);
+    if (level === "class") rows = rows.filter(row => row.assessment.classId === $("assessmentReportClass")?.value);
+    const percentages = rows.map(row => Number(row.percentage)).filter(Number.isFinite);
+    const average = percentages.length ? percentages.reduce((sum,value)=>sum+value,0)/percentages.length : 0;
+    const assessmentsCount = new Set(rows.map(row=>row.assessmentId)).size;
+    const summary = $("assessmentReportSummary");
+    if (summary) {
+      summary.replaceChildren();
+      [[String(assessmentsCount),"Published assessments"],[String(rows.length),"Student results"],[percentages.length?average.toFixed(1)+"%":"—","Average score"]].forEach(([value,title])=>{
+        const tile=document.createElement("article");tile.className="expansion-metric";
+        const strong=document.createElement("strong");strong.textContent=value;
+        const caption=document.createElement("span");caption.textContent=title;tile.append(strong,caption);summary.append(tile);
+      });
+    }
+    const host = $("assessmentReportBreakdown");
+    if (!host) return;
+    const grouped = new Map();
+    rows.forEach(row=>{
+      const key = row.studentMembershipId;
+      if(!grouped.has(key))grouped.set(key,[]);
+      grouped.get(key).push(row);
+    });
+    const userByMembership = new Map();
+    (iam()?.allUsers?.() || []).forEach(user=>(user.roles||[]).forEach(role=>{
+      if(role.membershipId)userByMembership.set(role.membershipId,user);
+    }));
+    host.replaceChildren();
+    if(!rows.length){empty(host,"No published student results match this reporting level yet.");return;}
+    [...grouped.entries()].sort((a,b)=>{
+      const nameA=userByMembership.get(a[0])?.displayName||a[0],nameB=userByMembership.get(b[0])?.displayName||b[0];
+      return nameA.localeCompare(nameB);
+    }).forEach(([membershipId,items])=>{
+      const values=items.map(item=>Number(item.percentage)).filter(Number.isFinite);
+      const avg=values.length?values.reduce((sum,value)=>sum+value,0)/values.length:0;
+      const student=userByMembership.get(membershipId);
+      const classNames=[...new Set(items.map(item=>item.classRow?.name).filter(Boolean))].join(", ");
+      card(host,student?.displayName||"Student",items.length+" published assessment(s) · "+(values.length?avg.toFixed(1)+"% average":"No percentage data")+" · "+classNames,"Student performance");
+    });
   }
   function renderAttendanceRoster() {
     const host = $("attendanceRoster"); if (!host) return;
@@ -452,10 +515,12 @@
     bindOnce("attendanceDate", "change", renderAttendanceRoster);
     bindOnce("resultAssessment", "change", updateResultStudents);
     bindOnce("assessmentClass", "change", () => fillSubjectsForClass($("assessmentClass").value));
+    ["assessmentReportLevel","assessmentReportCampus","assessmentReportDepartment","assessmentReportClass"].forEach(id => bindOnce(id,"change",renderAssessmentReports));
   }
   function renderAll() {
     if (!service) return;
     renderAttendanceRoster(); renderAssessments(); renderResults(); renderCareer(); renderExcellence(); renderStudentResults(); renderStudentCampus();
+    if (page === "assessment") renderAssessmentReports();
   }
   async function initialiseWorkspace() {
     if (!window.UdbhavaInstitutionExpansion || !window.C10Storage || !institutionDb()) {
@@ -494,7 +559,7 @@
     if (page === "excellence") {
       document.querySelectorAll("[data-governance-only]").forEach(node => { node.hidden = !canGovern; });
     }
-    if (page === "evaluation") bindForms();
+    if (page === "evaluation" || page === "attendance" || page === "assessment") bindForms();
     if (page === "career") bindForms();
     if (page === "excellence") bindForms();
     if (page === "student-campus") bindForms();
@@ -504,7 +569,8 @@
       fillSelect("mentorTeacher", membershipRows("teacher"), "Choose mentor");
     }
     renderAll();
-    if (page === "evaluation") status("Academic Evaluation ready · Studio papers connect to offline Campus assessments and published Learn results.");
+    if (page === "evaluation" || page === "attendance") status("Attendance ready · daily class registers are available to authorised staff.");
+    else if (page === "assessment") status("Assessments ready · create examinations, record results and review published performance.");
     else if (page === "career") status(actor.role === "student" ? "Career workspace ready · browse opportunities and your mentoring activity." : "Career Development ready · manage opportunities, applications and mentoring.");
     else if (page === "excellence") status("Institutional Excellence ready · accreditation, alumni, library and in-app communication.");
     else if (page === "student-campus") status("Institution hub ready · institution announcements and library circulation.");

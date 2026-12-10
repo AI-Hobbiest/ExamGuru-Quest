@@ -135,6 +135,8 @@ jobs:
           node --check js/academic-workload.js
           node --check js/academic-leave.js
           node tests/academic-operations.test.js
+          node --check js/institution-expansion-workspace.js
+          node --check js/iam-local-store.js
           node --check js/rbac-role-experience.js
           node tests/rbac-role-experience.test.js
           for file in js/clat-engine.js js/clat-practice.js js/clat-dashboard-model.js js/clat-dashboard.js js/report-print.js js/app-shell.js js/m4-operations.js js/profile-manager.js js/parent-dashboard.js js/assessment-manager.js js/parent-assessments.js js/assigned-test.js js/assigned-paper.js js/assigned-tests-dashboard.js js/institution-content-store.js js/lms-application-services.js js/m5-integration-services.js js/institution-content.js js/institution-dashboard.js js/platform-entitlements.js js/competitive-exams-admin.js js/teacher-workspace.js js/institution-competitive-exams.js js/institution-learning.js js/exam-paper-studio.js js/exam-paper-self-study.js js/pyq-library.js js/cbse-mcq-review.js js/chapter-reference-hub.js; do node --check "$file"; done
@@ -198,6 +200,7 @@ jobs:
           cp institution-people.html _site/institution-people.html
           cp student-campus.html _site/student-campus.html
           cp institution-evaluation.html _site/institution-evaluation.html
+          cp institution-assessments.html _site/institution-assessments.html
           cp institution-career.html _site/institution-career.html
           cp institution-excellence.html _site/institution-excellence.html
           cp student-results.html _site/student-results.html
@@ -215,7 +218,7 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261210-phases-3-5-v1|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261210-campus-feedback-v1|g' _site/*.html
           # Load the storage adapter before page scripts so localStorage restrictions can fall back to same-tab sessionStorage.
           for file in _site/*.html; do
             if ! grep -q 'js/browser-memory.js' "$file"; then
@@ -361,7 +364,8 @@ jobs:
           grep -q "js/academic-timetable.js" _site/institution-timetable.html
           grep -q "js/academic-workload.js" _site/institution-workload.html
           grep -q "js/academic-leave.js" _site/institution-leave.html
-          for file in institution-timetable.html institution-workload.html institution-leave.html; do grep -q 'id="academicInstitutionField"' "_site/$file" || { echo "::error::Platform Admin institution selector missing in $file"; exit 1; }; done
+          for file in institution-timetable.html institution-workload.html institution-leave.html; do ! grep -q 'id="academicInstitutionField"' "_site/$file" || { echo "::error::Redundant institution context selector remains in $file"; exit 1; }; done
+          for file in js/academic-timetable.js js/academic-workload.js js/academic-leave.js; do grep -q 'sessionStorage.getItem("examguru_active_institution_v1")' "_site/$file" || { echo "::error::Authenticated institution context resolver missing in $file"; exit 1; }; done
           grep -q 'js/iam-local-store.js' _site/user-management.html
           grep -q 'js/iam-user-management.js' _site/user-management.html
           grep -q 'institution-data-store.js' _site/institution-academics.html
@@ -670,7 +674,7 @@ jobs:
           }
           for (const file of [
             'institution-operations.html','institution-branches.html','institution-academics.html',
-            'institution-departments.html','institution-assignments.html','institution-enrolments.html','institution-people.html',
+            'institution-departments.html','institution-assignments.html','institution-enrolments.html','institution-people.html','institution-assessments.html',
             'user-management.html','rbac-role-matrix.html','js/institution-module.js','js/institution-dashboard.js',
             'css/institution-dashboard.css','js/institution-data-store.js','js/institution-people.js','js/institution-feedback.js','js/iam-local-store.js','css/institution-operations.css'
           ]) {
@@ -690,6 +694,7 @@ jobs:
           const userManagementPage=fs.readFileSync('_site/user-management.html','utf8');
           const userManagementController=fs.readFileSync('_site/js/iam-user-management.js','utf8');
           if (!userManagementPage.includes('id="iamStudentEnrollmentPanel"') || !userManagementPage.includes('id="iamStudentExistingAccount"') || !userManagementController.includes('function enrollStudentFromManagement()') || !userManagementController.includes('saveStudentProfile')) throw new Error('User Management is missing its consolidated Student Enrolment workflow.');
+          if (!userManagementPage.includes('id="iamEditUserDialog"') || !userManagementController.includes('function openEditUser') || !userManagementController.includes('iamEditUserForm')) throw new Error('User Management is missing the editable user-profile dialog.');
           const staffFamilyPage=fs.readFileSync('_site/institution-enrolments.html','utf8');
           if (staffFamilyPage.includes('id="enrolStudent"') || staffFamilyPage.includes('id="studentSelect"') || !staffFamilyPage.includes('id="enrolStaff"') || !staffFamilyPage.includes('id="linkGuardian"')) throw new Error('Staff & Family Administration still contains duplicate student enrolment controls or is missing staff/family controls.');
           const enrolmentsPage=fs.readFileSync('_site/institution-enrolments.html','utf8');

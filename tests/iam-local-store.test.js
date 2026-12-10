@@ -94,4 +94,26 @@ function legacyState(users) {
   assert.ok(user.roles.some(role => role.role === "platform_admin" && !role.institutionId), "existing admin login gains its platform role");
 }
 
+{
+  const state=legacyState([]);
+  state.institutions.push({
+    institutionId:"INST-SECOND",name:"Second Campus",institutionType:"school",status:"active",
+    entitlements:{curriculum:{enabled:false,classIds:[]},competitiveExams:{enabled:false,examIds:[]}}
+  });
+  const context=runStore(state);
+  assert.throws(()=>context.iam.createUser({
+    username:"multi.campus.teacher",displayName:"Multi Campus Teacher",
+    roles:[
+      {role:"teacher",institutionId:"INST-LEGACY"},
+      {role:"teacher",institutionId:"INST-SECOND"}
+    ]
+  }),/only one campus/i,"a new Teacher account cannot be registered to two campuses");
+  const teacher=context.iam.createUser({
+    username:"single.campus.teacher",displayName:"Single Campus Teacher",
+    roles:[{role:"teacher",institutionId:"INST-LEGACY"}]
+  });
+  assert.throws(()=>context.iam.assignRole(teacher.userId,"teacher","INST-SECOND",{}),/only one campus/i,
+    "an existing Teacher cannot receive a second campus membership");
+}
+
 console.log("Local IAM migration tests passed: legacy snapshots restore the configured Platform Admin identity without duplication.");

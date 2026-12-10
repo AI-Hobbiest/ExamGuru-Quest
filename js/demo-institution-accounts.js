@@ -1,11 +1,12 @@
-/* Seven-day demo sign-in and browser-local Gaya College workspace bootstrap.
+/* Seven-day demo sign-in and browser-local institution workspace bootstrap.
  * This is intentionally a client-side demo only; it is not an identity/security boundary.
  */
 (() => {
   "use strict";
   const ACCOUNT_FILE = "./data/demo-institution-accounts.json";
   const SESSION_KEY = "udbhava_demo_account_session_v1";
-  const META_KEY = "udbhava_gaya_college_demo_v1";
+  const META_KEY = "udbhava_demo_institution_v1";
+  const LEGACY_META_KEY = "udbhava_gaya_college_demo_v1";
   const DEFAULT_ITERATIONS = 600000;
   const text = value => String(value == null ? "" : value).trim();
   const normalize = value => text(value).toLowerCase();
@@ -39,7 +40,7 @@
     }
     return db;
   }
-  function meta() { return safeRead(META_KEY); }
+  function meta() { return safeRead(META_KEY) || safeRead(LEGACY_META_KEY); }
   function writeMeta(value) {
     if (!safeWrite(META_KEY, value)) throw new Error("Browser storage is unavailable. Enable website data for this site and sign in again.");
   }
@@ -93,8 +94,8 @@
     const {iam, data} = getServices();
     let saved = meta();
     let institution = saved && saved.institutionId ? iam.findInstitution(saved.institutionId) : null;
-    if (!institution) institution = iam.institutions().find(row => row.name === "Gaya College") || null;
-    if (!institution) institution = iam.createInstitution({name:"Gaya College", institutionType:"college"});
+    if (!institution) institution = iam.institutions().find(row => row.name === "Udbhava Demo Institution") || null;
+    if (!institution) institution = iam.createInstitution({name:"Udbhava Demo Institution", institutionType:"college"});
     const institutionId = institution.institutionId;
     data.setInstitution(institutionId);
 
@@ -114,9 +115,9 @@
     });
 
     ensureEntitlement(iam, institutionId);
-    const admin = ensureUser(iam, {username:"Bhanu",displayName:"Bhanu",role:"school_admin",institutionId,branchId:main.branchId});
-    const teacher = ensureUser(iam, {username:"BhanuProf",displayName:"BhanuProf",role:"teacher",institutionId,branchId:main.branchId});
-    const student = ensureUser(iam, {username:"BhanuStudent",displayName:"Bhanu Student",role:"student",institutionId,branchId:main.branchId,classId:class10.classId});
+    const admin = ensureUser(iam, {username:"Bhanu",displayName:"Demo Institution Admin",role:"school_admin",institutionId,branchId:main.branchId});
+    const teacher = ensureUser(iam, {username:"BhanuProf",displayName:"Demo Faculty",role:"teacher",institutionId,branchId:main.branchId});
+    const student = ensureUser(iam, {username:"BhanuStudent",displayName:"Demo Student",role:"student",institutionId,branchId:main.branchId,classId:class10.classId});
     const adminMembership = membership(admin, "school_admin", institutionId);
     const teacherMembership = membership(teacher, "teacher", institutionId);
     const studentMembership = membership(student, "student", institutionId);
@@ -143,7 +144,7 @@
     }
 
     saved = {
-      schemaVersion:1, kind:"gaya-college-demo", institutionId,
+      schemaVersion:1, kind:"udbhava-demo-institution", institutionId,
       createdAt:saved && saved.createdAt || new Date().toISOString(),
       sampleDataCreated:!!(saved && saved.sampleDataCreated),
       sampleDataCreatedAt:saved && saved.sampleDataCreatedAt || null,
@@ -170,7 +171,7 @@
       role, institutionRole:isStudent?null:institutionRole, institutionId:tenant.institution.institutionId,
       membershipId:member.membershipId, departmentIds:isHod?[tenant.department.departmentId]:[],
       teacherMembershipId:isHod?tenant.teacherMembership.membershipId:null,
-      studentId:isStudent?(account.studentId || "GAYA-DEMO-STUDENT-001"):null,
+      studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
       issuedAt:db.issuedAt, expiresAt:db.expiresAt, expiresAtMs:expiry
     };
@@ -247,7 +248,7 @@
 
   function seedSampleData() {
     const session = currentSession();
-    if (!session || session.role !== "institution" || session.institutionRole !== "school_admin") throw new Error("Sign in as the Gaya College Institution Admin to create its demo data.");
+    if (!session || session.role !== "institution" || session.institutionRole !== "school_admin") throw new Error("Sign in as the Demo Institution Admin to create its demo data.");
     const tenant = ensureTenant(), {iam,data} = tenant, metaValue = tenant.meta;
     if (metaValue.sampleDataCreated) {
       // Always run the shared idempotent engine. A stale v2 marker must not
@@ -272,22 +273,36 @@
     });
 
     const teacher = iam.findUser("BhanuProf"), teacherMembership = membership(teacher,"teacher",tenant.institution.institutionId);
-    state = data.getStateFor(tenant.institution.institutionId);
-    const department = (state.departments || []).find(row => row.code === "SCI");
-    if (!department) throw new Error("The Science department could not be found.");
-    data.setDepartmentClasses(department.departmentId, classes.map(row => row.classId));
-    state = data.getStateFor(tenant.institution.institutionId);
-    for (const cls of classes) {
-      if (!(state.assignments || []).some(row => row.teacherMembershipId === teacherMembership.membershipId && row.classId === cls.classId && row.subjectId === subjects[0].subjectId && row.status !== "inactive")) {
-        data.assignTeacher({teacherMembershipId:teacherMembership.membershipId,classId:cls.classId,subjectId:subjects[0].subjectId});
-        state = data.getStateFor(tenant.institution.institutionId);
+    const teacherByBranch = branches.map((branch,index) => index===0
+      ? {user:teacher,membership:teacherMembership}
+      : (() => {
+          const user=ensureUser(iam,{username:"demo.faculty."+String(branch.code).toLowerCase(),displayName:"Demo Faculty · "+branch.name,role:"teacher",institutionId:tenant.institution.institutionId,branchId:branch.branchId});
+          return {user,membership:membership(user,"teacher",tenant.institution.institutionId)};
+        })()
+    );
+    branches.forEach((branch,index)=>{
+      state=data.getStateFor(tenant.institution.institutionId);
+      const code="SCI-"+branch.code;
+      let department=(state.departments||[]).find(row=>row.code===code||index===0&&row.code==="SCI");
+      if(!department)department=data.createDepartment("Science · "+branch.name,code);
+      state=data.getStateFor(tenant.institution.institutionId);
+      department=state.departments.find(row=>row.departmentId===department.departmentId);
+      const staffMembership=teacherByBranch[index].membership.membershipId;
+      if(!(department.memberIds||[]).includes(staffMembership))data.addDepartmentMember(department.departmentId,staffMembership);
+      data.setDepartmentClasses(department.departmentId,[classes[index].classId]);
+      state=data.getStateFor(tenant.institution.institutionId);
+      department=state.departments.find(row=>row.departmentId===department.departmentId);
+      if(!department.hodMembershipId)data.appointHod(department.departmentId,staffMembership);
+      state=data.getStateFor(tenant.institution.institutionId);
+      if(!(state.assignments||[]).some(row=>row.teacherMembershipId===staffMembership&&row.classId===classes[index].classId&&row.subjectId===subjects[0].subjectId&&row.status!=="inactive")){
+        data.assignTeacher({teacherMembershipId:staffMembership,classId:classes[index].classId,subjectId:subjects[0].subjectId});
       }
-    }
+    });
 
     for (let number = 1; number <= 200; number++) {
       const branchIndex = Math.floor((number - 1) / 40);
-      const username = number === 1 ? "BhanuStudent" : "gaya.student." + String(number).padStart(3,"0");
-      const displayName = number === 1 ? "Bhanu Student" : "Gaya Demo Student " + String(number).padStart(3,"0");
+      const username = number === 1 ? "BhanuStudent" : "demo.student." + String(number).padStart(3,"0");
+      const displayName = "Demo Student " + String(number).padStart(3,"0");
       const branch = branches[branchIndex], cls = classes[branchIndex];
       let student = iam.findUser(username);
       if (!student) student = iam.createUser({
