@@ -75,6 +75,7 @@ for(const file of [
   "js/iam-local-store.js",
   "js/institution-data-store.js",
   "js/institution-content-store.js",
+  "js/institution-academic-demo-seeder.js",
   "js/demo-environment.js"
 ]){
   vm.runInNewContext(fs.readFileSync(file,"utf8"),integrated,{filename:file});
