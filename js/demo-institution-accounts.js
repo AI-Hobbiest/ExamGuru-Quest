@@ -1,11 +1,12 @@
-/* Seven-day demo sign-in and browser-local Gaya College workspace bootstrap.
+/* Seven-day demo sign-in and browser-local institution workspace bootstrap.
  * This is intentionally a client-side demo only; it is not an identity/security boundary.
  */
 (() => {
   "use strict";
   const ACCOUNT_FILE = "./data/demo-institution-accounts.json";
   const SESSION_KEY = "udbhava_demo_account_session_v1";
-  const META_KEY = "udbhava_gaya_college_demo_v1";
+  const META_KEY = "udbhava_demo_institution_v1";
+  const LEGACY_META_KEY = "udbhava_gaya_college_demo_v1";
   const DEFAULT_ITERATIONS = 600000;
   const text = value => String(value == null ? "" : value).trim();
   const normalize = value => text(value).toLowerCase();
@@ -39,7 +40,7 @@
     }
     return db;
   }
-  function meta() { return safeRead(META_KEY); }
+  function meta() { return safeRead(META_KEY) || safeRead(LEGACY_META_KEY); }
   function writeMeta(value) {
     if (!safeWrite(META_KEY, value)) throw new Error("Browser storage is unavailable. Enable website data for this site and sign in again.");
   }
@@ -93,8 +94,8 @@
     const {iam, data} = getServices();
     let saved = meta();
     let institution = saved && saved.institutionId ? iam.findInstitution(saved.institutionId) : null;
-    if (!institution) institution = iam.institutions().find(row => row.name === "Gaya College") || null;
-    if (!institution) institution = iam.createInstitution({name:"Gaya College", institutionType:"college"});
+    if (!institution) institution = iam.institutions().find(row => row.name === "Udbhava Demo Institution") || null;
+    if (!institution) institution = iam.createInstitution({name:"Udbhava Demo Institution", institutionType:"college"});
     const institutionId = institution.institutionId;
     data.setInstitution(institutionId);
 
@@ -143,7 +144,7 @@
     }
 
     saved = {
-      schemaVersion:1, kind:"gaya-college-demo", institutionId,
+      schemaVersion:1, kind:"udbhava-demo-institution", institutionId,
       createdAt:saved && saved.createdAt || new Date().toISOString(),
       sampleDataCreated:!!(saved && saved.sampleDataCreated),
       sampleDataCreatedAt:saved && saved.sampleDataCreatedAt || null,
@@ -170,7 +171,7 @@
       role, institutionRole:isStudent?null:institutionRole, institutionId:tenant.institution.institutionId,
       membershipId:member.membershipId, departmentIds:isHod?[tenant.department.departmentId]:[],
       teacherMembershipId:isHod?tenant.teacherMembership.membershipId:null,
-      studentId:isStudent?(account.studentId || "GAYA-DEMO-STUDENT-001"):null,
+      studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
       issuedAt:db.issuedAt, expiresAt:db.expiresAt, expiresAtMs:expiry
     };
@@ -247,7 +248,7 @@
 
   function seedSampleData() {
     const session = currentSession();
-    if (!session || session.role !== "institution" || session.institutionRole !== "school_admin") throw new Error("Sign in as the Gaya College Institution Admin to create its demo data.");
+    if (!session || session.role !== "institution" || session.institutionRole !== "school_admin") throw new Error("Sign in as the Demo Institution Admin to create its demo data.");
     const tenant = ensureTenant(), {iam,data} = tenant, metaValue = tenant.meta;
     if (metaValue.sampleDataCreated) {
       // Always run the shared idempotent engine. A stale v2 marker must not
@@ -286,8 +287,8 @@
 
     for (let number = 1; number <= 200; number++) {
       const branchIndex = Math.floor((number - 1) / 40);
-      const username = number === 1 ? "BhanuStudent" : "gaya.student." + String(number).padStart(3,"0");
-      const displayName = number === 1 ? "Bhanu Student" : "Gaya Demo Student " + String(number).padStart(3,"0");
+      const username = number === 1 ? "BhanuStudent" : "demo.student." + String(number).padStart(3,"0");
+      const displayName = number === 1 ? "Bhanu Student" : "Demo Student " + String(number).padStart(3,"0");
       const branch = branches[branchIndex], cls = classes[branchIndex];
       let student = iam.findUser(username);
       if (!student) student = iam.createUser({
