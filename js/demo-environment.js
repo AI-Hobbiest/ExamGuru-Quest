@@ -246,6 +246,11 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
         if (paperRows[0]) api.content.publish("paper",paperRows[0].paperId);
         sessionStorage.setItem("examguru_rbac_test_role_v1",previousRole);
       }
+      const academicSeeder=window.UdbhavaInstitutionDemoSeeder;
+      if(!academicSeeder||typeof academicSeeder.seedAcademicDemoData!=="function")throw new Error("The shared institution academic demo engine did not load. Reload Admin and retry demo creation.");
+      const beforeAcademicSeed=new Set(iam.allUsers().map(user=>user.userId));
+      const academicDemo=academicSeeder.seedAcademicDemoData({iam,data,institution,authState:window.ExamGuruAuthState||null});
+      iam.allUsers().filter(user=>!beforeAcademicSeed.has(user.userId)).forEach(user=>{if(!env.userIds.includes(user.userId))env.userIds.push(user.userId);});
       if (env.includeStudentActivity) {
         env.accounts.students.forEach((student,index)=>env.stores.push(...seedStudentActivity(storage,student.studentId,student.classId,suffix+"-"+String(index+1))));
       }
@@ -253,8 +258,8 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
         environmentId:env.environmentId,institutionId:env.institutionId,displayName:env.displayName,
         createdAt:env.createdAt,cleanupOnLogout:true,source:env.source,
         accountRulesValidated:true,includeStudentActivity:env.includeStudentActivity,
-        userIds:env.userIds,studentIds:env.studentIds,stores:env.stores,accounts:env.accounts,classes:env.classes,
-        counts:{branches:branches.length,classes:classesByBranch.length*2,subjects:5,departments:departments.length,teachers:teacherUsers.flat(2).length,hods:hodUsers.length,nonTeachingStaff:nonTeachingUsers.length,staff:teacherUsers.flat().length+hodUsers.length+nonTeachingUsers.length,students:studentUsers.length,parents:parentUsers.length,assessments:api.content?2:0,studentAttempts:env.includeStudentActivity?env.stores.filter(item=>item.kind==="test-attempt-ledger").reduce((sum,item)=>sum+storage.createLocalStore({kind:item.kind,recordId:item.recordId,studentId:item.studentId,defaults:()=>({attempts:[]})}).load().attempts.length,0):0}
+        userIds:env.userIds,studentIds:env.studentIds,stores:env.stores,accounts:env.accounts,classes:env.classes,academicDemo,
+        counts:{timetableSessions:academicDemo.timetableSessions,workloadProfiles:academicDemo.facultyWithWorkload,leaveRequests:academicDemo.leaveRequests,branches:branches.length,classes:classesByBranch.length*2,subjects:5,departments:departments.length,teachers:teacherUsers.flat(2).length,hods:hodUsers.length,nonTeachingStaff:nonTeachingUsers.length,staff:teacherUsers.flat().length+hodUsers.length+nonTeachingUsers.length,students:studentUsers.length,parents:parentUsers.length,assessments:api.content?2:0,studentAttempts:env.includeStudentActivity?env.stores.filter(item=>item.kind==="test-attempt-ledger").reduce((sum,item)=>sum+storage.createLocalStore({kind:item.kind,recordId:item.recordId,studentId:item.studentId,defaults:()=>({attempts:[]})}).load().attempts.length,0):0}
       };
       const all = readManifest(); all.push(record); writeManifest(all);
       try { if (previousInstitution) sessionStorage.setItem("examguru_active_institution_v1",previousInstitution); else sessionStorage.removeItem("examguru_active_institution_v1"); sessionStorage.setItem("examguru_rbac_test_role_v1",previousRole); } catch (_) {}
