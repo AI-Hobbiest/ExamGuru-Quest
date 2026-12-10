@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F7F5ED"><title>Institutional Excellence | Udbhava</title><link rel="stylesheet" href="./css/branding.css">
+<link rel="stylesheet" href="./css/app-shell.css">
+<link rel="stylesheet" href="./css/institution-expansion.css?v=20261210-phases-3-5-v1"></head>
+<body data-expansion-page="excellence">
+<main class="expansion-shell">
+<header class="expansion-hero"><p class="expansion-eyebrow">Udbhava Campus · Phase 5</p><h1>Institutional Excellence</h1><p>Bring accreditation evidence, alumni engagement, library circulation and institutional communication into one workspace.</p><div class="expansion-meta" id="expansionScope">Loading institution…</div></header>
+<div class="expansion-local-notice" id="expansionLocalNotice">Loading local data boundary…</div>
+<div class="expansion-status" id="expansionStatus" role="status">Preparing Institutional Excellence…</div>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">01 · Quality & compliance</p><h2>Accreditation</h2><p>Maintain institution-defined criteria and attach evidence references for review.</p></div></div>
+<form id="criterionForm" class="expansion-form" data-governance-only>
+<label>Criterion code<input name="code" maxlength="40" placeholder="A.1 / Standard 1" required></label>
+<label>Framework<input name="framework" maxlength="120" placeholder="Institution-defined / Accreditation framework"></label>
+<label class="expansion-wide">Criterion title<input name="title" maxlength="180" required></label>
+<label class="expansion-wide">Description<textarea name="description" rows="2" maxlength="1000"></textarea></label>
+<button class="expansion-button" type="submit">Add accreditation criterion</button>
+</form>
+<form id="evidenceForm" class="expansion-form">
+<label>Criterion<select id="evidenceCriterion" name="criterionId" required></select></label>
+<label>Evidence title<input name="title" maxlength="180" required></label>
+<label class="expansion-wide">Document reference / URL<input name="reference" maxlength="500" placeholder="Local file reference or document URL (not uploaded)"></label>
+<label class="expansion-wide">Notes<textarea name="notes" rows="2" maxlength="1000"></textarea></label>
+<button class="expansion-button secondary" type="submit">Submit evidence reference</button>
+</form>
+<div class="expansion-record-list" id="criteriaList"></div><div class="expansion-record-list" id="evidenceList"></div>
+</section>
+<section class="expansion-panel" data-governance-only><div class="expansion-section-head"><div><p class="expansion-kicker">02 · Community</p><h2>Alumni</h2><p>Keep an institution alumni directory and basic engagement references.</p></div></div>
+<form id="alumniForm" class="expansion-form">
+<label>Alumni name<input name="name" maxlength="140" required></label>
+<label>Passing year<input name="passingYear" type="number" min="1900" max="2100" required></label>
+<label>Programme / class<input name="programme" maxlength="120"></label>
+<label>Current organisation<input name="currentOrganisation" maxlength="160"></label>
+<label>Contact reference<input name="contactReference" maxlength="180" placeholder="Email / phone reference (optional)"></label>
+<label class="expansion-wide">Notes<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+<button class="expansion-button" type="submit">Add alumni record</button>
+</form><div class="expansion-record-list" id="alumniList"></div>
+</section>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">03 · Library services</p><h2>Library</h2><p>Track inventory, issue copies to institution members and record returns.</p></div></div>
+<form id="libraryForm" class="expansion-form" data-governance-only>
+<label>Book / item title<input name="title" maxlength="180" required></label>
+<label>Author<input name="author" maxlength="140"></label>
+<label>ISBN / reference<input name="isbn" maxlength="40"></label>
+<label>Category<input name="category" maxlength="80" placeholder="Textbook / Reference"></label>
+<label>Number of copies<input name="copies" type="number" min="1" max="10000" value="1" required></label>
+<button class="expansion-button" type="submit">Add library item</button>
+</form>
+<form id="libraryIssueForm" class="expansion-form">
+<label>Library item<select id="libraryItem" name="itemId" required></select></label>
+<label>Borrower<select id="issueBorrower" name="borrowerMembershipId" required></select></label>
+<label>Issue date<input name="issuedDate" type="date"></label>
+<label>Due date<input name="dueDate" type="date" required></label>
+<button class="expansion-button secondary" type="submit">Issue item</button>
+</form>
+<div class="expansion-action-row"><label class="expansion-inline-field">Active loan<select id="libraryLoan"></select></label><button class="expansion-button secondary" id="returnLibraryLoan" type="button">Record return</button></div>
+<div class="expansion-record-list" id="libraryList"></div>
+</section>
+<section class="expansion-panel"><div class="expansion-section-head"><div><p class="expansion-kicker">04 · Institutional communication</p><h2>Announcements</h2><p>Publish notices in the Udbhava workspace. Email, SMS and push delivery are not enabled in this local-first release.</p></div></div>
+<form id="announcementForm" class="expansion-form" data-governance-only>
+<label>Announcement title<input name="title" maxlength="180" required></label>
+<label>Audience<select name="audience"><option value="institution">Entire institution</option><option value="students">Students</option><option value="staff">Staff</option><option value="parents">Parents / guardians</option></select></label>
+<label class="expansion-wide">Message<textarea name="message" rows="3" maxlength="3000" required></textarea></label>
+<button class="expansion-button" type="submit">Publish announcement</button>
+</form><div class="expansion-record-list" id="communicationList"></div>
+</section>
+</main><script src="./js/browser-memory.js?v=20261206-storage-resilience-v1"></script>
+<script src="./js/storage.js"></script>
+<script src="./js/iam-local-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-data-store.js?v=20261209-leave-balances-v1"></script>
+<script src="./js/institution-content-store.js?v=20261127-demo-lifecycle-v1"></script>
+<script src="./js/institution-expansion-service.js?v=20261210-phases-3-5-v1"></script>
+<script src="./js/institution-expansion-workspace.js?v=20261210-phases-3-5-v1"></script>
+<script src="./js/app-shell.js?v=20261210-phases-3-5-v1"></script></body></html>
