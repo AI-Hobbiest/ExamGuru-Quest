@@ -229,16 +229,25 @@
     if (!host) return;
     const grouped = new Map();
     rows.forEach(row=>{
-      const key = level==="class" ? row.assessment.title : level==="department" ? row.classRow.name : level==="campus" ? row.classRow.name : (row.department?.name || "Unassigned department")+" · "+row.classRow.name;
+      const key = row.studentMembershipId;
       if(!grouped.has(key))grouped.set(key,[]);
       grouped.get(key).push(row);
     });
+    const userByMembership = new Map();
+    (iam()?.allUsers?.() || []).forEach(user=>(user.roles||[]).forEach(role=>{
+      if(role.membershipId)userByMembership.set(role.membershipId,user);
+    }));
     host.replaceChildren();
     if(!rows.length){empty(host,"No published student results match this reporting level yet.");return;}
-    [...grouped.entries()].sort((a,b)=>a[0].localeCompare(b[0])).forEach(([name,items])=>{
+    [...grouped.entries()].sort((a,b)=>{
+      const nameA=userByMembership.get(a[0])?.displayName||a[0],nameB=userByMembership.get(b[0])?.displayName||b[0];
+      return nameA.localeCompare(nameB);
+    }).forEach(([membershipId,items])=>{
       const values=items.map(item=>Number(item.percentage)).filter(Number.isFinite);
       const avg=values.length?values.reduce((sum,value)=>sum+value,0)/values.length:0;
-      card(host,name,items.length+" student result(s) · "+(values.length?avg.toFixed(1)+"% average":"No percentage data"),"Published");
+      const student=userByMembership.get(membershipId);
+      const classNames=[...new Set(items.map(item=>item.classRow?.name).filter(Boolean))].join(", ");
+      card(host,student?.displayName||"Student",items.length+" published assessment(s) · "+(values.length?avg.toFixed(1)+"% average":"No percentage data")+" · "+classNames,"Student performance");
     });
   }
   function renderAttendanceRoster() {
