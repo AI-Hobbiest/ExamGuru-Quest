@@ -143,8 +143,6 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       env.classes = {class6:class6.classId,class10:class10.classId,byBranch:classesByBranch.map(row=>({branchId:row.branch.branchId,class6:row.class6.classId,class10:row.class10.classId}))};
       const username = text(options.accountUsername);
       if (username && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username) && !/^[a-z0-9._-]{3,32}$/i.test(username)) throw new Error("Enter a valid demo-account username using the normal account format.");
-      const username = text(options.accountUsername);
-      if (username && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(username) && !/^[a-z0-9._-]{3,32}$/i.test(username)) throw new Error("Enter a valid demo-account username using the normal account format.");
       const adminUser = iam.createUser({
         username:username||("demo.admin."+suffix+"@examguru.demo"),
         displayName:"Demo Institution Admin",
