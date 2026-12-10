@@ -68,11 +68,20 @@ assert.equal(matrixLab.periodCount,2);
 assert.equal(matrixLab.sessionType,"lab");
 assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:2,startPeriod:4,periodCount:2,sessionType:"lab"}),/cannot cross the institution break/i,"combined lab must not cross the break");
 
-const block=db.addAcademicBlock({dayOfWeek:3,startPeriod:5,periodCount:2,blockType:"exam",reason:"Mid-term examination"});
-const wholeDayBlock=db.addAcademicBlock({dayOfWeek:5,startPeriod:1,periodCount:8,blockType:"exam",reason:"Full-day examination"});assert.equal(wholeDayBlock.periodCount,8,"institution admin can block a full working day");
-assert.equal(block.blockType,"exam");
-assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startPeriod:5,periodCount:1,sessionType:"theory"}),/slot is blocked/i,"exam-blocked periods cannot be scheduled");
-assert.throws(()=>db.addAcademicBlock({dayOfWeek:2,startPeriod:1,periodCount:1,blockType:"exam",reason:"Clash with scheduled lesson"}),/already contain a scheduled class/i,"exam blocks cannot hide existing lessons");
+const block=db.addAcademicBlock({date:"2026-12-16",startPeriod:5,periodCount:2,blockType:"revision_test",subjectId:subject.subjectId,reason:"Mathematics revision test"});
+const wholeDayBlock=db.addAcademicBlock({date:"2026-12-18",startPeriod:1,periodCount:8,blockType:"exam",reason:"Full-day examination"});assert.equal(wholeDayBlock.periodCount,8,"institution admin can block a one-time full day");
+assert.equal(block.blockDate,"2026-12-16","new blocks store one explicit calendar date");
+assert.equal(block.dayOfWeek,3,"the date-derived weekday is retained for timetable lookup");
+assert.equal(block.blockType,"revision_test");assert.equal(block.subjectId,subject.subjectId,"revision test can be associated with one subject");
+assert.throws(()=>db.addAcademicBlock({date:"2026-12-16",startPeriod:6,periodCount:1,blockType:"exam",reason:"Overlapping one-time block"}),/already blocked/i,"overlapping blocks on the same date are rejected");
+const laterSameWeekday=db.addAcademicBlock({date:"2026-12-23",startPeriod:5,periodCount:2,blockType:"exam",reason:"Following week's exam"});assert.equal(laterSameWeekday.blockDate,"2026-12-23","the same weekday and hours can be blocked on a different date");
+assert.throws(()=>db.addAcademicBlock({date:"2026-12-14",startPeriod:1,periodCount:1,blockType:"exam",reason:"Monday lesson clash"}),/already contain a scheduled class/i,"date-specific blocks detect timetable sessions on that exact date");
+assert.throws(()=>db.addAcademicBlock({date:"2026-12-15",startPeriod:1,periodCount:1,blockType:"exam",reason:"Tuesday lesson clash"}),/already contain a scheduled class/i,"date-specific blocks detect timetable sessions on the matching weekday and date");
+assert.throws(()=>db.addAcademicBlock({date:"2026-02-31",startPeriod:1,periodCount:1,blockType:"exam",reason:"Invalid date"}),/valid calendar date/i,"invalid one-time block dates are rejected");
+assert.throws(()=>db.addAcademicBlock({date:"2026-12-24",startPeriod:1,periodCount:1,blockType:"revision_test",reason:"Missing subject"}),/choose the subject/i,"revision tests require a subject");
+const dateIndependentSlot=db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:3,startPeriod:5,periodCount:1,sessionType:"theory"});db.deactivateTimetableSlot(dateIndependentSlot.slotId);
+assert.equal(db.addAcademicBlock({dayOfWeek:4,startPeriod:8,periodCount:1,blockType:"event",reason:"Legacy recurring event"}).blockDate,"","legacy stored blocks remain readable during migration");
+assert.throws(()=>db.saveMatrixTimetableSlot({teacherMembershipId:"MEM-T1",classId:classA.classId,subjectId:subject.subjectId,dayOfWeek:4,startPeriod:8,periodCount:1,sessionType:"theory"}),/slot is blocked/i,"legacy recurring blocks retain their old guard");
 
 db.saveSubjectNorm({classId:classA.classId,subjectId:subject.subjectId,theoryHours:1.5,labHours:1.5});
 const norm=db.subjectNormSnapshot().find(x=>x.classId===classA.classId&&x.subjectId===subject.subjectId);
