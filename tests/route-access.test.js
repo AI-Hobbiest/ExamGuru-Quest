@@ -46,10 +46,15 @@ assert.ok(roleMatrix.includes("hod:{label:\"Head of Department\"")&&roleMatrix.i
 const nav= shell;
 const peopleController=require("node:fs").readFileSync("js/institution-people.js","utf8");
 const peopleStore=require("node:fs").readFileSync("js/institution-data-store.js","utf8");
+const userManagementPage=require("node:fs").readFileSync("user-management.html","utf8");
+const userManagementController=require("node:fs").readFileSync("js/iam-user-management.js","utf8");
 assert.ok(shell.includes('institutionRoles:["hod","teacher","institution_viewer"]')&&shell.includes('current.file==="institution-people.html"'),"directory navigation and legacy route gate include read-only institution roles");
 assert.ok(peopleController.includes('state.canEdit=auth.role==="institution"&&auth.institutionRole==="school_admin"'),"only the Institution Admin receives directory edit controls");
 assert.ok(peopleController.includes('function canViewStaffPII(profile)')&&peopleController.includes('return myDepartmentIds().has(String(profile.departmentId))'),"staff PII is revealed only to teachers/HODs in the matching department");
 assert.ok(peopleStore.includes('enrolStaff(input={})')&&peopleStore.includes('Only the Institution Admin can enrol staff'),"staff enrolment and role assignment are institution-admin controlled");
 assert.ok(peopleController.includes('showDialog("studentProfileDialog")')&&peopleController.includes('showDialog("staffProfileDialog")'),"Complete Profile opens modal dialogs");
+assert.ok(peoplePage.includes('id="studentPhone"')&&peoplePage.includes('id="staffDateOfBirth"')&&peoplePage.includes('id="staffPersonalEmail"')&&peoplePage.includes('id="staffEmergencyContact"'),"Student and Staff edit dialogs capture extended contact/profile information");
+assert.ok(userManagementPage.includes('id="iamEditUserDialog"')&&userManagementPage.includes('id="iamContactPhone"'),"User Management provides a profile editor and captures contact details at registration");
+assert.ok(userManagementController.includes("function openEditUser")&&userManagementController.includes("iamEditUserForm")&&userManagementController.includes("iam.saveUser(user)"),"User directory exposes an edit-profile popup, not only activate/deactivate");
 assert.ok(!nav.includes('label:"Assigned exam papers",group:"Teaching"'),"Teacher navigation does not link to the student-only assigned-paper page");
 console.log("Role access matrix and navigation regression tests passed ("+pages.length+" routes).");
