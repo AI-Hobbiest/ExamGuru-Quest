@@ -166,6 +166,7 @@ async function run() {
   });
   assert.equal(isolated.getState().attendance.length, 0, "different institution IDs use isolated store records");
   assert.equal(isolated.getState().assessments.length, 0);
+  isolated.createAnnouncement({title:"Tenant B notice",message:"Isolated tenant record."});
   assert.ok(admin.getState().audit.length >= 10, "writes are recorded in the local audit trail");
   const storedKeys = [...storage.values.keys()];
   assert.ok(storedKeys.includes("institution-expansion:INST-A"));
