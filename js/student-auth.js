@@ -38,7 +38,18 @@
   function readSession(){
     try{
       const demo=JSON.parse(sessionStorage.getItem("udbhava_demo_account_session_v1")||"null");
-      if(demo&&demo.demoAccount===true&&demo.role==="student")return {username:String(demo.username||"BhanuStudent"),role:"student",studentId:String(demo.studentId||"GAYA-DEMO-STUDENT-001"),classId:"10",displayName:String(demo.displayName||"Bhanu Student"),demoAccount:true,expiresAt:String(demo.expiresAt||""),institutionId:String(demo.institutionId||"")};
+      if(demo&&demo.demoAccount===true&&demo.role==="student")return {
+        username:String(demo.username||"BhanuStudent"),role:"student",
+        studentId:String(demo.studentId||"DEMO-STUDENT-001"),classId:String(demo.classId||"10"),
+        displayName:String(demo.displayName||"Bhanu Student"),demoAccount:true,
+        expiresAt:demo.expiresAt||null,noExpiry:demo.noExpiry===true,institutionId:String(demo.institutionId||"")
+      };
+      if(demo&&demo.demoAccount===true&&demo.role==="parent")return {
+        username:String(demo.username||""),role:"parent",parentId:String(demo.parentId||""),
+        displayName:String(demo.displayName||demo.username||"Parent"),demoAccount:true,
+        expiresAt:demo.expiresAt||null,noExpiry:demo.noExpiry===true,
+        institutionId:String(demo.institutionId||""),linkedChildren:Array.isArray(demo.linkedChildren)?demo.linkedChildren:[]
+      };
       const value=JSON.parse(sessionStorage.getItem(SESSION_KEY)||"null");
       if(!value||typeof value.username!=="string")return null;
       return value.role==="parent"
@@ -62,7 +73,7 @@
   }
   async function restoreSession(){
     const current=readSession();if(!current)return null;
-    if(current.demoAccount===true){if(!Number.isFinite(Date.parse(current.expiresAt))||Date.now()>=Date.parse(current.expiresAt)){try{sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");}catch(_){}logout();return null;}return current;}
+    if(current.demoAccount===true){if(current.noExpiry!==true&&(!Number.isFinite(Date.parse(current.expiresAt))||Date.now()>=Date.parse(current.expiresAt))){try{sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");}catch(_){}logout();return null;}return current;}
     try{
       if(current.role==="parent"){
         const family=await loadFamilyDatabase();
@@ -74,8 +85,31 @@
       if(!row){logout();return null;}return publicView(row,"student");
     }catch(_){return null;}
   }
+  function demoLinkedChildren(current){
+    const iam=window.ExamGuruLocalIAM,data=window.ExamGuruInstitutionData;
+    if(!iam||!data)throw new Error("The demo family workspace has not loaded. Refresh the page and try again.");
+    const state=data.getStateFor(current.institutionId)||{};
+    const links=(state.guardianLinks||[]).filter(row=>row.parentMembershipId===current.parentId&&row.status!=="inactive");
+    const users=iam.allUsers?iam.allUsers():[];
+    return links.map(link=>{
+      let childUser=null,childRole=null;
+      for(const user of users){
+        const role=(user.roles||[]).find(item=>item.role==="student"&&item.institutionId===current.institutionId&&item.membershipId===link.studentMembershipId&&item.status!=="inactive");
+        if(role){childUser=user;childRole=role;break;}
+      }
+      if(!childUser||!childRole)return null;
+      const childInfo=(current.linkedChildren||[]).find(item=>item.membershipId===link.studentMembershipId)||{};
+      return {
+        username:String(childUser.username||""),role:"student",
+        studentId:String(childInfo.studentId||childUser.userId),
+        classId:String(childInfo.classId||childRole.contentClassId||"10"),
+        displayName:String(childInfo.displayName||childUser.displayName||childUser.username)
+      };
+    }).filter(Boolean);
+  }
   async function getLinkedChildren(){
     const current=readSession();if(!current||current.role!=="parent")throw new Error("A parent account is required.");
+    if(current.demoAccount===true)return demoLinkedChildren(current);
     const [family,db]=await Promise.all([loadFamilyDatabase(),loadDatabase()]);
     const ids=new Set(family.parentStudentLinks.filter(link=>String(link.parentId)===current.parentId&&link.active!==false).map(link=>String(link.studentId)));
     return db.accounts.filter(item=>item.active!==false&&ids.has(stableStudentId(item))).map(item=>publicView(item,"student"));
