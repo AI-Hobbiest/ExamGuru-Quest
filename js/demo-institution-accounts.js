@@ -192,8 +192,9 @@
   }
   function sessionFor(account, tenant, db) {
     const issuedAt = account.issuedAt || db.issuedAt;
-    const expiresAt = account.expiresAt || db.expiresAt;
-    const expiry = Date.parse(expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
+    const noExpiry = account.noExpiry === true;
+    const expiresAt = noExpiry ? null : (account.expiresAt || db.expiresAt);
+    const expiry = noExpiry ? null : Date.parse(expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
     const isSatish = normalize(account.username).startsWith("satish.");
     const role = isStudent ? "student" : "institution";
     const institutionRole = isHod ? "hod" : isTeacher ? "teacher" : "school_admin";
@@ -205,7 +206,7 @@
       teacherMembershipId:(isHod||isTeacher)?member.membershipId:null,
       studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
-      issuedAt, expiresAt, expiresAtMs:expiry
+      issuedAt, expiresAt, expiresAtMs:expiry, noExpiry
     };
   }
   async function login(usernameInput, password) {
@@ -213,9 +214,10 @@
     const db = await loadAccounts();
     const account = db.accounts.find(row => normalize(row.username) === username && row.active !== false);
     if (!account) return null;
-    const accountExpiry = account.expiresAt || db.expiresAt;
-    const expiresAt = Date.parse(accountExpiry);
-    if (!Number.isFinite(expiresAt) || Date.now() >= expiresAt) {
+    const noExpiry = account.noExpiry === true;
+    const accountExpiry = noExpiry ? null : (account.expiresAt || db.expiresAt);
+    const expiresAt = noExpiry ? null : Date.parse(accountExpiry);
+    if (!noExpiry && (!Number.isFinite(expiresAt) || Date.now() >= expiresAt)) {
       throw new Error("This demo account expired on " + new Date(accountExpiry).toLocaleString() + ". Please request fresh demo access.");
     }
     if (typeof password !== "string" || !password) throw new Error("Enter a valid username and password.");
@@ -236,7 +238,7 @@
       sessionStorage.setItem("c10playground_static_student_v1", JSON.stringify({
         username:accountSession.username.toLowerCase(), role:"student", studentId:accountSession.studentId,
         classId:"10", displayName:accountSession.displayName, demoAccount:true,
-        expiresAt:accountSession.expiresAt, institutionId:accountSession.institutionId
+        expiresAt:accountSession.expiresAt, noExpiry:accountSession.noExpiry, institutionId:accountSession.institutionId
       }));
     } else sessionStorage.removeItem("c10playground_static_student_v1");
     return {
@@ -248,7 +250,7 @@
     try {
       const value = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
       if (!value || value.demoAccount !== true) return null;
-      if (!Number.isFinite(Date.parse(value.expiresAt)) || Date.now() >= Date.parse(value.expiresAt)) {
+      if (value.noExpiry !== true && (!Number.isFinite(Date.parse(value.expiresAt)) || Date.now() >= Date.parse(value.expiresAt))) {
         sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");
         clearSession();
         return null;
