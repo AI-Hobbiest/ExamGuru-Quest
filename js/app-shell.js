@@ -271,7 +271,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       const demo=JSON.parse(sessionStorage.getItem("udbhava_demo_account_session_v1")||"null");
       if(demo&&demo.demoAccount===true){
         const expiry=Date.parse(demo.expiresAt);
-        if(!Number.isFinite(expiry)||Date.now()>=expiry){
+        if(demo.noExpiry!==true&&(!Number.isFinite(expiry)||Date.now()>=expiry)){
           sessionStorage.removeItem("udbhava_demo_account_session_v1");
           const savedStudent=(()=>{try{return JSON.parse(sessionStorage.getItem("c10playground_static_student_v1")||"null");}catch(_){return null;}})();
           if(savedStudent&&savedStudent.demoAccount===true)sessionStorage.removeItem("c10playground_static_student_v1");
@@ -279,9 +279,13 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
           sessionStorage.removeItem("examguru_active_role_v1");
           sessionStorage.removeItem("examguru_rbac_test_role_v1");
           sessionStorage.setItem("udbhava_demo_expired_notice_v1","true");
+        }else if(demo.role==="parent"){
+          return {role:"parent",username:demo.username,displayName:demo.displayName,parentId:demo.parentId,
+            linkedChildren:demo.linkedChildren||[],institutionId:demo.institutionId,membershipId:demo.membershipId,
+            localTestMode:true,demoAccountSession:true,demoExpiresAt:demo.expiresAt,noExpiry:demo.noExpiry===true};
         }else if(demo.role==="student"){
           return {role:"student",username:demo.username,displayName:demo.displayName,studentId:demo.studentId||"GAYA-DEMO-STUDENT-001",classId:"10",institutionId:demo.institutionId,curriculumEnabled:true,localTestMode:true,demoAccountSession:true,demoExpiresAt:demo.expiresAt};
-        }else if(demo.role==="institution"&&["school_admin","principal","hod"].includes(demo.institutionRole)){
+        }else if(demo.role==="institution"&&["school_admin","principal","hod","institution_viewer"].includes(demo.institutionRole)){
           return {role:"institution",institutionRole:demo.institutionRole,institutionId:demo.institutionId,membershipId:demo.membershipId,departmentIds:demo.departmentIds||[],teacherMembershipId:demo.teacherMembershipId||null,username:demo.username,displayName:demo.displayName,localTestMode:true,demoAccountSession:true,demoExpiresAt:demo.expiresAt};
         }
       }
