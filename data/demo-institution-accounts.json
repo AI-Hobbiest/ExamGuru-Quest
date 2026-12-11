@@ -6,8 +6,72 @@
   "expiresAt": "2026-12-15T08:44:00.059Z",
   "defaultIterations": 600000,
   "accounts": [
-    {"username":"Bhanu","displayName":"Bhanu","persona":"school_admin","salt":"Ep+lDfOEvnfRGsWQMu8BrA==","passwordHash":"cFllL81zoWamJZ0IjzbPFVYeIVGEE3ItGeGmsYHZtJE=","iterations":600000,"active":true},
-    {"username":"BhanuProf","displayName":"BhanuProf","persona":"teacher_hod","salt":"jgQxKslV3nAYrC1jkEe7Hw==","passwordHash":"5Z16v9Kg+lYX/dXqzBW2fmcGMHo83+GfldXUxeJFqKQ=","iterations":600000,"active":true},
-    {"username":"BhanuStudent","displayName":"Bhanu Student","persona":"student","studentId":"GAYA-DEMO-STUDENT-001","classId":"10","salt":"W5wT52JAqP0pasxxDVO+hA==","passwordHash":"mVTsl5ncHveOwqkErwL2rKaEHhgmF/m69LnsACED30w=","iterations":600000,"active":true}
+    {
+      "username": "Bhanu",
+      "displayName": "Bhanu",
+      "persona": "school_admin",
+      "salt": "Ep+lDfOEvnfRGsWQMu8BrA==",
+      "passwordHash": "cFllL81zoWamJZ0IjzbPFVYeIVGEE3ItGeGmsYHZtJE=",
+      "iterations": 600000,
+      "active": true
+    },
+    {
+      "username": "BhanuProf",
+      "displayName": "BhanuProf",
+      "persona": "teacher_hod",
+      "salt": "jgQxKslV3nAYrC1jkEe7Hw==",
+      "passwordHash": "5Z16v9Kg+lYX/dXqzBW2fmcGMHo83+GfldXUxeJFqKQ=",
+      "iterations": 600000,
+      "active": true
+    },
+    {
+      "username": "BhanuStudent",
+      "displayName": "Bhanu Student",
+      "persona": "student",
+      "studentId": "GAYA-DEMO-STUDENT-001",
+      "classId": "10",
+      "salt": "W5wT52JAqP0pasxxDVO+hA==",
+      "passwordHash": "mVTsl5ncHveOwqkErwL2rKaEHhgmF/m69LnsACED30w=",
+      "iterations": 600000,
+      "active": true
+    },
+    {
+      "username": "satish.admin",
+      "displayName": "Satish Subramani",
+      "persona": "school_admin",
+      "salt": "OWwvkd6NJZ+Z/CaJesqHwA==",
+      "passwordHash": "lxFdfgNa3r9vjOzAi6sGBmhGm5FQ9eZ6SJ4L3gKThmA=",
+      "iterations": 600000,
+      "active": true
+    },
+    {
+      "username": "satish.hod",
+      "displayName": "Satish Subramani",
+      "persona": "teacher_hod",
+      "salt": "cALZ5jkoMAWpFnvOC9uGVQ==",
+      "passwordHash": "s4f8CaYgRZ92Q96PQzIcRYfmqaqav3AWODBrvIiv+pY=",
+      "iterations": 600000,
+      "active": true
+    },
+    {
+      "username": "satish.teacher",
+      "displayName": "Satish Subramani",
+      "persona": "teacher",
+      "salt": "A3NiADq5Ah9PDfvM3zEtuA==",
+      "passwordHash": "8uEhK4OgIQ5DpD3fUCSqpnbsj82bDznWtMR0PskEU9U=",
+      "iterations": 600000,
+      "active": true
+    },
+    {
+      "username": "satish.student",
+      "displayName": "Satish Subramani",
+      "persona": "student",
+      "studentId": "SATISH-DEMO-STUDENT-001",
+      "classId": "10",
+      "salt": "QQhj8oOJhzmAFbs71gkpUA==",
+      "passwordHash": "0DfmhHpP141ewsPW2E9SKp+DWMErwfK8dpPwN+Nx6OY=",
+      "iterations": 600000,
+      "active": true
+    }
   ]
 }
