@@ -31,6 +31,9 @@ let sequence = 0;
 const iam = {
   key:"examguru_iam_local_v1",
   allUsers:()=>clone(state.users),
+  findInstitution:id=>state.institutions.find(x=>x.institutionId===id)||null,
+  findUser:id=>state.users.find(x=>x.userId===id||x.username.toLowerCase()===String(id||"").toLowerCase())||null,
+  assignRole(userId,role,institutionId){const user=state.users.find(x=>x.userId===userId);user.roles.push({role,institutionId,membershipId:"MEM-"+(++sequence)});persistIam();return clone(user);},
   institutions:()=>state.institutions.filter(x=>x.status==="active"),
   createInstitution({name,institutionType}) {
     const item={institutionId:"INST-DEMO-"+(++sequence),name,institutionType,status:"active"};
@@ -121,10 +124,22 @@ assert.equal(created.counts.parents,5);
 assert.equal(created.counts.studentAttempts,2200);
 assert.equal(created.accountRulesValidated,true);
 assert.equal(sessionStorage.getItem("examguru_rbac_test_role_v1"),"platform_admin","Platform Admin context is restored after publishing sample content");
-assert.equal(created.userIds.length,257,"all staff, parent and 200 student accounts are created through the institution account service");
+assert.equal(created.userIds.length,258,"Principal, all staff, parent and 200 student accounts are created through the institution account service");
 assert.equal(created.accounts.students.length,200,"two hundred student profiles are created");
+assert.equal(created.accounts.principal.role,"principal","Demo includes an explicitly assigned Principal membership");
+assert.ok(created.userIds.includes(created.accounts.principal.userId),"Principal demo account is included in lifecycle cleanup");
+assert.ok(api.previewOptions().some(option=>option.institutionRole==="principal"&&option.demoUserId===created.accounts.principal.userId),"Principal appears in the role preview switcher");
+const legacy=api.readManifest().find(row=>row.environmentId===created.environmentId);
+delete legacy.accounts.principal;
+legacy.userIds=legacy.userIds.filter(id=>id!==created.accounts.principal.userId);
+localStorage.setItem("examguru_demo_environments_v2",JSON.stringify([legacy]));
+state.users=state.users.filter(user=>user.userId!==created.accounts.principal.userId);persistIam();
+assert.equal(api.ensurePrincipalAccounts(),1,"Platform Admin upgrades an older demo environment to include Principal");
+const upgraded=api.readManifest().find(row=>row.environmentId===created.environmentId);
+assert.equal(upgraded.accounts.principal.role,"principal","Existing demo manifest is backfilled with the Principal membership");
+assert.ok(upgraded.userIds.includes(upgraded.accounts.principal.userId),"Backfilled Principal is tracked for demo cleanup");
 assert.equal(created.accounts.branches.length,5,"five branch profiles are created");
-assert.equal(api.previewOptions().length,55,"Institution Admin, campus-scoped HODs and teachers, non-teaching staff, Viewer, Parent and Student previews are available");
+assert.equal(api.previewOptions().length,56,"Institution Admin, Principal, campus-scoped HODs and teachers, non-teaching staff, Viewer, Parent and Student previews are available");
 assert.equal(data.getStateFor(created.institutionId).guardianLinks.length,200,"each demo learner is linked to a branch parent");
 assert.equal(data.getStateFor(created.institutionId).studentProfiles.length,200,"every demo student has an editable master profile");
 assert.equal(data.getStateFor(created.institutionId).staffProfiles.length,50,"every demo HOD, teacher and non-teaching staff member has an editable profile");

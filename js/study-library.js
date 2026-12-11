@@ -25,6 +25,10 @@
     const params=new URLSearchParams(location.search);
     if(window.C10StudyViewerRole==="admin")return String(params.get("classId")||"10");
     if(window.C10StudyViewerRole==="parent"){
+      /* page-access.js resolves and validates this class after confirming the selected child link.
+         Reuse that scoped result: demo Parent preview deliberately has no normal parent auth session. */
+      const validatedClass=String(window.C10StudyViewerClassId||"");
+      if(String(window.C10StudyChildId||"")&&/^[0-9]{1,2}$/.test(validatedClass))return validatedClass;
       const children=await window.C10StudentAuth.getLinkedChildren();
       const child=children.find(item=>String(item.studentId)===String(window.C10StudyChildId));
       if(!child)throw new Error("The selected child is no longer linked to this parent account.");

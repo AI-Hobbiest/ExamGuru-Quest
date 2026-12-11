@@ -24,12 +24,12 @@
   const previewAdmin=(()=>{try{const value=JSON.parse(sessionStorage.getItem("examguru_mvp_admin_session_v1")||"null");return !!(value&&value.role==="admin"&&value.username==="Jayaprakashganathe@gmail.com"&&value.rbacTestMode==="local-platform-admin");}catch(_){return false;}})();
   const previewWorkspaceKey=previewAdmin?(sessionStorage.getItem("examguru_active_demo_workspace_v1")||""):"";
   const previewWorkspacePrefix=previewWorkspaceKey.split("@")[0];
-  const previewWorkspaceRoleMap={"platform_admin":"platform_admin","demo-admin":"school_admin","demo-hod":"hod","demo-teacher":"teacher","demo-viewer":"institution_viewer","demo-parent":"parent","demo-student6":"student","demo-student10":"student"};
+  const previewWorkspaceRoleMap={"platform_admin":"platform_admin","demo-admin":"school_admin","demo-principal":"principal","demo-hod":"hod","demo-teacher":"teacher","demo-viewer":"institution_viewer","demo-parent":"parent","demo-student6":"student","demo-student10":"student"};
   const previewWorkspaceRole=previewWorkspaceRoleMap[previewWorkspacePrefix]||(previewWorkspacePrefix&&["school_admin","teacher","hod","institution_viewer","parent","student"].includes(previewWorkspacePrefix)?previewWorkspacePrefix:"");
   const previewRole=previewAdmin?(previewWorkspaceRole||sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin"):"";
   if(previewAdmin&&previewWorkspaceRole&&previewWorkspaceRole!==sessionStorage.getItem("examguru_rbac_test_role_v1")){try{sessionStorage.setItem("examguru_rbac_test_role_v1",previewWorkspaceRole);}catch(_){}}
 
-  const previewLanding={"platform_admin":"./admin.html#tab-overview","school_admin":"./institution-operations.html","hod":"./institution-operations.html","institution_viewer":"./institution-operations.html","teacher":"./teacher-workspace.html","parent":"./parent.html","student":"./dashboard.html"};
+  const previewLanding={"platform_admin":"./admin.html#tab-overview","school_admin":"./institution-operations.html","principal":"./institution-operations.html","hod":"./institution-operations.html","institution_viewer":"./institution-operations.html","teacher":"./teacher-workspace.html","parent":"./parent.html","student":"./dashboard.html"};
   if(previewAdmin){
     const studentPages=new Set(["dashboard.html","practice.html","learning.html","exam-practice.html","profile.html","pyq-library.html","clat.html","clat-dashboard.html","assigned-test.html","assigned-paper.html","institution-learning.html"]);
     const institutionAdminPages=new Set(["institution-branches.html","institution-academics.html","institution-departments.html","institution-assignments.html","institution-enrolments.html","institution-content.html","institution-competitive-exams.html","user-management.html"]);
@@ -58,7 +58,7 @@
       window.C10StudyViewerRole="parent";window.C10StudyChildId=childId;window.C10StudyViewerClassId=childClass;window.C10StudyAccessReady=Promise.resolve();return;
     }
     if(page==="teacher-workspace.html"&&!["teacher","hod"].includes(previewRole)){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
-    if(page==="institution-operations.html"&&!["platform_admin","school_admin","hod","institution_viewer"].includes(previewRole)){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
+    if(page==="institution-operations.html"&&!["platform_admin","school_admin","principal","hod","institution_viewer"].includes(previewRole)){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
     if(institutionAdminPages.has(page)&&!["platform_admin","school_admin"].includes(previewRole)){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
     if(["admin.html","competitive-exams-admin.html","platform-entitlements.html","platform-demo-management.html","demo-local-preview.html"].includes(page)&&previewRole!=="platform_admin"){location.replace(previewLanding[previewRole]||"./admin.html#tab-overview");return;}
   }

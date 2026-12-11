@@ -415,7 +415,7 @@ body.c10-shell-ready .c10-mobilebar.has-workspace-switcher.has-approval-action{
  grid-template-columns:44px 34px minmax(170px,1fr) minmax(160px,240px) 44px 44px max-content!important;
 }
 body.c10-shell-ready .c10-mobilebar > .c10-approval-action{
- position:static!important;inset:auto!important;transform:none!important;float:none!important;
+ position:relative!important;inset:auto!important;transform:none!important;float:none!important;
  display:inline-grid!important;place-items:center!important;justify-self:center!important;
  box-sizing:border-box!important;width:44px!important;min-width:44px!important;
  max-width:44px!important;height:44px!important;min-height:44px!important;

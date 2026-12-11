@@ -9,7 +9,7 @@ function members(role,institutionId){return (iam.allUsers()||[]).filter(u=>u&&u.
 function check(el,done){if(!el)return;el.classList.toggle("is-complete",!!done);const s=el.querySelector(".io-dash-check-state");if(s)s.textContent=done?"✓ Complete":"Start";if(done)el.setAttribute("aria-label",(el.querySelector("strong")?.textContent||"Setup item")+" — complete");}
 function deny(){if(main)main.hidden=true;if(guest)guest.hidden=false;}
 function render(auth){
- const allowed=auth&&auth.role==="institution"&&["school_admin","hod","institution_viewer"].includes(auth.institutionRole)&&auth.institutionId&&auth.membershipId;
+ const allowed=auth&&auth.role==="institution"&&["school_admin","principal","hod","institution_viewer"].includes(auth.institutionRole)&&auth.institutionId&&auth.membershipId;
  if(!allowed){deny();return;}
  try{
   if(!iam||!db)throw Error("Institution services could not be loaded. Refresh the page and try again.");
@@ -36,7 +36,7 @@ function render(auth){
    [["metricStudents",scopedStudents],["metricTeachers",teacherIds.size],["metricClasses",classes.length],["metricBranches",scopedBranches.length],["metricSubjects",subjectIds.size],["metricDepartments",departments.length],["pulseAssignments",assignments.length],["pulseEnrolments",enrolments.length],["contentPublished",0]].forEach(([id,v])=>metric(id,v));
    set("metricStudentsNote","Students in department-assigned classes");set("metricTeachersNote","Department members only");set("metricBranchesNote","Branches with assigned classes");set("linkBranches",scopedBranches.length+" scoped locations");set("linkAcademic",classes.length+" assigned classes");set("linkDepartments",departments.length+" department(s)");set("linkUsers",teacherIds.size+" department teachers");set("linkEnrolments",enrolments.length+" scoped enrolments");set("linkAssignments",assignments.length+" department assignments");set("linkContent","Not available to HOD");set("linkExams","Not available to HOD");
    set("pulseTitle","Your department at a glance");set("pulseCopy","This view includes only your appointed department membership, its assigned classes and the branches those classes belong to. Institution-wide records and other departments are excluded.");
-   ["setupChecklist","dashWorkspaces","dashContentLink","dashExamLink"].forEach(id=>{if($(id))$(id).hidden=true;});
+   const setupPanel=document.querySelector(".io-dash-setup");if(setupPanel)setupPanel.hidden=true;["setupChecklist","dashWorkspaces","dashContentLink","dashExamLink"].forEach(id=>{if($(id))$(id).hidden=true;});
    if(guest)guest.hidden=true;if(main)main.hidden=false;if(error)error.hidden=true;set("dashDataStatus","Department scope · browser-local data");return;
   }
   const branches=activeCount(state.branches),grades=activeCount(state.grades),subjects=activeCount(state.subjects),classes=activeCount(state.classes),departments=activeCount(state.departments),assignments=activeCount(state.assignments),enrolments=activeCount(state.enrolments),students=members("student",institutionId).length,teachers=members("teacher",institutionId).length,staffProfiles=activeCount(state.staffProfiles),guardianLinks=activeCount(state.guardianLinks),branchAdmins=activeCount(state.branchAdmins);
