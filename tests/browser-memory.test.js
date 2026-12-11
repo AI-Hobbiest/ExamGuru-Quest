@@ -103,5 +103,5 @@ for(const file of [
   vm.runInNewContext(fs.readFileSync(file,"utf8"),reopenedPage,{filename:file});
 }
 assert.equal(reopenedPage.ExamGuruDemoEnvironment.readManifest().length,1,"demo manifest survives a same-tab page reload");
-assert.equal(reopenedPage.ExamGuruDemoEnvironment.previewOptions().length,55,"all campus-scoped sample role workspaces load on the first destination page");
+assert.equal(reopenedPage.ExamGuruDemoEnvironment.previewOptions().length,56,"all campus-scoped sample role workspaces, including Principal, load on the first destination page");
 console.log("Browser-memory tests passed: localStorage fallback, same-tab persistence, C10Storage integration, graceful no-storage detection and Udbhava contrast.");
