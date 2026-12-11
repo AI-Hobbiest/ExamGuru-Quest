@@ -152,6 +152,9 @@ jobs:
           node tests/udbhava-studio-admin-signature.test.js
           node tests/route-access.test.js
           node tests/knowledge-assistant.test.js
+          node --check js/domain/saas-lifecycle.js
+          node --check js/adapters/memory-saas-repositories.js
+          node tests/saas-lifecycle.test.js
           node tests/institution-addons.test.js
           node --check js/institution-dashboard.js && node tests/institution-dashboard.test.js
           node tests/report-print.test.js
