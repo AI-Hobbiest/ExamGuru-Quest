@@ -465,6 +465,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     if(!decision.allowed){location.replace(decision.redirect||routeAccess.landingFor(auth));return;}
     document.title=document.title.replace(/ExamGuru(?: Quest)?/gi,"Udbhava");
     window.ExamGuruAuthState=auth;
+    if(auth.localTestMode&&auth.role==="admin"&&window.ExamGuruDemoEnvironment?.ensurePrincipalAccounts){try{window.ExamGuruDemoEnvironment.ensurePrincipalAccounts();}catch(error){console.warn("Demo Principal upgrade could not be completed.",error);}}
     if(!["guest","student_pending"].includes(auth.role))loadKnowledgeAssistant(auth);
     if(!auth.localTestMode&&auth.role==="institution"){try{sessionStorage.setItem("examguru_active_role_v1",auth.institutionRole||"institution_viewer");sessionStorage.setItem("examguru_active_institution_v1",auth.institutionId||"");}catch(_){}}
     if(!auth.localTestMode&&auth.role==="admin"){try{sessionStorage.setItem("examguru_active_role_v1","platform_admin");}catch(_){}}
