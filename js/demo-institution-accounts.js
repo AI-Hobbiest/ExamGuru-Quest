@@ -190,10 +190,16 @@
     writeMeta(saved);
     return {iam,data,institution,meta:saved,main,class10,subjects,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishDepartment,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
   }
-  function ensureAccountMembership(account, tenant) {
+  function ensureAccountMembership(account, tenant, db) {
     const persona = account.persona;
-    const isStudent = persona === "student", isHod = persona === "teacher_hod", isTeacher = persona === "teacher";
-    const role = isStudent ? "student" : persona === "school_admin" ? "school_admin" : (isHod || isTeacher) ? "teacher" : null;
+    const roleByPersona = {
+      school_admin:"school_admin", teacher_hod:"teacher", teacher:"teacher",
+      student:"student", parent:"parent", principal:"principal",
+      institution_viewer:"institution_viewer"
+    };
+    const isStudent = persona === "student", isHod = persona === "teacher_hod";
+    const isTeacher = persona === "teacher", isParent = persona === "parent";
+    const role = roleByPersona[persona] || null;
     if (!role) throw new Error("This demo account role is not supported by the current sign-in flow.");
     const branchId = tenant.main.branchId, classId = tenant.class10.classId;
     const user = ensureUser(tenant.iam, {
@@ -202,7 +208,7 @@
       classId:isStudent ? classId : null
     });
     const member = membership(user, role, tenant.institution.institutionId);
-    let departmentId = null;
+    let departmentId = null, linkedChildren = [];
     if (isHod || isTeacher) {
       let state = tenant.data.getStateFor(tenant.institution.institutionId);
       if (isHod) {
@@ -234,8 +240,35 @@
       if (!(state.enrolments || []).some(row => row.studentMembershipId === member.membershipId && row.classId === classId && row.status !== "inactive")) {
         tenant.data.enrolStudent({studentMembershipId:member.membershipId,classId,academicYear:"2026–27"});
       }
+    } else if (isParent) {
+      const requestedChild = normalize(account.linkedStudentUsername);
+      const childUser = requestedChild ? tenant.iam.findUser(requestedChild) : tenant.student;
+      if (!childUser) throw new Error("The linked demo student account could not be found. Use an existing student username or leave the link blank for the sample student.");
+      const childMembership = (childUser.roles || []).find(row => row.role === "student" &&
+        row.institutionId === tenant.institution.institutionId && row.status !== "inactive");
+      if (!childMembership || !childMembership.membershipId) {
+        throw new Error("The Parent account must be linked to an active Student account in this institution.");
+      }
+      const state = tenant.data.getStateFor(tenant.institution.institutionId);
+      const existingLink = (state.guardianLinks || []).some(row =>
+        row.parentMembershipId === member.membershipId &&
+        row.studentMembershipId === childMembership.membershipId && row.status !== "inactive");
+      if (!existingLink) tenant.data.linkGuardian({
+        parentMembershipId:member.membershipId,
+        studentMembershipId:childMembership.membershipId,
+        relationship:"Parent/guardian",
+        status:"active"
+      });
+      const childAccount = (db && db.accounts || []).find(row => normalize(row.username) === normalize(childUser.username));
+      linkedChildren = [{
+        membershipId:childMembership.membershipId,
+        studentId:childAccount && childAccount.studentId || "DEMO-STUDENT-001",
+        username:childUser.username,
+        displayName:childUser.displayName || childUser.username,
+        classId:String(childMembership.contentClassId || "10")
+      }];
     }
-    return {membership:member,departmentId};
+    return {membership:member,departmentId,linkedChildren};
   }
   function sessionFor(account, tenant, db, resolved) {
     const issuedAt = account.issuedAt || db.issuedAt;
