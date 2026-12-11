@@ -19,13 +19,21 @@
     }catch(_){return false;}
   })();
   let session=null;
-  try{session=JSON.parse(sessionStorage.getItem(key)||"null");}catch(_){}
+  try{
+    session=JSON.parse(sessionStorage.getItem(key)||"null");
+    if(!session){
+      const demo=JSON.parse(sessionStorage.getItem("udbhava_demo_account_session_v1")||"null");
+      if(demo&&demo.demoAccount===true&&demo.role==="parent"){
+        session={username:demo.username,role:"parent",parentId:demo.parentId,displayName:demo.displayName,demoAccount:true};
+      }
+    }
+  }catch(_){}
   /* Admin role preview is authoritative over any previous real student/parent browser session. */
   const previewAdmin=(()=>{try{const value=JSON.parse(sessionStorage.getItem("examguru_mvp_admin_session_v1")||"null");return !!(value&&value.role==="admin"&&value.username==="Jayaprakashganathe@gmail.com"&&value.rbacTestMode==="local-platform-admin");}catch(_){return false;}})();
   const previewWorkspaceKey=previewAdmin?(sessionStorage.getItem("examguru_active_demo_workspace_v1")||""):"";
   const previewWorkspacePrefix=previewWorkspaceKey.split("@")[0];
   const previewWorkspaceRoleMap={"platform_admin":"platform_admin","demo-admin":"school_admin","demo-principal":"principal","demo-hod":"hod","demo-teacher":"teacher","demo-viewer":"institution_viewer","demo-parent":"parent","demo-student6":"student","demo-student10":"student"};
-  const previewWorkspaceRole=previewWorkspaceRoleMap[previewWorkspacePrefix]||(previewWorkspacePrefix&&["school_admin","teacher","hod","institution_viewer","parent","student"].includes(previewWorkspacePrefix)?previewWorkspacePrefix:"");
+  const previewWorkspaceRole=previewWorkspaceRoleMap[previewWorkspacePrefix]||(previewWorkspacePrefix&&["school_admin","principal","teacher","hod","institution_viewer","parent","student"].includes(previewWorkspacePrefix)?previewWorkspacePrefix:"");
   const previewRole=previewAdmin?(previewWorkspaceRole||sessionStorage.getItem("examguru_rbac_test_role_v1")||"platform_admin"):"";
   if(previewAdmin&&previewWorkspaceRole&&previewWorkspaceRole!==sessionStorage.getItem("examguru_rbac_test_role_v1")){try{sessionStorage.setItem("examguru_rbac_test_role_v1",previewWorkspaceRole);}catch(_){}}
 
