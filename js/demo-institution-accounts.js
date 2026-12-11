@@ -188,21 +188,67 @@
       }
     };
     writeMeta(saved);
-    return {iam,data,institution,meta:saved,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishDepartment,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
+    return {iam,data,institution,meta:saved,main,class10,subjects,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishDepartment,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
   }
-  function sessionFor(account, tenant, db) {
+  function ensureAccountMembership(account, tenant) {
+    const persona = account.persona;
+    const isStudent = persona === "student", isHod = persona === "teacher_hod", isTeacher = persona === "teacher";
+    const role = isStudent ? "student" : persona === "school_admin" ? "school_admin" : (isHod || isTeacher) ? "teacher" : null;
+    if (!role) throw new Error("This demo account role is not supported by the current sign-in flow.");
+    const branchId = tenant.main.branchId, classId = tenant.class10.classId;
+    const user = ensureUser(tenant.iam, {
+      username:account.username, displayName:account.displayName || account.username,
+      role, institutionId:tenant.institution.institutionId, branchId,
+      classId:isStudent ? classId : null
+    });
+    const member = membership(user, role, tenant.institution.institutionId);
+    let departmentId = null;
+    if (isHod || isTeacher) {
+      let state = tenant.data.getStateFor(tenant.institution.institutionId);
+      if (isHod) {
+        let department = (state.departments || []).find(row => row.hodMembershipId === member.membershipId && row.status !== "inactive");
+        if (!department) {
+          const stem = "DEMO-" + normalize(account.username).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").toUpperCase().slice(0,18);
+          let code = stem || "DEMO-HOD";
+          let suffix = 1;
+          while ((state.departments || []).some(row => row.code === code && row.status !== "inactive")) code = stem + "-" + (++suffix);
+          department = tenant.data.createDepartment((account.displayName || account.username) + " Department", code);
+        }
+        state = tenant.data.getStateFor(tenant.institution.institutionId);
+        department = (state.departments || []).find(row => row.departmentId === department.departmentId);
+        if (!(department.memberIds || []).includes(member.membershipId)) tenant.data.addDepartmentMember(department.departmentId, member.membershipId);
+        state = tenant.data.getStateFor(tenant.institution.institutionId);
+        department = (state.departments || []).find(row => row.departmentId === department.departmentId);
+        if (!(department.classIds || []).includes(classId)) tenant.data.setDepartmentClasses(department.departmentId, [...(department.classIds || []), classId]);
+        state = tenant.data.getStateFor(tenant.institution.institutionId);
+        department = (state.departments || []).find(row => row.departmentId === department.departmentId);
+        if (department.hodMembershipId !== member.membershipId) tenant.data.appointHod(department.departmentId, member.membershipId);
+        departmentId = department.departmentId;
+      }
+      state = tenant.data.getStateFor(tenant.institution.institutionId);
+      if (!(state.assignments || []).some(row => row.teacherMembershipId === member.membershipId && row.classId === classId && row.subjectId === tenant.subjects[0].subjectId && row.status !== "inactive")) {
+        tenant.data.assignTeacher({teacherMembershipId:member.membershipId,classId,subjectId:tenant.subjects[0].subjectId});
+      }
+    } else if (isStudent) {
+      const state = tenant.data.getStateFor(tenant.institution.institutionId);
+      if (!(state.enrolments || []).some(row => row.studentMembershipId === member.membershipId && row.classId === classId && row.status !== "inactive")) {
+        tenant.data.enrolStudent({studentMembershipId:member.membershipId,classId,academicYear:"2026–27"});
+      }
+    }
+    return {membership:member,departmentId};
+  }
+  function sessionFor(account, tenant, db, resolved) {
     const issuedAt = account.issuedAt || db.issuedAt;
     const noExpiry = account.noExpiry === true;
     const expiresAt = noExpiry ? null : (account.expiresAt || db.expiresAt);
     const expiry = noExpiry ? null : Date.parse(expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
-    const isSatish = normalize(account.username).startsWith("satish.");
     const role = isStudent ? "student" : "institution";
     const institutionRole = isHod ? "hod" : isTeacher ? "teacher" : "school_admin";
-    const member = isStudent ? (isSatish ? tenant.satishStudentMembership : tenant.studentMembership) : isHod ? (isSatish ? tenant.satishHodMembership : tenant.teacherMembership) : isTeacher ? tenant.satishTeacherMembership : (isSatish ? tenant.satishAdminMembership : tenant.adminMembership);
+    const member = resolved.membership;
     return {
       demoAccount:true, demoAccountSession:true, username:account.username, displayName:account.displayName,
       role, institutionRole:isStudent?null:institutionRole, institutionId:tenant.institution.institutionId,
-      membershipId:member.membershipId, departmentIds:isHod?[isSatish?tenant.satishDepartment.departmentId:tenant.department.departmentId]:[],
+      membershipId:member.membershipId, departmentIds:isHod && resolved.departmentId ? [resolved.departmentId] : [],
       teacherMembershipId:(isHod||isTeacher)?member.membershipId:null,
       studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
@@ -225,7 +271,7 @@
     if (!Number.isInteger(iterations) || iterations < 10000 || iterations > 2000000) throw new Error("Invalid demo password configuration.");
     if (!equal(await derive(password, account.salt, iterations), account.passwordHash)) throw new Error("Invalid username or password.");
 
-    const tenant = ensureTenant(), accountSession = sessionFor(account, tenant, db);
+    const tenant = ensureTenant(), resolvedMembership = ensureAccountMembership(account, tenant), accountSession = sessionFor(account, tenant, db, resolvedMembership);
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(accountSession));
     sessionStorage.setItem("examguru_active_institution_v1", tenant.institution.institutionId);
     sessionStorage.setItem("examguru_active_role_v1", accountSession.role === "student" ? "student" : accountSession.institutionRole);
