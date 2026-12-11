@@ -41,7 +41,7 @@ assert 'const ADMIN_USERNAME="Jayaprakashganathe@gmail.com";' in login
 match = re.search(r'const ADMIN_PASSWORD_SHA256="([a-f0-9]{64})";', login)
 assert match, "Separate production administrator verifier is absent."
 assert "Jayaprakashganathe@gmail.com" in homepage
-assert "./js/login-page.js?v=20261208-gaya-demo-v1" in homepage, "Login script cache must be busted after restoring production credentials."
+assert "./js/login-page.js?v=20261211-role-personas-v1" in homepage, "Login script cache must be busted after restoring production credentials."
 assert 'enteredId !== ADMIN_ID.toLowerCase()' in homepage
 assert 'const isLegacyAdmin=enteredUsername===ADMIN_USERNAME.toLowerCase()&&enteredHash===ADMIN_PASSWORD_SHA256;' in login
 assert 'examguru_mvp_admin_session_v1' in login
