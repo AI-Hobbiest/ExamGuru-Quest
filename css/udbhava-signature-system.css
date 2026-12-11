@@ -498,3 +498,16 @@ body.c10-shell-ready .c10-mobilebar > .c10-approval-action{
   grid-template-columns:30px minmax(0,1fr) minmax(78px,100px) 34px 36px max-content!important;
  }
 }
+
+/* Laptop/tablet header must occupy only the space to the right of the always-visible sidebar.
+   The earlier max-1280px rule used width:100% while left stayed at the sidebar edge,
+   which pushed the right-side actions beyond the viewport. Keep phone drawer rules untouched. */
+@media(min-width:701px) and (max-width:1280px){
+ body.c10-shell-ready .c10-mobilebar{
+  left:var(--c10-sidebar-width)!important;
+  right:0!important;
+  width:auto!important;
+  max-width:none!important;
+  box-sizing:border-box!important;
+ }
+}

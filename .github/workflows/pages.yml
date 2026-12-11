@@ -218,11 +218,11 @@ jobs:
           cp rbac-role-matrix.html _site/rbac-role-matrix.html
           cp .nojekyll _site/.nojekyll
           # Bust every route's shared-shell cache so the latest Udbhava module and assistant presentation is loaded.
-          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261210-persistent-sidebar-v1|g' _site/*.html
+          sed -E -i 's|app-shell\.js\?v=[^"]+|app-shell.js?v=20261211-laptop-header-fit-v1|g' _site/*.html
           # Refresh shared navigation CSS so browsers do not retain the older collapsed-tablet sidebar.
           sed -E -i 's|app-shell\.css(\?v=[^"]+)?|app-shell.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
           sed -E -i 's|theme-soft-spectrum\.css(\?v=[^"]+)?|theme-soft-spectrum.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
-          sed -E -i 's|udbhava-signature-system\.css(\?v=[^"]+)?|udbhava-signature-system.css?v=20261210-persistent-sidebar-v1|g' _site/*.html
+          sed -E -i 's|udbhava-signature-system\.css(\?v=[^"]+)?|udbhava-signature-system.css?v=20261211-laptop-header-fit-v1|g' _site/*.html
           # Load the storage adapter before page scripts so localStorage restrictions can fall back to same-tab sessionStorage.
           for file in _site/*.html; do
             if ! grep -q 'js/browser-memory.js' "$file"; then
