@@ -274,15 +274,22 @@
     const issuedAt = account.issuedAt || db.issuedAt;
     const noExpiry = account.noExpiry === true;
     const expiresAt = noExpiry ? null : (account.expiresAt || db.expiresAt);
-    const expiry = noExpiry ? null : Date.parse(expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
-    const role = isStudent ? "student" : "institution";
-    const institutionRole = isHod ? "hod" : isTeacher ? "teacher" : "school_admin";
+    const expiry = noExpiry ? null : Date.parse(expiresAt);
+    const persona = account.persona, isStudent = persona === "student", isParent = persona === "parent";
+    const isHod = persona === "teacher_hod", isTeacher = persona === "teacher";
+    const role = isStudent ? "student" : isParent ? "parent" : "institution";
+    const institutionRole = ({
+      school_admin:"school_admin", teacher_hod:"hod", teacher:"teacher",
+      principal:"principal", institution_viewer:"institution_viewer"
+    })[persona] || null;
     const member = resolved.membership;
     return {
       demoAccount:true, demoAccountSession:true, username:account.username, displayName:account.displayName,
-      role, institutionRole:isStudent?null:institutionRole, institutionId:tenant.institution.institutionId,
-      membershipId:member.membershipId, departmentIds:isHod && resolved.departmentId ? [resolved.departmentId] : [],
+      role, institutionRole, institutionId:tenant.institution.institutionId,
+      membershipId:member.membershipId, parentId:isParent?member.membershipId:null,
+      departmentIds:isHod && resolved.departmentId ? [resolved.departmentId] : [],
       teacherMembershipId:(isHod||isTeacher)?member.membershipId:null,
+      linkedChildren:isParent?(resolved.linkedChildren||[]):[],
       studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
       issuedAt, expiresAt, expiresAtMs:expiry, noExpiry
@@ -304,7 +311,7 @@
     if (!Number.isInteger(iterations) || iterations < 10000 || iterations > 2000000) throw new Error("Invalid demo password configuration.");
     if (!equal(await derive(password, account.salt, iterations), account.passwordHash)) throw new Error("Invalid username or password.");
 
-    const tenant = ensureTenant(), resolvedMembership = ensureAccountMembership(account, tenant), accountSession = sessionFor(account, tenant, db, resolvedMembership);
+    const tenant = ensureTenant(), resolvedMembership = ensureAccountMembership(account, tenant, db), accountSession = sessionFor(account, tenant, db, resolvedMembership);
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(accountSession));
     sessionStorage.setItem("examguru_active_institution_v1", tenant.institution.institutionId);
     sessionStorage.setItem("examguru_active_role_v1", accountSession.role === "student" ? "student" : accountSession.institutionRole);
@@ -319,10 +326,17 @@
         classId:"10", displayName:accountSession.displayName, demoAccount:true,
         expiresAt:accountSession.expiresAt, noExpiry:accountSession.noExpiry, institutionId:accountSession.institutionId
       }));
+    } else if (accountSession.role === "parent") {
+      sessionStorage.setItem("c10playground_static_student_v1", JSON.stringify({
+        username:accountSession.username.toLowerCase(), role:"parent", parentId:accountSession.parentId,
+        displayName:accountSession.displayName, demoAccount:true, institutionId:accountSession.institutionId,
+        expiresAt:accountSession.expiresAt, noExpiry:accountSession.noExpiry
+      }));
     } else sessionStorage.removeItem("c10playground_static_student_v1");
     return {
       account:accountSession,
-      destination:accountSession.role === "student" ? "./dashboard.html" : "./institution-operations.html"
+      destination:accountSession.role === "student" ? "./dashboard.html" :
+        accountSession.role === "parent" ? "./parent.html" : "./institution-operations.html"
     };
   }
   function currentSession() {
