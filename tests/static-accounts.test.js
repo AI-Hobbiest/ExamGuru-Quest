@@ -4,6 +4,11 @@ const fs = require("node:fs");
 const database = JSON.parse(fs.readFileSync("data/student-accounts.json", "utf8"));
 const family = JSON.parse(fs.readFileSync("data/family-access.json", "utf8"));
 const auth = fs.readFileSync("js/student-auth.js", "utf8");
+const demoAuth = fs.readFileSync("js/demo-institution-accounts.js", "utf8");
+const shell = fs.readFileSync("js/app-shell.js", "utf8");
+const pageAccess = fs.readFileSync("js/page-access.js", "utf8");
+const loginFlow = fs.readFileSync("js/login-page.js", "utf8");
+const authorization = fs.readFileSync("js/domain/authorization.js", "utf8");
 const adminTool = fs.readFileSync("js/static-account-admin.js", "utf8");
 const profile = fs.readFileSync("profile.html", "utf8");
 const loginPage = fs.readFileSync("index.html", "utf8");
@@ -35,6 +40,29 @@ for (const [username, classId] of expectedAccounts) {
 assert.ok(auth.includes('name: "PBKDF2"') && auth.includes('hash: "SHA-256"'));
 assert.ok(auth.includes("window.C10StudentAuth"));
 assert.ok(auth.includes("loadFamilyDatabase") && auth.includes("getLinkedChildren"));
+assert.ok(auth.includes('demo.role==="parent"') && auth.includes("demoLinkedChildren(current)"),
+  "demo Parent sessions restore through the same family dashboard and resolve institution guardian links");
+assert.ok(demoAuth.includes('school_admin:"school_admin"') &&
+  demoAuth.includes('teacher_hod:"teacher"') && demoAuth.includes('teacher:"teacher"') &&
+  demoAuth.includes('student:"student"') && demoAuth.includes('parent:"parent"') &&
+  demoAuth.includes('principal:"principal"') && demoAuth.includes('institution_viewer:"institution_viewer"'),
+  "all seven institution demo personas are mapped to their supported IAM roles");
+assert.ok(demoAuth.includes("tenant.data.linkGuardian") && demoAuth.includes("linkedStudentUsername"),
+  "Parent demo memberships are linked to an existing student, with an optional explicit student username");
+assert.ok(demoAuth.includes('institution_viewer:"institution_viewer"') &&
+  demoAuth.includes('principal:"principal"') && demoAuth.includes('linkedChildren:isParent?'),
+  "Principal, Parent and Institution Viewer receive role-specific demo sessions");
+assert.ok(shell.includes('demo.role==="parent"') &&
+  shell.includes('"institution_viewer"].includes(demo.institutionRole)') &&
+  shell.includes("demo.noExpiry!==true"),
+  "shared app shell restores Parent and Institution Viewer sessions, including no-expiry sessions");
+assert.ok(loginFlow.includes('activeDemoSession.role==="parent"?"./parent.html"'),
+  "returning Parent demo sessions reopen the Parent dashboard");
+assert.ok(pageAccess.includes('demo.role==="parent"') &&
+  pageAccess.includes('"principal","teacher","hod","institution_viewer","parent","student"'),
+  "Parent sign-in and Principal preview routes pass page access");
+assert.ok(authorization.includes('principal: new Set(['),
+  "Principal has explicit read-only authorization permissions");
 assert.ok(loginPage.includes('<h2 id="loginTitle">Sign in to Udbhava</h2>'), "shared sign-in page must use a role-neutral Udbhava title");
 assert.ok(loginPage.includes("Udbhava will identify your account and open the right workspace automatically."), "shared sign-in page must explain automatic role-based routing");
 assert.ok(loginPage.includes("Students, parents and administrators all use this same sign-in page."), "all account types must share one login page");
