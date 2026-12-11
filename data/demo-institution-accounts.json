@@ -42,7 +42,9 @@
       "salt": "OWwvkd6NJZ+Z/CaJesqHwA==",
       "passwordHash": "lxFdfgNa3r9vjOzAi6sGBmhGm5FQ9eZ6SJ4L3gKThmA=",
       "iterations": 600000,
-      "active": true
+      "active": true,
+      "issuedAt": "2026-12-11T08:18:43.000Z",
+      "expiresAt": "2026-12-18T08:18:43.000Z"
     },
     {
       "username": "satish.hod",
@@ -51,7 +53,9 @@
       "salt": "cALZ5jkoMAWpFnvOC9uGVQ==",
       "passwordHash": "s4f8CaYgRZ92Q96PQzIcRYfmqaqav3AWODBrvIiv+pY=",
       "iterations": 600000,
-      "active": true
+      "active": true,
+      "issuedAt": "2026-12-11T08:18:43.000Z",
+      "expiresAt": "2026-12-18T08:18:43.000Z"
     },
     {
       "username": "satish.teacher",
@@ -60,7 +64,9 @@
       "salt": "A3NiADq5Ah9PDfvM3zEtuA==",
       "passwordHash": "8uEhK4OgIQ5DpD3fUCSqpnbsj82bDznWtMR0PskEU9U=",
       "iterations": 600000,
-      "active": true
+      "active": true,
+      "issuedAt": "2026-12-11T08:18:43.000Z",
+      "expiresAt": "2026-12-18T08:18:43.000Z"
     },
     {
       "username": "satish.student",
@@ -71,7 +77,9 @@
       "salt": "QQhj8oOJhzmAFbs71gkpUA==",
       "passwordHash": "0DfmhHpP141ewsPW2E9SKp+DWMErwfK8dpPwN+Nx6OY=",
       "iterations": 600000,
-      "active": true
+      "active": true,
+      "issuedAt": "2026-12-11T08:18:43.000Z",
+      "expiresAt": "2026-12-18T08:18:43.000Z"
     }
   ]
 }
