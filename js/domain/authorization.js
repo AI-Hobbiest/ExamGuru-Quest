@@ -20,6 +20,10 @@
       "assessment.create","assessment.assign","assessment.review",
       "report.class.read","report.student.read"
     ]),
+    principal: new Set([
+      "institution.read","question_bank.platform.read","report.institution.read",
+      "report.class.read","report.student.read"
+    ]),
     parent: new Set(["institution.read","report.student.read"]),
     student: new Set(["institution.read","question_bank.platform.read","report.student.read"]),
     institution_viewer: new Set(["institution.read","question_bank.platform.read","report.institution.read"])
