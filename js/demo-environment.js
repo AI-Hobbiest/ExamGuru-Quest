@@ -339,6 +339,27 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
     if (!isPlatformAdmin()) return {removed:0};
     return cleanup();
   }
+  /* Upgrade demo workspaces created before the Principal persona was introduced. */
+  function ensurePrincipalAccounts() {
+    if (!isPlatformAdmin()) return 0;
+    const {iam}=services(),rows=readManifest();
+    let changed=0;
+    rows.forEach(env=>{
+      if(!env||!env.institutionId||env.accounts?.principal||!iam.findInstitution(env.institutionId))return;
+      const seed=String(env.environmentId||env.institutionId).toLowerCase().replace(/[^a-z0-9._-]/g,"-");
+      const username="demo.principal."+seed+"@examguru.demo";
+      let user=iam.findUser(username);
+      if(!user)user=iam.createUser({username,displayName:"Principal · "+(env.displayName||"Demo Institution"),roles:[{role:"principal",institutionId:env.institutionId}]});
+      let membership=(user.roles||[]).find(role=>role.role==="principal"&&role.institutionId===env.institutionId);
+      if(!membership){iam.assignRole(user.userId,"principal",env.institutionId);user=iam.findUser(user.userId);membership=(user?.roles||[]).find(role=>role.role==="principal"&&role.institutionId===env.institutionId);}
+      if(!membership?.membershipId)throw new Error("The demo Principal membership could not be prepared for "+env.displayName+".");
+      env.accounts={...(env.accounts||{}),principal:{userId:user.userId,username:user.username,displayName:user.displayName,membershipId:membership.membershipId,role:"principal"}};
+      env.userIds=[...new Set([...(env.userIds||[]),user.userId])];
+      changed++;
+    });
+    if(changed)writeManifest(rows);
+    return changed;
+  }
   function previewOptions() {
     return readManifest().map(env => {
       const name = env.displayName || "Demo Institution";
@@ -389,7 +410,7 @@ const nativeStorage=(()=>{try{return window.localStorage||localStorage;}catch(_)
       }
     });
   }
-  const api = Object.freeze({create,cleanup,cleanupOnLogout,previewOptions,readManifest,isPlatformAdmin});
+  const api = Object.freeze({create,cleanup,cleanupOnLogout,ensurePrincipalAccounts,previewOptions,readManifest,isPlatformAdmin});
   window.ExamGuruDemoEnvironment = api;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded",mountWizard,{once:true});
   else mountWizard();
