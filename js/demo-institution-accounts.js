@@ -141,10 +141,22 @@
     if (!(department.classIds || []).includes(class10.classId)) data.setDepartmentClasses(department.departmentId, [...(department.classIds || []), class10.classId]);
     state = data.getStateFor(institutionId);
     department = (state.departments || []).find(row => row.departmentId === department.departmentId);
-    if (!(department.memberIds || []).includes(satishHodMembership.membershipId)) data.addDepartmentMember(department.departmentId, satishHodMembership.membershipId);
+    if (!(department.memberIds || []).includes(teacherMembership.membershipId)) data.addDepartmentMember(department.departmentId, teacherMembership.membershipId);
     state = data.getStateFor(institutionId);
     department = (state.departments || []).find(row => row.departmentId === department.departmentId);
-    if (department.hodMembershipId !== satishHodMembership.membershipId) data.appointHod(department.departmentId, satishHodMembership.membershipId);
+    if (department.hodMembershipId !== teacherMembership.membershipId) data.appointHod(department.departmentId, teacherMembership.membershipId);
+    state = data.getStateFor(institutionId);
+    let satishDepartment = (state.departments || []).find(row => row.code === "SCI-SATISH" && row.status !== "inactive");
+    if (!satishDepartment) satishDepartment = data.createDepartment("Science · Satish", "SCI-SATISH");
+    state = data.getStateFor(institutionId);
+    satishDepartment = (state.departments || []).find(row => row.departmentId === satishDepartment.departmentId);
+    if (!(satishDepartment.memberIds || []).includes(satishHodMembership.membershipId)) data.addDepartmentMember(satishDepartment.departmentId, satishHodMembership.membershipId);
+    state = data.getStateFor(institutionId);
+    satishDepartment = (state.departments || []).find(row => row.departmentId === satishDepartment.departmentId);
+    if (!(satishDepartment.classIds || []).includes(class10.classId)) data.setDepartmentClasses(satishDepartment.departmentId, [...(satishDepartment.classIds || []), class10.classId]);
+    state = data.getStateFor(institutionId);
+    satishDepartment = (state.departments || []).find(row => row.departmentId === satishDepartment.departmentId);
+    if (satishDepartment.hodMembershipId !== satishHodMembership.membershipId) data.appointHod(satishDepartment.departmentId, satishHodMembership.membershipId);
     state = data.getStateFor(institutionId);
     for (const staffMembership of [teacherMembership, satishHodMembership, satishTeacherMembership]) {
       state = data.getStateFor(institutionId);
@@ -176,7 +188,7 @@
       }
     };
     writeMeta(saved);
-    return {iam,data,institution,meta:saved,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
+    return {iam,data,institution,meta:saved,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishDepartment,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
   }
   function sessionFor(account, tenant, db) {
     const expiry = Date.parse(db.expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
@@ -187,7 +199,7 @@
     return {
       demoAccount:true, demoAccountSession:true, username:account.username, displayName:account.displayName,
       role, institutionRole:isStudent?null:institutionRole, institutionId:tenant.institution.institutionId,
-      membershipId:member.membershipId, departmentIds:isHod?[tenant.department.departmentId]:[],
+      membershipId:member.membershipId, departmentIds:isHod?[isSatish?tenant.satishDepartment.departmentId:tenant.department.departmentId]:[],
       teacherMembershipId:(isHod||isTeacher)?member.membershipId:null,
       studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
