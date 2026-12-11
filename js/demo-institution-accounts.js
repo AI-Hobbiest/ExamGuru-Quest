@@ -191,7 +191,9 @@
     return {iam,data,institution,meta:saved,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishDepartment,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
   }
   function sessionFor(account, tenant, db) {
-    const expiry = Date.parse(db.expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
+    const issuedAt = account.issuedAt || db.issuedAt;
+    const expiresAt = account.expiresAt || db.expiresAt;
+    const expiry = Date.parse(expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
     const isSatish = normalize(account.username).startsWith("satish.");
     const role = isStudent ? "student" : "institution";
     const institutionRole = isHod ? "hod" : isTeacher ? "teacher" : "school_admin";
@@ -203,7 +205,7 @@
       teacherMembershipId:(isHod||isTeacher)?member.membershipId:null,
       studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
-      issuedAt:db.issuedAt, expiresAt:db.expiresAt, expiresAtMs:expiry
+      issuedAt, expiresAt, expiresAtMs:expiry
     };
   }
   async function login(usernameInput, password) {
@@ -211,9 +213,10 @@
     const db = await loadAccounts();
     const account = db.accounts.find(row => normalize(row.username) === username && row.active !== false);
     if (!account) return null;
-    const expiresAt = Date.parse(db.expiresAt);
+    const accountExpiry = account.expiresAt || db.expiresAt;
+    const expiresAt = Date.parse(accountExpiry);
     if (!Number.isFinite(expiresAt) || Date.now() >= expiresAt) {
-      throw new Error("These demo accounts expired on " + new Date(db.expiresAt).toLocaleString() + ". Please request fresh demo access.");
+      throw new Error("This demo account expired on " + new Date(accountExpiry).toLocaleString() + ". Please request fresh demo access.");
     }
     if (typeof password !== "string" || !password) throw new Error("Enter a valid username and password.");
     const iterations = Number(account.iterations || db.defaultIterations || DEFAULT_ITERATIONS);
