@@ -118,9 +118,17 @@
     const admin = ensureUser(iam, {username:"Bhanu",displayName:"Demo Institution Admin",role:"school_admin",institutionId,branchId:main.branchId});
     const teacher = ensureUser(iam, {username:"BhanuProf",displayName:"Demo Faculty",role:"teacher",institutionId,branchId:main.branchId});
     const student = ensureUser(iam, {username:"BhanuStudent",displayName:"Demo Student",role:"student",institutionId,branchId:main.branchId,classId:class10.classId});
+    const satishAdmin = ensureUser(iam, {username:"satish.admin",displayName:"Satish Subramani",role:"school_admin",institutionId,branchId:main.branchId});
+    const satishHod = ensureUser(iam, {username:"satish.hod",displayName:"Satish Subramani",role:"teacher",institutionId,branchId:main.branchId});
+    const satishTeacher = ensureUser(iam, {username:"satish.teacher",displayName:"Satish Subramani",role:"teacher",institutionId,branchId:main.branchId});
+    const satishStudent = ensureUser(iam, {username:"satish.student",displayName:"Satish Subramani",role:"student",institutionId,branchId:main.branchId,classId:class10.classId});
     const adminMembership = membership(admin, "school_admin", institutionId);
     const teacherMembership = membership(teacher, "teacher", institutionId);
     const studentMembership = membership(student, "student", institutionId);
+    const satishAdminMembership = membership(satishAdmin, "school_admin", institutionId);
+    const satishHodMembership = membership(satishHod, "teacher", institutionId);
+    const satishTeacherMembership = membership(satishTeacher, "teacher", institutionId);
+    const satishStudentMembership = membership(satishStudent, "student", institutionId);
 
     state = data.getStateFor(institutionId);
     let department = (state.departments || []).find(row => row.code === "SCI" && row.status !== "inactive");
@@ -133,14 +141,23 @@
     if (!(department.classIds || []).includes(class10.classId)) data.setDepartmentClasses(department.departmentId, [...(department.classIds || []), class10.classId]);
     state = data.getStateFor(institutionId);
     department = (state.departments || []).find(row => row.departmentId === department.departmentId);
-    if (department.hodMembershipId !== teacherMembership.membershipId) data.appointHod(department.departmentId, teacherMembership.membershipId);
+    if (!(department.memberIds || []).includes(satishHodMembership.membershipId)) data.addDepartmentMember(department.departmentId, satishHodMembership.membershipId);
     state = data.getStateFor(institutionId);
-    if (!(state.assignments || []).some(row => row.teacherMembershipId === teacherMembership.membershipId && row.classId === class10.classId && row.subjectId === subjects[0].subjectId && row.status !== "inactive")) {
-      data.assignTeacher({teacherMembershipId:teacherMembership.membershipId,classId:class10.classId,subjectId:subjects[0].subjectId});
+    department = (state.departments || []).find(row => row.departmentId === department.departmentId);
+    if (department.hodMembershipId !== satishHodMembership.membershipId) data.appointHod(department.departmentId, satishHodMembership.membershipId);
+    state = data.getStateFor(institutionId);
+    for (const staffMembership of [teacherMembership, satishHodMembership, satishTeacherMembership]) {
+      state = data.getStateFor(institutionId);
+      if (!(state.assignments || []).some(row => row.teacherMembershipId === staffMembership.membershipId && row.classId === class10.classId && row.subjectId === subjects[0].subjectId && row.status !== "inactive")) {
+        data.assignTeacher({teacherMembershipId:staffMembership.membershipId,classId:class10.classId,subjectId:subjects[0].subjectId});
+      }
     }
     state = data.getStateFor(institutionId);
-    if (!(state.enrolments || []).some(row => row.studentMembershipId === studentMembership.membershipId && row.classId === class10.classId && row.status !== "inactive")) {
-      data.enrolStudent({studentMembershipId:studentMembership.membershipId,classId:class10.classId,academicYear:"2026–27"});
+    for (const learnerMembership of [studentMembership, satishStudentMembership]) {
+      state = data.getStateFor(institutionId);
+      if (!(state.enrolments || []).some(row => row.studentMembershipId === learnerMembership.membershipId && row.classId === class10.classId && row.status !== "inactive")) {
+        data.enrolStudent({studentMembershipId:learnerMembership.membershipId,classId:class10.classId,academicYear:"2026–27"});
+      }
     }
 
     saved = {
@@ -159,18 +176,19 @@
       }
     };
     writeMeta(saved);
-    return {iam,data,institution,meta:saved,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department};
+    return {iam,data,institution,meta:saved,admin,teacher,student,adminMembership,teacherMembership,studentMembership,department,satishAdmin,satishHod,satishTeacher,satishStudent,satishAdminMembership,satishHodMembership,satishTeacherMembership,satishStudentMembership};
   }
   function sessionFor(account, tenant, db) {
-    const expiry = Date.parse(db.expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod";
+    const expiry = Date.parse(db.expiresAt), isStudent = account.persona === "student", isHod = account.persona === "teacher_hod", isTeacher = account.persona === "teacher";
+    const isSatish = normalize(account.username).startsWith("satish.");
     const role = isStudent ? "student" : "institution";
-    const institutionRole = isHod ? "hod" : "school_admin";
-    const member = isStudent ? tenant.studentMembership : isHod ? tenant.teacherMembership : tenant.adminMembership;
+    const institutionRole = isHod ? "hod" : isTeacher ? "teacher" : "school_admin";
+    const member = isStudent ? (isSatish ? tenant.satishStudentMembership : tenant.studentMembership) : isHod ? (isSatish ? tenant.satishHodMembership : tenant.teacherMembership) : isTeacher ? tenant.satishTeacherMembership : (isSatish ? tenant.satishAdminMembership : tenant.adminMembership);
     return {
       demoAccount:true, demoAccountSession:true, username:account.username, displayName:account.displayName,
       role, institutionRole:isStudent?null:institutionRole, institutionId:tenant.institution.institutionId,
       membershipId:member.membershipId, departmentIds:isHod?[tenant.department.departmentId]:[],
-      teacherMembershipId:isHod?tenant.teacherMembership.membershipId:null,
+      teacherMembershipId:(isHod||isTeacher)?member.membershipId:null,
       studentId:isStudent?(account.studentId || "DEMO-STUDENT-001"):null,
       classId:isStudent?"10":null, contentClassId:isStudent?"10":null,
       issuedAt:db.issuedAt, expiresAt:db.expiresAt, expiresAtMs:expiry
@@ -178,7 +196,6 @@
   }
   async function login(usernameInput, password) {
     const username = normalize(usernameInput);
-    if (!["bhanu","bhanuprof","bhanustudent"].includes(username)) return null;
     const db = await loadAccounts();
     const account = db.accounts.find(row => normalize(row.username) === username && row.active !== false);
     if (!account) return null;
