@@ -111,7 +111,7 @@
       const row=db.accounts.find(item=>normalizeUsername(item.username)===normalizeUsername(current.username)&&item.active!==false);
       if(!row){logout();return null;}
       const expired=validityError(row);
-      if(expired){try{sessionStorage.setItem("udbhava_actual_expired_notice_v1",expired);}catch(_){}logout();return null;}
+      if(expired){try{sessionStorage.setItem("udbhava_actual_expired_notice_v1",expired);}catch(_){}logout();window.location.replace("./index.html");return null;}
       scheduleValidityExpiry(row.validUntil);
       return publicView(row,"student");
     }catch(_){return null;}
