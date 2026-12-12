@@ -19,8 +19,8 @@ const database = {
   kdf: "PBKDF2-SHA-256",
   defaultIterations: iterations,
   accounts: [
-    { username, studentId: "student-learner.demo", classId: "10", active: true, salt: salt.toString("base64"), passwordHash, iterations },
-    { username: "learner.second", studentId: "student-second-kid", classId: "6", active: true, salt: salt.toString("base64"), passwordHash, iterations },
+    { username, studentId: "student-learner.demo", classId: "10", validUntil: "2099-12-31", active: true, salt: salt.toString("base64"), passwordHash, iterations },
+    { username: "learner.second", studentId: "student-second-kid", classId: "6", validUntil: "2099-12-31", active: true, salt: salt.toString("base64"), passwordHash, iterations },
     { username: "inactive.demo", classId: "9", active: false, salt: salt.toString("base64"), passwordHash, iterations }
   ]
 };
@@ -47,7 +47,7 @@ const sessionStorage = {
   removeItem: key => sessionValues.delete(key)
 };
 const context = {
-  window: { crypto: webcrypto },
+  window: { crypto: webcrypto, location: { replace: () => {} } },
   crypto: webcrypto,
   sessionStorage,
   fetch: async path => {
@@ -55,7 +55,7 @@ const context = {
     if (path === "./data/family-access.json") return { ok: true, json: async () => familyDatabase };
     throw new Error("Unexpected account data request: " + path);
   },
-  atob, btoa, TextEncoder, Uint8Array, JSON, Object, Array, String, Number, Math, TypeError,
+  atob, btoa, TextEncoder, Uint8Array, JSON, Object, Array, String, Number, Math, TypeError, setTimeout: () => 1, clearTimeout: () => {},
   console
 };
 context.globalThis = context;
@@ -66,11 +66,11 @@ const auth = context.window.C10StudentAuth;
 (async () => {
   const loggedIn = await auth.login("  LEARNER.DEMO  ", password);
   assert.deepEqual(JSON.parse(JSON.stringify(loggedIn.account)), {
-    username, role: "student", studentId: "student-learner.demo", classId: "10", displayName: username
+    username, role: "student", studentId: "student-learner.demo", classId: "10", displayName: username, validUntil: "2099-12-31"
   }, "student can sign in case-insensitively and sees their stable identity and assigned class");
   assert.ok(sessionStorage.getItem("c10playground_static_student_v1"), "login persists a same-browser session");
   assert.equal((await auth.restoreSession()).username, username, "refresh restores the published student account");
-  await assert.rejects(() => auth.login(username, "wrong-password"), /Invalid username or password/);
+  await assert.rejects(() => auth.login(username, "wrong-password"), /Invalid username or password/);\n  const originalValidity = database.accounts[0].validUntil;\n  database.accounts[0].validUntil = "2020-01-01";\n  await assert.rejects(() => auth.login(username, password), /account validity expired on/);\n  assert.equal(await auth.restoreSession(), null, "an existing session is rejected after its account expires");\n  assert.ok(sessionStorage.getItem("udbhava_actual_expired_notice_v1"), "expired session stores a specific renewal notice");\n  database.accounts[0].validUntil = originalValidity;
   await assert.rejects(() => auth.login("inactive.demo", password), /Invalid username or password/);
   auth.logout();
   assert.equal(auth.currentUser(), null, "sign-out clears the session");
