@@ -42,6 +42,7 @@ for (const [username, classId] of expectedAccounts) {
 assert.ok(auth.includes('name: "PBKDF2"') && auth.includes('hash: "SHA-256"'));
 assert.ok(auth.includes("window.C10StudentAuth"));
 assert.ok(auth.includes("function validityError") && auth.includes("Your account validity expired on"), "actual student login must show a specific expiry message");
+assert.ok(auth.includes("scheduleValidityExpiry") && auth.includes("window.location.replace(\"./index.html\")"), "active actual student sessions must be ended when validity expires");
 assert.ok(auth.includes("udbhava_actual_expired_notice_v1"), "expired actual sessions must be logged out and shown an expiry notice");
 assert.ok(loginFlow.includes("udbhava_actual_expired_notice_v1"), "login page must display the specific actual account expiry notice");
 assert.ok(auth.includes("loadFamilyDatabase") && auth.includes("getLinkedChildren"));
