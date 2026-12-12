@@ -187,7 +187,8 @@
     if (!$("flatFileAccountsPanel")) return;
     $("createStaticAccountBtn").addEventListener("click", createAccount);
     $("resetStaticAccountBtn").addEventListener("click", resetPassword);
-    $("updateStaticAccountClassBtn").addEventListener("click", updateStudentClass);\n    $("updateStaticAccountExpiryBtn").addEventListener("click", updateStudentValidity);
+    $("updateStaticAccountClassBtn").addEventListener("click", updateStudentClass);
+    $("updateStaticAccountExpiryBtn").addEventListener("click", updateStudentValidity);
     $("reloadStaticAccountsBtn").addEventListener("click", reload);
     $("copyStaticAccountTempPasswordBtn").addEventListener("click", async () => {
       const password = $("staticAccountTempPassword").value; if (!password) return;
