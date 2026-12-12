@@ -11,6 +11,15 @@
   const normalizeUsername=value=>String(value||"").trim().toLowerCase();
   const validUsername=value=>/^[a-z0-9._-]{3,32}$/.test(normalizeUsername(value));
   function stableStudentId(account){return String(account&&account.studentId||("student-"+normalizeUsername(account&&account.username).replace(/[^a-z0-9_-]/g,"-")));}
+  function formatValidityDate(value){const parts=String(value||"").split("-").map(Number);if(parts.length!==3||!parts.every(Number.isFinite))return String(value||"");return new Date(Date.UTC(parts[0],parts[1]-1,parts[2])).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}
+  function validityError(account){
+    const value=String(account&&account.validUntil||"");
+    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return "Your account validity is not configured correctly. Please contact the administrator.";
+    const parts=value.split("-").map(Number),end=Date.UTC(parts[0],parts[1]-1,parts[2]+1);
+    if(!Number.isFinite(end)||new Date(end-1).toISOString().slice(0,10)!==value)return "Your account validity record is invalid. Please contact the administrator.";
+    if(Date.now()>=end)return "Your account validity expired on "+formatValidityDate(value)+". Please contact the administrator to renew your access.";
+    return null;
+  }
   async function loadDatabase(){
     const response=await fetch(STUDENT_FILE,{cache:"no-store"});
     if(!response.ok)throw new Error("Student account file could not be loaded. Ask the administrator to check the published file.");
@@ -33,7 +42,7 @@
   }
   function publicView(row,role){
     if(role==="parent")return {username:row.username,role:"parent",parentId:String(row.parentId),displayName:String(row.displayName||row.username)};
-    return {username:row.username,role:"student",studentId:stableStudentId(row),classId:String(row.classId||""),displayName:String(row.displayName||row.username)};
+    return {username:row.username,role:"student",studentId:stableStudentId(row),classId:String(row.classId||""),displayName:String(row.displayName||row.username),validUntil:String(row.validUntil||"")};
   }
   function readSession(){
     try{
@@ -61,10 +70,12 @@
     const username=normalizeUsername(usernameInput);
     if(!validUsername(username)||typeof password!=="string"||!password)throw new Error("Enter a valid username and password.");
     const [students,family]=await Promise.all([loadDatabase(),loadFamilyDatabase()]);
-    const student=students.accounts.find(item=>normalizeUsername(item.username)===username&&item.active!==false);
-    const parent=family.parents.find(item=>normalizeUsername(item.username)===username&&item.active!==false);
-    if((student&&parent)||(!student&&!parent))throw new Error("Invalid username or password.");
-    const row=student||parent,iterations=Number(row.iterations||students.defaultIterations||family.defaultIterations||DEFAULT_ITERATIONS);
+    const student=students.accounts.find(item=>normalizeUsername(item.username)===username);
+    const parent=family.parents.find(item=>normalizeUsername(item.username)===username);
+    if((student&&parent)||(!student&&!parent)||(student&&student.active===false)||(parent&&parent.active===false))throw new Error("Invalid username or password.");
+    const row=student||parent;
+    if(student){const expired=validityError(student);if(expired)throw new Error(expired);}
+    const iterations=Number(row.iterations||students.defaultIterations||family.defaultIterations||DEFAULT_ITERATIONS);
     if(!Number.isInteger(iterations)||iterations<10000||iterations>2000000)throw new Error("Invalid password configuration. Ask the administrator to reset this account.");
     if(!equalHash(await deriveHash(password,row.salt,iterations),row.passwordHash))throw new Error("Invalid username or password.");
     const account=publicView(row,parent?"parent":"student");
@@ -82,7 +93,10 @@
       }
       const db=await loadDatabase();
       const row=db.accounts.find(item=>normalizeUsername(item.username)===normalizeUsername(current.username)&&item.active!==false);
-      if(!row){logout();return null;}return publicView(row,"student");
+      if(!row){logout();return null;}
+      const expired=validityError(row);
+      if(expired){try{sessionStorage.setItem("udbhava_actual_expired_notice_v1",expired);}catch(_){}logout();return null;}
+      return publicView(row,"student");
     }catch(_){return null;}
   }
   function demoLinkedChildren(current){
