@@ -20,6 +20,21 @@
     if(Date.now()>=end)return "Your account validity expired on "+formatValidityDate(value)+". Please contact the administrator to renew your access.";
     return null;
   }
+  let expiryTimer=null;
+  function scheduleValidityExpiry(validUntil){
+    if(expiryTimer!==null)clearTimeout(expiryTimer);
+    const parts=String(validUntil||"").split("-").map(Number);
+    if(parts.length!==3||!parts.every(Number.isFinite))return;
+    const end=new Date(parts[0],parts[1]-1,parts[2]+1).getTime();
+    const check=()=>{
+      if(Date.now()<end){scheduleValidityExpiry(validUntil);return;}
+      const message=validityError({validUntil});
+      try{sessionStorage.setItem("udbhava_actual_expired_notice_v1",message||"Your account validity has expired. Please contact the administrator to renew your access.");}catch(_){}
+      logout();
+      window.location.replace("./index.html");
+    };
+    expiryTimer=setTimeout(check,Math.max(0,Math.min(end-Date.now(),2147483647)));
+  }
   async function loadDatabase(){
     const response=await fetch(STUDENT_FILE,{cache:"no-store"});
     if(!response.ok)throw new Error("Student account file could not be loaded. Ask the administrator to check the published file.");
@@ -80,6 +95,7 @@
     if(!equalHash(await deriveHash(password,row.salt,iterations),row.passwordHash))throw new Error("Invalid username or password.");
     const account=publicView(row,parent?"parent":"student");
     sessionStorage.setItem(SESSION_KEY,JSON.stringify(account));
+    if(student)scheduleValidityExpiry(student.validUntil);
     return {account};
   }
   async function restoreSession(){
@@ -96,6 +112,7 @@
       if(!row){logout();return null;}
       const expired=validityError(row);
       if(expired){try{sessionStorage.setItem("udbhava_actual_expired_notice_v1",expired);}catch(_){}logout();return null;}
+      scheduleValidityExpiry(row.validUntil);
       return publicView(row,"student");
     }catch(_){return null;}
   }
@@ -128,6 +145,6 @@
     const ids=new Set(family.parentStudentLinks.filter(link=>String(link.parentId)===current.parentId&&link.active!==false).map(link=>String(link.studentId)));
     return db.accounts.filter(item=>item.active!==false&&ids.has(stableStudentId(item))).map(item=>publicView(item,"student"));
   }
-  function logout(){sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("udbhava_demo_account_session_v1");}
+  function logout(){if(expiryTimer!==null){clearTimeout(expiryTimer);expiryTimer=null;}sessionStorage.removeItem(SESSION_KEY);sessionStorage.removeItem("udbhava_demo_account_session_v1");}
   window.C10StudentAuth=Object.freeze({loadDatabase,loadFamilyDatabase,stableStudentId,login,currentUser:readSession,restoreSession,getLinkedChildren,logout});
 })();
