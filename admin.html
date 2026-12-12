@@ -353,9 +353,9 @@
           <p class="admin-muted">Choose a student and the new class. This updates the account JSON draft; students cannot edit their assigned class in their profile.</p>
           <div class="admin-form-grid">
             <div class="admin-field"><label for="manageStaticAccountUsername">Student account</label><select id="manageStaticAccountUsername"><option value="">Load accounts first</option></select></div>
-            <div class="admin-field"><label for="manageStaticAccountClass">New assigned class</label><select id="manageStaticAccountClass"><option value="10">Class 10</option></select></div>
+            <div class="admin-field"><label for="manageStaticAccountClass">New assigned class</label><select id="manageStaticAccountClass"><option value="10">Class 10</option></select></div><div class="admin-field"><label for="manageStaticAccountExpiry">Account valid until</label><input id="manageStaticAccountExpiry" type="date" required></div>
           </div>
-          <div class="admin-actions"><button class="admin-btn secondary" id="updateStaticAccountClassBtn" type="button">Update class &amp; export database</button></div>
+          <div class="admin-actions"><button class="admin-btn secondary" id="updateStaticAccountClassBtn" type="button">Update class &amp; export database</button><button class="admin-btn secondary" id="updateStaticAccountExpiryBtn" type="button">Renew / update validity &amp; export</button></div>
           <div id="staticAccountStatus" class="admin-status" role="status">Loading the published account file…</div>
           <div id="staticAccountTempBox" hidden>
             <p><strong>Temporary password — share privately with the student.</strong></p>
