@@ -100,4 +100,4 @@ assert.ok(workflow.includes("Production account artifact validated"),
   "production deployment must validate canonical student/family accounts and admin verifier");
 assert.ok(workflow.includes("Staging account artifact validated"),
   "staging deployment must validate synthetic-only accounts and disabled legacy admin");
-console.log("Static account and Family Mode contract tests passed: six student accounts including the CLAT pilot, stable student IDs, salted PBKDF2 hashes, parent relationship file, Admin mapping controls, local-only login and Pages assets.");
+console.log("Static account and Family Mode contract tests passed: seven student accounts including the CLAT pilot, stable student IDs, salted PBKDF2 hashes, parent relationship file, Admin mapping controls, local-only login and Pages assets.");
