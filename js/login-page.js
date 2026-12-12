@@ -65,7 +65,7 @@
       const isLegacyAdmin=enteredUsername===ADMIN_USERNAME.toLowerCase()&&enteredHash===ADMIN_PASSWORD_SHA256;
       if(!isDemoAdmin&&!isLegacyAdmin)throw new Error("Admin username or password is incorrect.");
       const sessionUsername=isDemoAdmin?DEMO_ADMIN_USERNAME:ADMIN_USERNAME;
-      sessionStorage.setItem("examguru_mvp_admin_session_v1",JSON.stringify({username:sessionUsername,role:"admin",platformRoles:["platform_admin"],rbacTestMode:"local-platform-admin",signedInAt:Date.now(),demoAccount:isDemoAdmin}));
+      sessionStorage.setItem("examguru_mvp_admin_session_v1",JSON.stringify({username:sessionUsername,role:"admin",platformRoles:["platform_admin"],rbacTestMode:"local-platform-admin",signedInAt:Date.now(),demoAccount:isDemoAdmin,noExpiry:isLegacyAdmin}));
       sessionStorage.removeItem("c10playground_static_student_v1");
       adminPassword.value="";
       say("Admin sign-in successful. Opening LMS Administration…","success");
