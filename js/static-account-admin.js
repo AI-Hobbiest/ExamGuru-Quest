@@ -91,12 +91,12 @@
     } else {
       const grid = document.createElement("table"); grid.className = "admin-table";
       const head = document.createElement("thead"), header = document.createElement("tr");
-      ["Username", "Class", "Status", "Created"].forEach(label => { const cell = document.createElement("th"); cell.textContent = label; header.appendChild(cell); });
+      ["Username", "Class", "Status", "Valid until", "Created"].forEach(label => { const cell = document.createElement("th"); cell.textContent = label; header.appendChild(cell); });
       head.appendChild(header); grid.appendChild(head);
       const body = document.createElement("tbody");
       [...database.accounts].sort((a,b)=>a.username.localeCompare(b.username)).forEach(account => {
         const row = document.createElement("tr");
-        [account.username, (classOptions.find(item=>item.id===String(account.classId||"10"))||{label:"Class "+String(account.classId||"10")}).label, account.active === false ? "Disabled" : "Active", account.createdAt ? new Date(account.createdAt).toLocaleDateString() : "—"].forEach(value => {
+        [account.username, (classOptions.find(item=>item.id===String(account.classId||"10"))||{label:"Class "+String(account.classId||"10")}).label, account.active === false ? "Disabled" : "Active", account.validUntil || "Not set", account.createdAt ? new Date(account.createdAt).toLocaleDateString() : "—"].forEach(value => {
           const cell = document.createElement("td"); cell.textContent = String(value); row.appendChild(cell);
         });
         body.appendChild(row);
@@ -121,8 +121,10 @@
       if (database.accounts.some(item => item.username.toLowerCase() === username)) throw new Error("That username already exists. Use password reset instead.");
       const classId = $("staticAccountClass").value;
       if (!classOptions.some(item=>item.id===classId)) throw new Error("Choose an active class for this student.");
+      const validUntil = $("staticAccountExpiry").value;
+      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(validUntil) || !Number.isFinite(Date.parse(validUntil+"T00:00:00Z"))) throw new Error("Choose a valid account expiry date.");
       const password = makeTemporaryPassword(), salt = randomBytes(16);
-      database.accounts.push({ username, studentId: "student-" + username.replace(/[^a-z0-9_-]/g, "-"), classId, salt: base64(salt), passwordHash: await hashPassword(password, salt),
+      database.accounts.push({ username, studentId: "student-" + username.replace(/[^a-z0-9_-]/g, "-"), classId, validUntil, salt: base64(salt), passwordHash: await hashPassword(password, salt),
         iterations: ITERATIONS, active: true, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
       database.accounts.sort((a,b)=>a.username.localeCompare(b.username));
       dirty = true; render(); downloadDatabase(); showPassword(password); $("staticAccountUsername").value = "";
