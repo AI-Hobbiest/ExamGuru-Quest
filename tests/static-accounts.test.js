@@ -18,27 +18,31 @@ const manager = fs.readFileSync("js/profile-manager.js", "utf8");
 assert.equal(database.kind, "c10-student-accounts");
 assert.equal(database.schemaVersion, 1);
 assert.equal(database.kdf, "PBKDF2-SHA-256");
-// Preserve the original five pilot accounts and the dedicated CLAT practice account.
-assert.equal(database.accounts.length, 6, "preserve existing student accounts and add Akshaya");
+// Preserve the original pilot accounts, CLAT practice account and newly enrolled Class 12 learner.
+assert.equal(database.accounts.length, 7, "preserve all existing student accounts");
 const expectedAccounts = [
   ["hamsini", "3"],
   ["jp10", "10"],
   ["c6pilot", "6"],
   ["srivatsav", "6"],
   ["sonaakshi", "10"],
-  ["akshaya", "CLAT"]
+  ["akshaya", "CLAT"],
+  ["yashc12-jai", "12"]
 ];
 for (const [username, classId] of expectedAccounts) {
   const testAccount = database.accounts.find(account => account.username === username);
   assert.ok(testAccount, "Expected pilot account should remain available: " + username);
   assert.equal(String(testAccount.classId), classId, "Class assignment should match for " + username);
   assert.equal(testAccount.active, true);
+  assert.equal(testAccount.validUntil, "2027-05-31", "all actual student accounts must have an enforced validity date");
   assert.ok(testAccount.studentId && testAccount.studentId.startsWith("student-"), "student account must have a stable local-data owner ID");
   assert.ok(testAccount.salt && testAccount.passwordHash && Number(testAccount.iterations) >= 10000,
     "test account must use a salted password hash");
 }
 assert.ok(auth.includes('name: "PBKDF2"') && auth.includes('hash: "SHA-256"'));
 assert.ok(auth.includes("window.C10StudentAuth"));
+assert.ok(auth.includes("function validityError") && auth.includes("Your account validity expired on"), "actual student login must show a specific expiry message");
+assert.ok(auth.includes("udbhava_actual_expired_notice_v1"), "expired actual sessions must be logged out and shown an expiry notice");
 assert.ok(auth.includes("loadFamilyDatabase") && auth.includes("getLinkedChildren"));
 assert.ok(auth.includes('demo.role==="parent"') && auth.includes("demoLinkedChildren(current)"),
   "demo Parent sessions restore through the same family dashboard and resolve institution guardian links");
