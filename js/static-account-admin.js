@@ -186,6 +186,7 @@
   function init() {
     if (!$("flatFileAccountsPanel")) return;
     $("createStaticAccountBtn").addEventListener("click", createAccount);
+    $("manageStaticAccountUsername").addEventListener("change", render);
     $("resetStaticAccountBtn").addEventListener("click", resetPassword);
     $("updateStaticAccountClassBtn").addEventListener("click", updateStudentClass);
     $("updateStaticAccountExpiryBtn").addEventListener("click", updateStudentValidity);
