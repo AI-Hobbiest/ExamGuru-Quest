@@ -43,6 +43,7 @@ assert.ok(auth.includes('name: "PBKDF2"') && auth.includes('hash: "SHA-256"'));
 assert.ok(auth.includes("window.C10StudentAuth"));
 assert.ok(auth.includes("function validityError") && auth.includes("Your account validity expired on"), "actual student login must show a specific expiry message");
 assert.ok(auth.includes("udbhava_actual_expired_notice_v1"), "expired actual sessions must be logged out and shown an expiry notice");
+assert.ok(loginFlow.includes("udbhava_actual_expired_notice_v1"), "login page must display the specific actual account expiry notice");
 assert.ok(auth.includes("loadFamilyDatabase") && auth.includes("getLinkedChildren"));
 assert.ok(auth.includes('demo.role==="parent"') && auth.includes("demoLinkedChildren(current)"),
   "demo Parent sessions restore through the same family dashboard and resolve institution guardian links");
