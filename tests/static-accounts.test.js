@@ -45,6 +45,7 @@ assert.ok(auth.includes("function validityError") && auth.includes("Your account
 assert.ok(auth.includes("scheduleValidityExpiry") && auth.includes("window.location.replace(\"./index.html\")"), "active actual student sessions must be ended when validity expires");
 assert.ok(auth.includes("udbhava_actual_expired_notice_v1"), "expired actual sessions must be logged out and shown an expiry notice");
 assert.ok(loginFlow.includes("udbhava_actual_expired_notice_v1"), "login page must display the specific actual account expiry notice");
+assert.ok(loginFlow.includes("noExpiry:isLegacyAdmin"), "the personal Platform Admin account is explicitly non-expiring while the synthetic demo admin is not exempt");
 assert.ok(auth.includes("loadFamilyDatabase") && auth.includes("getLinkedChildren"));
 assert.ok(auth.includes('demo.role==="parent"') && auth.includes("demoLinkedChildren(current)"),
   "demo Parent sessions restore through the same family dashboard and resolve institution guardian links");
