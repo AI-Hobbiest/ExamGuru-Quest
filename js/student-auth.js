@@ -14,7 +14,7 @@
   function formatValidityDate(value){const parts=String(value||"").split("-").map(Number);if(parts.length!==3||!parts.every(Number.isFinite))return String(value||"");return new Date(Date.UTC(parts[0],parts[1]-1,parts[2])).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}
   function validityError(account){
     const value=String(account&&account.validUntil||"");
-    if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return "Your account validity is not configured correctly. Please contact the administrator.";
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return "Your account validity is not configured correctly. Please contact the administrator.";
     const parts=value.split("-").map(Number),end=Date.UTC(parts[0],parts[1]-1,parts[2]+1);
     if(!Number.isFinite(end)||new Date(end-1).toISOString().slice(0,10)!==value)return "Your account validity record is invalid. Please contact the administrator.";
     if(Date.now()>=end)return "Your account validity expired on "+formatValidityDate(value)+". Please contact the administrator to renew your access.";
