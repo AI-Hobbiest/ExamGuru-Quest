@@ -124,7 +124,7 @@
       const classId = $("staticAccountClass").value;
       if (!classOptions.some(item=>item.id===classId)) throw new Error("Choose an active class for this student.");
       const validUntil = $("staticAccountExpiry").value;
-      if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(validUntil) || !Number.isFinite(Date.parse(validUntil+"T00:00:00Z"))) throw new Error("Choose a valid account expiry date.");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(validUntil) || !Number.isFinite(Date.parse(validUntil+"T00:00:00Z"))) throw new Error("Choose a valid account expiry date.");
       const password = makeTemporaryPassword(), salt = randomBytes(16);
       database.accounts.push({ username, studentId: "student-" + username.replace(/[^a-z0-9_-]/g, "-"), classId, validUntil, salt: base64(salt), passwordHash: await hashPassword(password, salt),
         iterations: ITERATIONS, active: true, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() });
@@ -154,7 +154,7 @@
       const username=$("manageStaticAccountUsername").value, validUntil=$("manageStaticAccountExpiry").value;
       const account=database.accounts.find(item=>item.username===username);
       if(!account)throw new Error("Select an account first.");
-      if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(validUntil)||!Number.isFinite(Date.parse(validUntil+"T00:00:00Z"))||new Date(Date.parse(validUntil+"T00:00:00Z")).toISOString().slice(0,10)!==validUntil)throw new Error("Choose a valid expiry date.");
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(validUntil)||!Number.isFinite(Date.parse(validUntil+"T00:00:00Z"))||new Date(Date.parse(validUntil+"T00:00:00Z")).toISOString().slice(0,10)!==validUntil)throw new Error("Choose a valid expiry date.");
       if(account.validUntil===validUntil){status("This account already has that validity date.");return;}
       if(!confirm("Set "+username+" account validity through "+validUntil+"?"))return;
       account.validUntil=validUntil;account.updatedAt=new Date().toISOString();
