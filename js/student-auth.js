@@ -11,12 +11,12 @@
   const normalizeUsername=value=>String(value||"").trim().toLowerCase();
   const validUsername=value=>/^[a-z0-9._-]{3,32}$/.test(normalizeUsername(value));
   function stableStudentId(account){return String(account&&account.studentId||("student-"+normalizeUsername(account&&account.username).replace(/[^a-z0-9_-]/g,"-")));}
-  function formatValidityDate(value){const parts=String(value||"").split("-").map(Number);if(parts.length!==3||!parts.every(Number.isFinite))return String(value||"");return new Date(Date.UTC(parts[0],parts[1]-1,parts[2])).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});}
+  function formatValidityDate(value){const parts=String(value||"").split("-").map(Number);if(parts.length!==3||!parts.every(Number.isFinite))return String(value||"");return new Date(parts[0],parts[1]-1,parts[2]).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"});}
   function validityError(account){
     const value=String(account&&account.validUntil||"");
     if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return "Your account validity is not configured correctly. Please contact the administrator.";
-    const parts=value.split("-").map(Number),end=Date.UTC(parts[0],parts[1]-1,parts[2]+1);
-    if(!Number.isFinite(end)||new Date(end-1).toISOString().slice(0,10)!==value)return "Your account validity record is invalid. Please contact the administrator.";
+    const parts=value.split("-").map(Number),date=new Date(parts[0],parts[1]-1,parts[2]),end=new Date(parts[0],parts[1]-1,parts[2]+1).getTime();
+    if(!Number.isFinite(end)||date.getFullYear()!==parts[0]||date.getMonth()!==parts[1]-1||date.getDate()!==parts[2])return "Your account validity record is invalid. Please contact the administrator.";
     if(Date.now()>=end)return "Your account validity expired on "+formatValidityDate(value)+". Please contact the administrator to renew your access.";
     return null;
   }
