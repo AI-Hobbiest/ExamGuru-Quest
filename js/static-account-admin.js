@@ -84,6 +84,8 @@
       const selected=database&&database.accounts.find(item=>item.username===manageSelect.value);
       const target=$("manageStaticAccountClass");
       if (selected && target && classOptions.some(item=>item.id===String(selected.classId||"10"))) target.value=String(selected.classId||"10");
+      const expiryTarget=$("manageStaticAccountExpiry");
+      if(selected&&expiryTarget)expiryTarget.value=String(selected.validUntil||"");
     }
     const table = $("staticAccountsTable"); table.innerHTML = "";
     if (!database || !database.accounts.length) {
@@ -146,6 +148,20 @@
       status("Class assignment updated in the downloaded JSON. The change takes effect only after a maintainer commits it to GitHub and Pages redeploys.");
     } catch(error) { status(error.message||"Unable to update class.",true); }
   }
+  async function updateStudentValidity() {
+    try {
+      if(!database)throw new Error("Load the published account file first.");
+      const username=$("manageStaticAccountUsername").value, validUntil=$("manageStaticAccountExpiry").value;
+      const account=database.accounts.find(item=>item.username===username);
+      if(!account)throw new Error("Select an account first.");
+      if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(validUntil)||!Number.isFinite(Date.parse(validUntil+"T00:00:00Z"))||new Date(Date.parse(validUntil+"T00:00:00Z")).toISOString().slice(0,10)!==validUntil)throw new Error("Choose a valid expiry date.");
+      if(account.validUntil===validUntil){status("This account already has that validity date.");return;}
+      if(!confirm("Set "+username+" account validity through "+validUntil+"?"))return;
+      account.validUntil=validUntil;account.updatedAt=new Date().toISOString();
+      dirty=true;render();downloadDatabase();
+      status("Account validity updated in the downloaded JSON. The change takes effect after the maintainer commits the file and Pages redeploys.");
+    } catch(error) { status(error.message||"Unable to update account validity.",true); }
+  }
   async function resetPassword() {
     try {
       if (!database) database = await loadDatabase();
@@ -171,7 +187,7 @@
     if (!$("flatFileAccountsPanel")) return;
     $("createStaticAccountBtn").addEventListener("click", createAccount);
     $("resetStaticAccountBtn").addEventListener("click", resetPassword);
-    $("updateStaticAccountClassBtn").addEventListener("click", updateStudentClass);
+    $("updateStaticAccountClassBtn").addEventListener("click", updateStudentClass);\n    $("updateStaticAccountExpiryBtn").addEventListener("click", updateStudentValidity);
     $("reloadStaticAccountsBtn").addEventListener("click", reload);
     $("copyStaticAccountTempPasswordBtn").addEventListener("click", async () => {
       const password = $("staticAccountTempPassword").value; if (!password) return;
