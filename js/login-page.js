@@ -75,8 +75,10 @@
     }finally{adminSubmit.disabled=false;}
   });
   const params=new URLSearchParams(location.search);
+  const actualExpiredNotice=sessionStorage.getItem("udbhava_actual_expired_notice_v1");
   const demoExpiredNotice=sessionStorage.getItem("udbhava_demo_expired_notice_v1")==="true";
-  if(params.get("demo")==="expired"||demoExpiredNotice){sessionStorage.removeItem("udbhava_demo_expired_notice_v1");say("The 7-day Gaya College demo access has expired. Please request fresh demo access.","error");}
+  if(actualExpiredNotice){sessionStorage.removeItem("udbhava_actual_expired_notice_v1");say(actualExpiredNotice,"error");}
+  else if(params.get("demo")==="expired"||demoExpiredNotice){sessionStorage.removeItem("udbhava_demo_expired_notice_v1");say("The 7-day Gaya College demo access has expired. Please request fresh demo access.","error");}
   else if(params.get("admin")==="login-required")say("Please sign in with the administrator account to open the Admin Workspace.","error");
 
 })();
